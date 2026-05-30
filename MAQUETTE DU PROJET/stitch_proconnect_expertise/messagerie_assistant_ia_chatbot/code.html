@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-container": "#76859b",
+                    "on-primary-container": "#7c839b",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed": "#131b2e",
+                    "primary-container": "#131b2e",
+                    "inverse-surface": "#2d3133",
+                    "on-secondary-container": "#00714d",
+                    "surface-variant": "#e0e3e5",
+                    "surface-container-highest": "#e0e3e5",
+                    "on-surface-variant": "#45464d",
+                    "inverse-primary": "#bec6e0",
+                    "surface": "#f7f9fb",
+                    "surface-bright": "#f7f9fb",
+                    "primary": "#000000",
+                    "primary-fixed": "#dae2fd",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed": "#d5e3fd",
+                    "on-surface": "#191c1e",
+                    "outline-variant": "#c6c6cd",
+                    "on-tertiary-fixed": "#0d1c2f",
+                    "surface-dim": "#d8dadc",
+                    "tertiary-container": "#0d1c2f",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "surface-container-low": "#f2f4f6",
+                    "secondary": "#006c49",
+                    "on-tertiary-fixed-variant": "#3a485c",
+                    "on-secondary-fixed-variant": "#005236",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "surface-container": "#eceef0",
+                    "inverse-on-surface": "#eff1f3",
+                    "on-background": "#191c1e",
+                    "error-container": "#ffdad6",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-high": "#e6e8ea",
+                    "tertiary": "#000000",
+                    "outline": "#76777d",
+                    "on-secondary-fixed": "#002113",
+                    "tertiary-fixed-dim": "#b9c7e0",
+                    "secondary-fixed-dim": "#4edea3",
+                    "on-error-container": "#93000a",
+                    "surface-tint": "#565e74",
+                    "primary-fixed-dim": "#bec6e0",
+                    "secondary-fixed": "#6ffbbe",
+                    "background": "#f7f9fb",
+                    "secondary-container": "#6cf8bb",
+                    "on-error": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "section-gap": "5rem",
+                    "gutter": "1.5rem",
+                    "container-max": "1280px",
+                    "stack-md": "1rem",
+                    "margin-x": "2rem",
+                    "stack-xs": "0.5rem",
+                    "stack-lg": "2rem"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "button": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "h3": ["Manrope"],
+                    "h2": ["Manrope"],
+                    "body-sm": ["Inter"],
+                    "h1": ["Manrope"]
+            },
+            "fontSize": {
+                    "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                    "button": ["16px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.04em", "fontWeight": "500"}],
+                    "h3": ["24px", {"lineHeight": "1.3", "letterSpacing": "0", "fontWeight": "600"}],
+                    "h2": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                    "h1": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .chat-bubble-user {
+            border-bottom-right-radius: 0.25rem;
+        }
+        .chat-bubble-agent {
+            border-bottom-left-radius: 0.25rem;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md overflow-hidden h-screen flex">
+<!-- SideNavBar Component -->
+<aside class="fixed left-0 top-0 h-full flex flex-col p-4 z-40 bg-slate-50 dark:bg-slate-950 h-screen w-64 border-r border-slate-200 dark:border-slate-800 font-manrope text-sm text-slate-900 dark:text-slate-100">
+<div class="mb-8">
+<h1 class="text-lg font-black text-slate-900 dark:text-white uppercase tracking-tighter">ProLink Service</h1>
+<div class="mt-4 flex items-center gap-3 p-2 bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800">
+<img alt="Utilisateur Connecté" class="w-10 h-10 rounded-full object-cover" data-alt="professional portrait of a confident man in a suit, soft office lighting, clean minimalist background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKVm1HjKI5TlNZDoU03biIIYCm4qv63-vy9ljSGAW-HGSzlSkdwQPcS0a7hB9C10U0rfVHX3b8UtPFPrgQKDiJ2guqzJhpgjZXrxSy6ns_OVMS9i2dwaky9bZM1TUwCApmgJXse2z1WKKQjcsSFN5SFf_73khMASwuOyFXWS1fJoI6plQuXJ7gzfVIYOnBVhbvCaS1NUvkhm4sVUC9YyoOWoHLYLArZkM6iJCDoUnGOIGRnY0HpsjAIUQgnJY-8Ku389PAnnhFdLI"/>
+<div>
+<p class="font-bold text-xs truncate">Espace Professionnel</p>
+<p class="text-[10px] text-secondary font-medium">Statut: Vérifié</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Navigation items from JSON -->
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Tableau de bord</span>
+</a>
+<a class="flex items-center gap-3 bg-slate-200 dark:bg-slate-800 text-slate-900 dark:text-white rounded-lg px-4 py-2 font-bold transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="work" style="font-variation-settings: 'FILL' 1;">work</span>
+<span>Missions</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+<span>Vérification Documents</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span>Paiements MTN/Orange</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="location_on">location_on</span>
+<span>Géolocalisation</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Paramètres</span>
+</a>
+</nav>
+<div class="mt-auto pt-4 border-t border-slate-200 dark:border-slate-800 space-y-1">
+<button class="w-full bg-primary text-on-primary font-button text-xs py-3 rounded-lg mb-4 hover:opacity-90 transition-all active:scale-95">
+                Passer en Premium
+            </button>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span>Aide &amp; Support</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Déconnexion</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 ml-64 flex flex-col bg-surface-container-lowest">
+<!-- TopNavBar Component -->
+<header class="flex justify-between items-center w-full px-6 py-3 max-w-full bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-none sticky top-0 z-30">
+<div class="flex items-center gap-8">
+<span class="font-manrope text-xl font-bold tracking-tight text-slate-900 dark:text-white">Messagerie</span>
+<div class="relative">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
+<span class="material-symbols-outlined text-sm" data-icon="search">search</span>
+</span>
+<input class="pl-10 pr-4 py-1.5 bg-slate-100 dark:bg-slate-800 border-none rounded-full text-sm w-64 focus:ring-2 focus:ring-primary-container" placeholder="Rechercher une mission..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex items-center gap-6 font-manrope text-sm font-medium">
+<a class="text-slate-500 hover:text-slate-900 transition-colors" href="#">Expertises</a>
+<a class="text-slate-500 hover:text-slate-900 transition-colors" href="#">Vérification AI</a>
+<a class="text-slate-500 hover:text-slate-900 transition-colors" href="#">Aide</a>
+</div>
+<div class="h-4 w-px bg-slate-200"></div>
+<button class="font-manrope text-sm font-medium text-slate-500 hover:text-slate-900">FR / EN</button>
+<button class="bg-primary text-on-primary px-4 py-1.5 rounded-lg font-button text-sm hover:opacity-90 active:scale-95 transition-all">Connexion</button>
+</div>
+</header>
+<!-- Messenger Layout -->
+<div class="flex flex-1 overflow-hidden">
+<!-- Conversation List Sidebar -->
+<section class="w-80 border-r border-slate-200 bg-white flex flex-col">
+<!-- AI Bot Pinned Section -->
+<div class="p-4 border-b border-slate-100 bg-slate-50/50">
+<div class="flex items-center justify-between mb-3">
+<span class="text-label-sm uppercase text-on-tertiary-container tracking-wider">Assistant Intelligent</span>
+<span class="bg-primary text-[10px] text-white px-2 py-0.5 rounded-full font-bold">IA ACTIVE</span>
+</div>
+<div class="flex items-center gap-3 p-3 bg-white border border-secondary/20 rounded-xl shadow-sm cursor-pointer hover:border-secondary transition-colors">
+<div class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-white">
+<span class="material-symbols-outlined" data-icon="smart_toy" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+<div class="flex-1">
+<h4 class="font-h3 text-sm font-bold text-slate-900">ProLink Bot</h4>
+<p class="text-xs text-secondary font-medium">En ligne • Assistance tech</p>
+</div>
+</div>
+</div>
+<!-- Active Conversations -->
+<div class="flex-1 overflow-y-auto">
+<div class="px-4 py-3">
+<span class="text-label-sm uppercase text-slate-400 tracking-wider">Conversations Actives</span>
+</div>
+<!-- Chat Item 1 (Active) -->
+<div class="flex items-center gap-3 px-4 py-4 bg-slate-100/80 border-l-4 border-primary cursor-pointer">
+<div class="relative">
+<img alt="Avatar Expert" class="w-12 h-12 rounded-full object-cover" data-alt="smiling professional woman with glasses in a bright modern studio setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsGzM8WMs37riKje-Yw6_hrlO6VWO6xb7lIWifTFvfLXN9Je-s1Z4qb3oXn58sMEQi3-gcQqxmcVxBNPSMNkiPfFb0wFH6VegxE0ese1f2utRtzY14jD9ZQlxzEKa9nNy9j2G4qJeTW3hfzNqlD8CEMuUOHnVM3gtTnnSi-6fGAtZCUunTfId681P7WBSXHDpnjZDBGNX6Wn6tgiWd1Kk_9ManUCWXgc0AKPmcbDuvpZMXBY-RVuKOOQn87jZmfWcMg3bw-Lk7XUc"/>
+<div class="absolute bottom-0 right-0 w-3 h-3 bg-secondary border-2 border-white rounded-full"></div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline">
+<h4 class="text-sm font-bold text-slate-900 truncate">Alice Dupont</h4>
+<span class="text-[10px] text-slate-400">14:20</span>
+</div>
+<p class="text-xs text-slate-500 truncate">Le document de vérification est prêt...</p>
+</div>
+</div>
+<!-- Chat Item 2 -->
+<div class="flex items-center gap-3 px-4 py-4 hover:bg-slate-50 cursor-pointer transition-colors border-l-4 border-transparent">
+<div class="relative">
+<img alt="Avatar Client" class="w-12 h-12 rounded-full object-cover" data-alt="corporate man in casual business attire, smiling warmly, professional photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtjl4XU8f_h4-WRGoBwyuaapB_F6Gcp-iAFK1Hbc9CFEhjjiaEMvDWluP8U8caqXbNxmUg8-55l6bURPYXGyedEnXfRqeJw_xQF-zWBlzpyoWwkOelrS5cZb3nbtr0raAMK6_kfMazoJrxnCknGrMFAmNWJ0TPauo7P3Jz8uLyMQ1hLddTGRXgw-GSR1ntXwlZ2qbwfhSNch3LWzNqNt88UFOUSiLXth2-mQhKWXhitBu_Pqt1LcysLLtkmJ49W_1yVlh69bHOH4A"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline">
+<h4 class="text-sm font-bold text-slate-900 truncate">Jean-Luc Morel</h4>
+<span class="text-[10px] text-slate-400">Hier</span>
+</div>
+<p class="text-xs text-slate-500 truncate">Paiement validé via Orange Money</p>
+</div>
+<div class="w-5 h-5 bg-primary text-white text-[10px] rounded-full flex items-center justify-center font-bold">2</div>
+</div>
+<!-- Chat Item 3 -->
+<div class="flex items-center gap-3 px-4 py-4 hover:bg-slate-50 cursor-pointer transition-colors border-l-4 border-transparent">
+<div class="w-12 h-12 rounded-full bg-slate-200 flex items-center justify-center text-slate-500">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline">
+<h4 class="text-sm font-bold text-slate-900 truncate">Projet Alpha - Team</h4>
+<span class="text-[10px] text-slate-400">Mer.</span>
+</div>
+<p class="text-xs text-slate-500 truncate">Marc: On commence la vérification ?</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Chat Window -->
+<section class="flex-1 flex flex-col bg-white">
+<!-- Chat Header -->
+<div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between shadow-sm z-10">
+<div class="flex items-center gap-3">
+<img alt="Chat Participant" class="w-10 h-10 rounded-full object-cover" data-alt="smiling professional woman with glasses in a bright modern studio setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtHF3OGvAJ-Cfx4katxUwXqt5yMsp8lg-JDWxGT_Lni80c1UPUanphtE7TDykmkD2hsX6-_KgoZFxkA8HO-y2vjYKvHxX0_FaNn3xs_fEy6cS0U8Sk8_gSMaggZKOBsA9YW2PTWgc2jhbjo__ie7Xb5tz1AYWcN5KvN7ODu1fZlnfJ3CpYZFCUdSjX5x0Hsa0CEgsDpEEwNKgXch6WSPVW4RqmmYVcVhZlV6qkBJwqpfXJUa6rDgz-O6URLvKlmvI2ReIW5RnNfW0"/>
+<div>
+<h3 class="font-h3 text-base font-bold text-slate-900 leading-none">Alice Dupont</h3>
+<p class="text-xs text-secondary font-medium mt-1 flex items-center gap-1">
+<span class="w-1.5 h-1.5 bg-secondary rounded-full"></span> En ligne
+                            </p>
+</div>
+</div>
+<div class="flex items-center gap-4 text-slate-400">
+<button class="p-2 hover:bg-slate-100 rounded-full transition-colors"><span class="material-symbols-outlined" data-icon="call">call</span></button>
+<button class="p-2 hover:bg-slate-100 rounded-full transition-colors"><span class="material-symbols-outlined" data-icon="videocam">videocam</span></button>
+<div class="h-6 w-px bg-slate-200 mx-1"></div>
+<button class="p-2 hover:bg-slate-100 rounded-full transition-colors"><span class="material-symbols-outlined" data-icon="more_vert">more_vert</span></button>
+</div>
+</div>
+<!-- Messages Area -->
+<div class="flex-1 overflow-y-auto p-6 space-y-6 bg-slate-50/30">
+<!-- Date Separator -->
+<div class="flex justify-center">
+<span class="text-[11px] font-bold text-slate-400 bg-white px-3 py-1 rounded-full border border-slate-100 shadow-sm uppercase tracking-widest">Aujourd'hui</span>
+</div>
+<!-- Message Received -->
+<div class="flex items-end gap-3 max-w-[80%]">
+<img class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBtxixHSjHU9itX6MQChIg_1RD8X1v4mywWShGr0sSit2minDEzgko4dXwSYraSJTkrWEjavzf6v_4RGYsCNMsxiovY_f3WPEcS7uNYKWxqfG-62Bs04uTa_t7JfGE39uFQntMCOiOS2LpzbDBfLuykYrob8IvKlZ4pBhvp76jvrnrQzgdWPx6GkCRPMUCJ1OAM64_WCtrwCnFxV6ceLi6kUW7kZ--6VbMLTc4mnltTwoPxsEZBmvmqZfvPmZz4G9HiVWhPTHDInc"/>
+<div>
+<div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 chat-bubble-agent">
+<p class="text-body-sm text-slate-700">Bonjour ! J'ai bien reçu les documents pour la mission de consultance. Pouvez-vous me confirmer le montant du dépôt ?</p>
+</div>
+<span class="text-[10px] text-slate-400 mt-1 ml-1">10:45</span>
+</div>
+</div>
+<!-- Message Sent -->
+<div class="flex items-end gap-3 max-w-[80%] ml-auto flex-row-reverse">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white text-[10px] font-bold">ME</div>
+<div class="flex flex-col items-end">
+<div class="bg-primary p-4 rounded-2xl shadow-md text-white chat-bubble-user">
+<p class="text-body-sm">C'est confirmé. J'ai configuré le paiement via MTN Mobile Money pour 450,000 FCFA. Voici la facture signée.</p>
+<div class="mt-3 p-3 bg-white/10 rounded-lg flex items-center gap-3 border border-white/20">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<div class="flex-1 min-w-0">
+<p class="text-xs font-bold truncate">Facture_Mission_Alpha.pdf</p>
+<p class="text-[10px] opacity-70 text-white">1.2 MB</p>
+</div>
+<span class="material-symbols-outlined text-sm" data-icon="download">download</span>
+</div>
+</div>
+<span class="text-[10px] text-slate-400 mt-1 mr-1 flex items-center gap-1">10:47 <span class="material-symbols-outlined text-[12px] text-secondary" data-icon="done_all">done_all</span></span>
+</div>
+</div>
+<!-- AI Bot Intervention (Internal help) -->
+<div class="flex flex-col items-center py-4">
+<div class="max-w-md bg-secondary/5 border border-secondary/20 rounded-2xl p-4 flex gap-4">
+<div class="w-10 h-10 shrink-0 rounded-full bg-secondary flex items-center justify-center text-white">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+</div>
+<div>
+<p class="text-xs font-bold text-secondary mb-1">Assistance IA ProLink</p>
+<p class="text-xs text-on-surface-variant">Le contrat semble inclure une clause de confidentialité standard. Voulez-vous que je vérifie les termes de paiement automatique ?</p>
+<div class="mt-3 flex gap-2">
+<button class="text-[10px] font-bold border border-secondary text-secondary px-3 py-1 rounded-full hover:bg-secondary hover:text-white transition-colors">Vérifier maintenant</button>
+<button class="text-[10px] font-bold text-slate-400 px-3 py-1 hover:text-slate-600">Ignorer</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Message Received -->
+<div class="flex items-end gap-3 max-w-[80%]">
+<img class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBMlhaVLZW8LpCarj2Xi48FxAqfFSk1tzduIYaTC7hw5VTy0smI1hOLpXeu-jRsEUE4ZizPc7aZkVikqb3zSkdgSd1wdMf6bAxjSSXv6VZ2GunUsm28uRiJqwL_bT-3bCE3094e9H3FL00M171b7FWuTYGaajgMsxo4VdwE0hKLx1LIi148pGz-bcNYm0XDe1SZFXJTFT2SLUVqiNP8ol3BE44xn1_rzFCuvI28GtO3IypJMQT3lzTsbnf2BCAsugbJcxXWcz1H7s"/>
+<div>
+<div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 chat-bubble-agent">
+<p class="text-body-sm text-slate-700">Parfait, je transmets à mon équipe de validation. On se recontacte dès que le statut passe au vert !</p>
+</div>
+<span class="text-[10px] text-slate-400 mt-1 ml-1">11:02</span>
+</div>
+</div>
+</div>
+<!-- Input Area -->
+<div class="p-4 border-t border-slate-100 bg-white">
+<div class="flex items-end gap-3 max-w-5xl mx-auto">
+<div class="flex items-center gap-1 mb-1">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined" data-icon="add_circle">add_circle</span></button>
+<button class="p-2 text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined" data-icon="image">image</span></button>
+</div>
+<div class="flex-1 relative">
+<textarea class="w-full bg-slate-50 border-slate-200 rounded-2xl py-3 px-4 text-sm focus:ring-primary focus:border-primary resize-none pr-12" placeholder="Écrivez votre message..." rows="1"></textarea>
+<button class="absolute right-3 bottom-3 text-slate-400 hover:text-secondary"><span class="material-symbols-outlined" data-icon="sentiment_satisfied">sentiment_satisfied</span></button>
+</div>
+<button class="bg-primary text-white w-12 h-12 rounded-2xl flex items-center justify-center hover:shadow-lg transition-all active:scale-90">
+<span class="material-symbols-outlined" data-icon="send">send</span>
+</button>
+</div>
+<div class="flex justify-center mt-2">
+<p class="text-[10px] text-slate-400 italic">Vérifié par ProLink AI Verification • Sécurisé de bout en bout</p>
+</div>
+</div>
+</section>
+<!-- Details Sidebar (Right) -->
+<section class="w-72 border-l border-slate-100 bg-white hidden xl:flex flex-col overflow-y-auto">
+<div class="p-6 text-center border-b border-slate-50">
+<img alt="Profil Détail" class="w-24 h-24 rounded-full mx-auto object-cover border-4 border-slate-50 shadow-sm mb-4" data-alt="smiling professional woman with glasses in a bright modern studio setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvBrc8I9Ll0achSGY_tEoFZdf88I6yE7EgK9L8xN7nfI3j2XiwIuWphneDD9Ltcur_AsAIxC9VR7041mIY8qHv5Zo_Gc_Iw8Vhdfz9xORQbeSsEZnPifbCihBmhy3V0PnR7xpjF3j_V6BrrOIfyScjBwKngXvCFXOM1GCR-_W8-goPMiYrQo6pSrbarU1z-PugwwwDmdAyPtXS75AVbjPPpB2h1eeY22nmZm9f1VgT9LrcayNPmLgeCRE4WFHIghKY4jdOUy66xGw"/>
+<h3 class="font-h3 text-lg font-bold text-slate-900">Alice Dupont</h3>
+<p class="text-xs text-slate-500 font-medium">Expert en Audit Financier</p>
+<div class="mt-3 flex justify-center gap-2">
+<span class="bg-secondary/10 text-secondary text-[10px] px-2 py-1 rounded-full font-bold">VERIFIED</span>
+<span class="bg-slate-100 text-slate-600 text-[10px] px-2 py-1 rounded-full font-bold">TOP RATED</span>
+</div>
+</div>
+<div class="p-6 space-y-6">
+<div>
+<h4 class="text-label-sm uppercase text-slate-400 mb-3 tracking-wider">Informations</h4>
+<div class="space-y-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-400 text-lg" data-icon="mail">mail</span>
+<p class="text-xs text-slate-600">a.dupont@expert.pro</p>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-400 text-lg" data-icon="location_on">location_on</span>
+<p class="text-xs text-slate-600">Douala, Cameroun</p>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-400 text-lg" data-icon="event_note">event_note</span>
+<p class="text-xs text-slate-600">Inscrit en Janvier 2023</p>
+</div>
+</div>
+</div>
+<div>
+<h4 class="text-label-sm uppercase text-slate-400 mb-3 tracking-wider">Fichiers Partagés (14)</h4>
+<div class="grid grid-cols-3 gap-2">
+<div class="aspect-square bg-slate-100 rounded-lg overflow-hidden group cursor-pointer relative">
+<img class="w-full h-full object-cover" data-alt="professional resume layout on paper, blurred background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8K5mw5uSWELYQkc2M91DAkoKiDi8LL3MMAu_9LMkaoAnHED71UsyS2UixICtcquClv9RzuC9wDXYt56qUU0W1hcgUhmX1EFrGUQWY1MP4zLwp88yblX6MGm-ujB0tUxj5wnGB-GeJBsF3EabGjh9G0yNcS1kMf6BJMQMPdoPgkHZtrw04OIia8FV8wVQvi1lrAB23e1p-D9aflvxc04y2egOcSiAa-aJNt4Sfy-UowzQ2FsWpAAxKW2jmF3JqELuJa-_jA6TFbU8"/>
+<div class="absolute inset-0 bg-primary/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-sm" data-icon="visibility">visibility</span>
+</div>
+</div>
+<div class="aspect-square bg-slate-100 rounded-lg overflow-hidden group cursor-pointer relative">
+<img class="w-full h-full object-cover" data-alt="close up of financial charts and graphs on a digital tablet" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDts9o5a5iwXHBhG0hI3Htp8NvVymqYk48rvO-BhXJllwWGv4pCeMv0_Pm7wIqgu1OKoULfctYLOXMZcrdUEV4p8KBTwinDwN4bx_F3w3yFTCcOwCtGxI4UI3shbghUpAd3v-L7p4XivFhamxvIeUcYh-4X5V4f3Ivm3fKl_CPoZFsq3gs5wYn3Dba10I-lAA81aqKsCjQX8LhX44n7dUYbS11D0qDZ_8q3gQyxzWN1JTRAHB_AsVnwyXWqidoN1-3fnxoicxdQYw8"/>
+<div class="absolute inset-0 bg-primary/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-sm" data-icon="visibility">visibility</span>
+</div>
+</div>
+<div class="aspect-square bg-slate-200 rounded-lg flex items-center justify-center text-slate-500 text-[10px] font-bold">
+                                +11
+                            </div>
+</div>
+</div>
+<button class="w-full py-2 border-2 border-error text-error text-xs font-bold rounded-lg hover:bg-error/5 transition-colors">
+                        Signaler un incident
+                    </button>
+</div>
+</section>
+</div>
+<!-- Footer (Hidden in Chat view for more space, but integrated as minimal strip) -->
+<footer class="w-full py-2 px-6 flex justify-between items-center bg-white border-t border-slate-100 text-[10px] text-slate-400 font-manrope">
+<p>© 2024 ProLink. Sécurisé par AI Verification.</p>
+<div class="flex gap-4">
+<a class="hover:text-emerald-600 transition-colors" href="#">Conditions d'utilisation</a>
+<a class="hover:text-emerald-600 transition-colors" href="#">Confidentialité</a>
+<a class="hover:text-emerald-600 transition-colors" href="#">Partenaires Orange/MTN</a>
+</div>
+</footer>
+</main>
+</body></html>

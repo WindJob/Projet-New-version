@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Administration Système - Configuration des Forfaits</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "primary": "#000000",
+                      "surface-container-highest": "#e0e3e5",
+                      "secondary-container": "#6cf8bb",
+                      "primary-container": "#131b2e",
+                      "on-error": "#ffffff",
+                      "outline-variant": "#c6c6cd",
+                      "on-tertiary-fixed": "#0d1c2f",
+                      "on-primary": "#ffffff",
+                      "inverse-on-surface": "#eff1f3",
+                      "surface-container-low": "#f2f4f6",
+                      "on-tertiary-fixed-variant": "#3a485c",
+                      "tertiary-fixed": "#d5e3fd",
+                      "on-surface-variant": "#45464d",
+                      "on-primary-fixed": "#131b2e",
+                      "surface-dim": "#d8dadc",
+                      "on-secondary-container": "#00714d",
+                      "surface-variant": "#e0e3e5",
+                      "inverse-primary": "#bec6e0",
+                      "error": "#ba1a1a",
+                      "tertiary-fixed-dim": "#b9c7e0",
+                      "on-tertiary-container": "#76859b",
+                      "on-secondary-fixed-variant": "#005236",
+                      "background": "#f7f9fb",
+                      "primary-fixed-dim": "#bec6e0",
+                      "primary-fixed": "#dae2fd",
+                      "on-secondary": "#ffffff",
+                      "on-background": "#191c1e",
+                      "tertiary-container": "#0d1c2f",
+                      "secondary": "#006c49",
+                      "on-secondary-fixed": "#002113",
+                      "on-primary-fixed-variant": "#3f465c",
+                      "tertiary": "#000000",
+                      "on-surface": "#191c1e",
+                      "error-container": "#ffdad6",
+                      "surface": "#f7f9fb",
+                      "surface-bright": "#f7f9fb",
+                      "surface-container": "#eceef0",
+                      "surface-container-high": "#e6e8ea",
+                      "outline": "#76777d",
+                      "inverse-surface": "#2d3133",
+                      "on-primary-container": "#7c839b",
+                      "on-error-container": "#93000a",
+                      "secondary-fixed": "#6ffbbe",
+                      "surface-tint": "#565e74",
+                      "secondary-fixed-dim": "#4edea3"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-x": "2rem",
+                      "stack-md": "1rem",
+                      "section-gap": "5rem",
+                      "stack-xs": "0.5rem",
+                      "gutter": "1.5rem",
+                      "stack-lg": "2rem",
+                      "container-max": "1280px"
+              },
+              "fontFamily": {
+                      "button": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "body-md": ["Inter"],
+                      "h3": ["Manrope"],
+                      "body-lg": ["Inter"],
+                      "h2": ["Manrope"],
+                      "body-sm": ["Inter"],
+                      "label-md": ["Inter"],
+                      "h1": ["Manrope"]
+              },
+              "fontSize": {
+                      "button": ["16px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                      "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.04em", "fontWeight": "500"}],
+                      "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                      "h3": ["24px", {"lineHeight": "1.3", "letterSpacing": "0", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                      "h2": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "body-sm": ["14px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                      "h1": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .security-shadow {
+            box-shadow: 0 4px 20px -2px rgba(19, 27, 46, 0.06);
+        }
+        .backdrop-blur-custom {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-background font-body-md text-on-surface">
+<!-- Top Navigation Bar (Admin Only) -->
+<header class="bg-white/95 dark:bg-slate-950/95 backdrop-blur-md text-slate-900 dark:text-slate-100 font-manrope text-sm font-medium docked full-width top-0 sticky border-b border-slate-200 dark:border-slate-800 shadow-sm shadow-slate-900/5 flex justify-between items-center w-full px-6 py-4 max-w-full mx-auto z-50">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">Panneau d'Administration</span>
+<div class="hidden md:flex items-center gap-4 text-xs font-bold uppercase tracking-wider text-slate-400 border-l border-slate-200 pl-8">
+                Mode Super Admin
+            </div>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined p-2 text-slate-500 hover:text-slate-900 transition-colors">settings_applications</button>
+<button class="material-symbols-outlined p-2 text-slate-500 hover:text-slate-900 transition-colors">notifications</button>
+<div class="flex items-center gap-3 border-l border-slate-200 pl-4 ml-2">
+<div class="w-8 h-8 rounded bg-primary flex items-center justify-center text-white font-bold text-xs">AD</div>
+<span class="font-semibold text-slate-900">Admin_System</span>
+</div>
+</div>
+</header>
+<div class="flex min-h-screen">
+<!-- Sidebar Navigation (Pure Admin) -->
+<aside class="bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white font-manrope text-sm h-screen w-72 border-r border-slate-200 dark:border-slate-800 fixed left-0 top-0 flex flex-col pt-24 pb-6 px-4 z-40">
+<div class="mb-8 px-4">
+<h2 class="font-black text-slate-900 dark:text-white text-lg uppercase tracking-tight">Console Système</h2>
+<p class="text-slate-500 text-xs font-medium">Infrastructure Marketplace</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="text-slate-500 dark:text-slate-400 flex items-center gap-3 px-4 py-3 hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+                    Statistiques Globales
+                </a>
+<a class="text-slate-500 dark:text-slate-400 flex items-center gap-3 px-4 py-3 hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+                    Gestion des Utilisateurs
+                </a>
+<a class="bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-semibold shadow-sm border border-slate-200 dark:border-slate-700 rounded-lg flex items-center gap-3 px-4 py-3" href="#">
+<span class="material-symbols-outlined" data-icon="stars">stars</span>
+                    Forfaits &amp; Visibilité
+                </a>
+<a class="text-slate-500 dark:text-slate-400 flex items-center gap-3 px-4 py-3 hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="campaign">campaign</span>
+                    Promotions &amp; Coupons
+                </a>
+<a class="text-slate-500 dark:text-slate-400 flex items-center gap-3 px-4 py-3 hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+                    Passerelles Orange / MTN
+                </a>
+<a class="text-slate-500 dark:text-slate-400 flex items-center gap-3 px-4 py-3 hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+                    Configuration Système
+                </a>
+</nav>
+<div class="mt-auto pt-6 border-t border-slate-200">
+<a class="text-slate-500 flex items-center gap-3 px-4 py-3 hover:bg-slate-100 transition-all font-semibold" href="#">
+<span class="material-symbols-outlined" data-icon="shield">shield</span>
+                    Logs de Sécurité
+                </a>
+<a class="text-red-600 flex items-center gap-3 px-4 py-3 hover:bg-red-50 transition-all font-bold" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+                    Déconnexion
+                </a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 ml-72 pt-8 pb-16 px-12">
+<!-- Header Section -->
+<div class="flex justify-between items-end mb-10">
+<div>
+<nav class="flex items-center gap-2 text-label-sm font-label-sm text-on-tertiary-container mb-2 uppercase tracking-widest opacity-70">
+<span>ADMIN</span>
+<span class="material-symbols-outlined text-[12px]">chevron_right</span>
+<span>CONFIGURATION COMMERCIALE</span>
+</nav>
+<h1 class="font-h1 text-h1 text-primary">Gestion des Forfaits &amp; Tarification</h1>
+</div>
+<button class="bg-primary text-on-primary font-button text-button px-6 py-3 rounded-lg flex items-center gap-2 active:scale-95 transition-transform security-shadow">
+<span class="material-symbols-outlined">add</span>
+                    Nouveau Forfait
+                </button>
+</div>
+<!-- Tabs Selection -->
+<div class="flex border-b border-outline-variant mb-8">
+<button class="px-6 py-3 border-b-2 border-primary font-label-md text-label-md text-primary">Forfaits de Visibilité</button>
+<button class="px-6 py-3 border-b-2 border-transparent font-label-md text-label-md text-on-tertiary-container hover:text-primary transition-colors">Promotions &amp; Coupons</button>
+<button class="px-6 py-3 border-b-2 border-transparent font-label-md text-label-md text-on-tertiary-container hover:text-primary transition-colors">Configuration Mobile Money</button>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-8">
+<!-- Active Packages Table (Main Content) -->
+<div class="col-span-12 lg:col-span-8 space-y-6">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl security-shadow overflow-hidden">
+<div class="p-6 border-b border-outline-variant bg-surface-container-low flex justify-between items-center">
+<h3 class="font-h3 text-h3 text-primary">Liste des Forfaits Actifs</h3>
+<div class="flex gap-2">
+<span class="bg-secondary-container text-on-secondary-container font-label-sm text-label-sm px-3 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                    Passerelles de paiement OK
+                                </span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low/50">
+<tr>
+<th class="px-6 py-4 font-label-md text-label-md text-on-tertiary-container">Nom</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-tertiary-container">Orange / MTN</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-tertiary-container">Durée</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-tertiary-container">Statut</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-tertiary-container text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-semibold text-primary">Premium Enterprise</span>
+<span class="text-body-sm text-on-tertiary-container">Top 3, Support Prioritaire</span>
+</div>
+</td>
+<td class="px-6 py-4 font-medium">195,000 FCFA</td>
+<td class="px-6 py-4 text-on-tertiary-container">30 Jours</td>
+<td class="px-6 py-4">
+<span class="bg-secondary-container/30 text-on-secondary-container px-3 py-1 rounded-full text-xs font-semibold border border-secondary-container">Actif</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 text-on-tertiary-container hover:text-primary transition-colors material-symbols-outlined">edit</button>
+<button class="p-2 text-on-tertiary-container hover:text-error transition-colors material-symbols-outlined">delete</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-semibold text-primary">Standard Pro</span>
+<span class="text-body-sm text-on-tertiary-container">Mise en avant catégorie</span>
+</div>
+</td>
+<td class="px-6 py-4 font-medium">95,000 FCFA</td>
+<td class="px-6 py-4 text-on-tertiary-container">15 Jours</td>
+<td class="px-6 py-4">
+<span class="bg-secondary-container/30 text-on-secondary-container px-3 py-1 rounded-full text-xs font-semibold border border-secondary-container">Actif</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 text-on-tertiary-container hover:text-primary transition-colors material-symbols-outlined">edit</button>
+<button class="p-2 text-on-tertiary-container hover:text-error transition-colors material-symbols-outlined">delete</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-semibold text-primary">Starter Boost</span>
+<span class="text-body-sm text-on-tertiary-container">Badges de vérification</span>
+</div>
+</td>
+<td class="px-6 py-4 font-medium">35,000 FCFA</td>
+<td class="px-6 py-4 text-on-tertiary-container">7 Jours</td>
+<td class="px-6 py-4">
+<span class="bg-surface-container-highest text-on-tertiary-container px-3 py-1 rounded-full text-xs font-semibold border border-outline-variant">Suspendu</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 text-on-tertiary-container hover:text-primary transition-colors material-symbols-outlined">edit</button>
+<button class="p-2 text-on-tertiary-container hover:text-error transition-colors material-symbols-outlined">delete</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Security Banner -->
+<div class="bg-primary-container text-white p-6 rounded-xl flex items-center gap-6 security-shadow">
+<div class="bg-on-primary-container p-4 rounded-lg">
+<span class="material-symbols-outlined text-3xl" data-weight="fill" style="font-variation-settings: 'FILL' 1;">admin_panel_settings</span>
+</div>
+<div>
+<h4 class="font-bold text-lg">Contrôle de l'Infrastructure de Paiement</h4>
+<p class="text-on-primary-container text-sm">Les modifications de tarifs sont immédiatement propagées vers les API Orange Money et MTN MoMo. Une confirmation système est requise pour les changements de plus de 20%.</p>
+</div>
+<button class="ml-auto bg-white text-primary px-4 py-2 rounded font-semibold text-sm">Audit System</button>
+</div>
+</div>
+<!-- Form & Configuration Side Panel -->
+<div class="col-span-12 lg:col-span-4 space-y-8">
+<!-- Create/Edit Form -->
+<div class="bg-white p-8 rounded-xl border border-outline-variant security-shadow">
+<h3 class="font-h3 text-h3 text-primary mb-6">Configuration du Forfait</h3>
+<form class="space-y-6">
+<div>
+<label class="block font-label-md text-label-md text-primary mb-2">Nom du Forfait</label>
+<input class="w-full rounded border-outline-variant focus:ring-primary focus:border-primary" placeholder="ex: Pack Elite Gold" type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block font-label-md text-label-md text-primary mb-2">Tarif (FCFA)</label>
+<input class="w-full rounded border-outline-variant focus:ring-primary focus:border-primary" placeholder="50000" type="number"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-primary mb-2">Durée</label>
+<select class="w-full rounded border-outline-variant focus:ring-primary focus:border-primary">
+<option>7 jours</option>
+<option>15 jours</option>
+<option>30 jours</option>
+<option>90 jours</option>
+</select>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-primary mb-2">Avantages Système</label>
+<div class="space-y-2">
+<label class="flex items-center gap-3 p-3 border border-outline-variant rounded hover:bg-surface-container-low transition-colors cursor-pointer">
+<input class="rounded text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-body-sm">Priorité 1 (Algorithme)</span>
+</label>
+<label class="flex items-center gap-3 p-3 border border-outline-variant rounded hover:bg-surface-container-low transition-colors cursor-pointer">
+<input checked="" class="rounded text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-body-sm">Affichage en tête de catégorie</span>
+</label>
+<label class="flex items-center gap-3 p-3 border border-outline-variant rounded hover:bg-surface-container-low transition-colors cursor-pointer">
+<input class="rounded text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-body-sm">SMS de notification automatique</span>
+</label>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary py-4 rounded-lg font-button text-button active:scale-95 transition-transform" type="submit">
+                                Appliquer globalement
+                            </button>
+</form>
+</div>
+<!-- Statistics Card -->
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant">
+<div class="flex items-center justify-between mb-4">
+<span class="font-label-md text-label-md text-on-tertiary-container uppercase tracking-tight">Revenus Visibilité (Mensuel)</span>
+<span class="material-symbols-outlined text-on-secondary-container">account_balance</span>
+</div>
+<div class="text-4xl font-bold text-primary mb-2">12,450,000</div>
+<div class="text-sm font-bold text-secondary mb-2">FCFA</div>
+<p class="text-body-sm text-on-tertiary-container">Augmentation de +14% suite à la promo Flash Orange Money.</p>
+<div class="mt-6 h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-3/4"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Promotion Section (Pure Admin) -->
+<section class="mt-16">
+<div class="flex justify-between items-center mb-8">
+<h2 class="font-h2 text-h2 text-primary">Gestion des Campagnes Promotionnelles</h2>
+<a class="text-primary font-label-md flex items-center gap-1 hover:underline" href="#">
+                        Éditeur de Campagnes
+                        <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Promo Card 1 -->
+<div class="relative group overflow-hidden rounded-xl bg-white border border-outline-variant security-shadow p-6">
+<div class="absolute top-0 right-0 p-4">
+<span class="bg-error-container text-on-error-container px-3 py-1 rounded-full text-xs font-bold">-25% Orange</span>
+</div>
+<span class="material-symbols-outlined text-primary mb-4 text-4xl">sell</span>
+<h4 class="font-bold text-lg mb-2">Offre de Lancement 2024</h4>
+<p class="text-on-tertiary-container text-sm mb-4">Réduction appliquée sur les forfaits 30 jours via Mobile Money.</p>
+<div class="flex items-center justify-between mt-auto pt-4 border-t border-outline-variant">
+<span class="text-xs text-on-tertiary-container uppercase tracking-wider font-bold">Expire le 31/08</span>
+<button class="text-primary font-semibold text-sm">Modifier</button>
+</div>
+</div>
+<!-- Promo Card 2 -->
+<div class="relative group overflow-hidden rounded-xl bg-white border border-outline-variant security-shadow p-6">
+<span class="material-symbols-outlined text-secondary mb-4 text-4xl">confirmation_number</span>
+<h4 class="font-bold text-lg mb-2">Coupons Partenaires</h4>
+<p class="text-on-tertiary-container text-sm mb-4">Génération massive de codes promo pour les agences certifiées.</p>
+<div class="flex items-center justify-between mt-auto pt-4 border-t border-outline-variant">
+<span class="text-xs text-on-tertiary-container uppercase tracking-wider font-bold">1,245 actifs</span>
+<button class="text-primary font-semibold text-sm">Gérer les codes</button>
+</div>
+</div>
+<!-- Promo Card 3 -->
+<div class="relative group overflow-hidden rounded-xl bg-slate-100 border border-outline-variant p-6 opacity-60">
+<span class="material-symbols-outlined text-primary mb-4 text-4xl">history</span>
+<h4 class="font-bold text-lg mb-2">Soldes Hivernales (2023)</h4>
+<p class="text-on-tertiary-container text-sm mb-4">Campagne terminée. Archivée pour les rapports statistiques.</p>
+<div class="flex items-center justify-between mt-auto pt-4 border-t border-outline-variant">
+<span class="text-xs text-on-tertiary-container uppercase tracking-wider font-bold">Statut: Archivé</span>
+<button class="text-on-tertiary-container font-semibold text-sm">Voir stats</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- Footer (Admin Footer) -->
+<footer class="bg-slate-900 dark:bg-black text-slate-400 font-manrope text-xs tracking-wide uppercase full-width border-t border-slate-800 w-full py-12 px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex flex-col gap-2">
+<span class="text-lg font-bold text-white">PROSERVE ADMIN PORTAL</span>
+<p>© 2024 INFRASTRUCTURE MARKETPLACE. TOUS DROITS RÉSERVÉS AU SYSTÈME.</p>
+</div>
+<nav class="flex flex-wrap justify-center gap-8">
+<a class="text-slate-500 hover:text-emerald-400 transition-colors" href="#">SÉCURITÉ INFRA</a>
+<a class="text-slate-500 hover:text-emerald-400 transition-colors" href="#">API DOCUMENTATION</a>
+<a class="text-slate-500 hover:text-emerald-400 transition-colors" href="#">POLITIQUE SYSTÈME</a>
+<a class="text-white underline transition-colors" href="#">FRANÇAIS (SYSTEM DEFAULT)</a>
+</nav>
+</footer>
+</body></html>

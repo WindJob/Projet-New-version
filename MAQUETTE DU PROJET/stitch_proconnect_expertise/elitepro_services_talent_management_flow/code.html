@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-container": "#7c839b",
+                        "tertiary": "#000000",
+                        "primary-fixed-dim": "#bec6e0",
+                        "secondary-fixed-dim": "#4edea3",
+                        "on-tertiary-fixed": "#0d1c2f",
+                        "surface-bright": "#f7f9fb",
+                        "on-secondary-fixed-variant": "#005236",
+                        "inverse-surface": "#2d3133",
+                        "outline": "#76777d",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed": "#002113",
+                        "inverse-on-surface": "#eff1f3",
+                        "background": "#f7f9fb",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#bec6e0",
+                        "tertiary-fixed-dim": "#b9c7e0",
+                        "tertiary-fixed": "#d5e3fd",
+                        "surface-dim": "#d8dadc",
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-background": "#191c1e",
+                        "surface-container-low": "#f2f4f6",
+                        "primary-container": "#131b2e",
+                        "on-tertiary-container": "#76859b",
+                        "tertiary-container": "#0d1c2f",
+                        "on-secondary-container": "#00714d",
+                        "surface-container": "#eceef0",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#c6c6cd",
+                        "primary-fixed": "#dae2fd",
+                        "secondary": "#006c49",
+                        "error": "#ba1a1a",
+                        "on-surface": "#191c1e",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed-variant": "#3a485c",
+                        "on-surface-variant": "#45464d",
+                        "surface": "#f7f9fb",
+                        "on-secondary": "#ffffff",
+                        "surface-variant": "#e0e3e5",
+                        "secondary-container": "#6cf8bb",
+                        "surface-container-high": "#e6e8ea",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-primary-fixed": "#131b2e",
+                        "primary": "#000000",
+                        "surface-tint": "#565e74"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "stack-lg": "2rem",
+                        "gutter": "1.5rem",
+                        "stack-xs": "0.5rem",
+                        "stack-md": "1rem",
+                        "margin-x": "2rem",
+                        "section-gap": "5rem"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "button": ["Inter"],
+                        "h1": ["Manrope"],
+                        "h2": ["Manrope"],
+                        "label-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "h3": ["Manrope"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                        "button": ["16px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "h1": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "h2": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.04em", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                        "h3": ["24px", {"lineHeight": "1.3", "letterSpacing": "0", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .security-shadow {
+            box-shadow: 0 10px 30px -5px rgba(19, 27, 46, 0.08);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-6 h-16 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md shadow-sm border-b border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-slate-900 dark:text-white font-h1">ProLink Enterprise</span>
+<nav class="hidden md:flex items-center gap-6">
+<a class="font-manrope text-sm font-medium tracking-tight text-slate-900 dark:text-white border-b-2 border-slate-900 dark:border-white pb-1" href="#">Find Services</a>
+<a class="font-manrope text-sm font-medium tracking-tight text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors duration-200" href="#">Messages</a>
+<a class="font-manrope text-sm font-medium tracking-tight text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors duration-200" href="#">Dashboard</a>
+<a class="font-manrope text-sm font-medium tracking-tight text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors duration-200" href="#">Resources</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 mr-4">
+<span class="material-symbols-outlined text-on-surface-variant p-2 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-full cursor-pointer transition-colors duration-200" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant p-2 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-full cursor-pointer transition-colors duration-200" data-icon="help">help</span>
+</div>
+<button class="font-button text-button px-4 py-2 text-slate-900 dark:text-slate-50 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-200">Sign In</button>
+<button class="font-button text-button px-5 py-2.5 bg-primary-container text-white rounded-lg active:opacity-80 active:scale-[0.98] transition-all">Post a Project</button>
+</div>
+</header>
+<main class="pt-16">
+<!-- Hero Section -->
+<section class="relative bg-white overflow-hidden py-24 md:py-32">
+<div class="absolute inset-0 opacity-10">
+<div class="absolute top-0 right-0 w-[600px] h-[600px] bg-secondary-container rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2"></div>
+<div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-primary-fixed rounded-full blur-[100px] translate-y-1/2 -translate-x-1/2"></div>
+</div>
+<div class="max-w-7xl mx-auto px-6 relative z-10 grid lg:grid-cols-2 gap-16 items-center">
+<div>
+<h1 class="font-h1 text-h1 text-primary-container mb-6 max-w-xl">
+                        Elite Talent for <span class="text-secondary">Enterprise</span> Performance.
+                    </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-lg">
+                        Access a vetted network of specialized independent professionals and agencies. Secure, scalable, and built for high-stakes service transactions.
+                    </p>
+<div class="security-shadow bg-white p-2 rounded-xl border border-outline-variant flex flex-col md:flex-row gap-2 max-w-2xl">
+<div class="flex-1 flex items-center px-4 py-3 gap-3">
+<span class="material-symbols-outlined text-on-primary-container" data-icon="search">search</span>
+<input class="w-full border-none focus:ring-0 font-body-md text-on-surface bg-transparent" placeholder="What service are you looking for?" type="text"/>
+</div>
+<button class="bg-primary-container text-white px-8 py-4 rounded-lg font-button text-button hover:bg-slate-800 transition-all flex items-center justify-center gap-2">
+                            Find Services
+                        </button>
+</div>
+<div class="mt-8 flex flex-wrap gap-4">
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-widest">Popular:</span>
+<a class="px-4 py-1.5 bg-surface-container rounded-full text-body-sm font-medium hover:bg-surface-container-high transition-colors" href="#">Strategic Consulting</a>
+<a class="px-4 py-1.5 bg-surface-container rounded-full text-body-sm font-medium hover:bg-surface-container-high transition-colors" href="#">Cloud Security</a>
+<a class="px-4 py-1.5 bg-surface-container rounded-full text-body-sm font-medium hover:bg-surface-container-high transition-colors" href="#">Risk Management</a>
+</div>
+</div>
+<div class="relative hidden lg:block">
+<div class="relative z-10 rounded-2xl overflow-hidden security-shadow border border-white/50">
+<img alt="Professional woman in business setting" class="w-full h-[500px] object-cover" data-alt="confident professional woman in a modern minimalist office with large windows and soft daylight reflecting off glass surfaces" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqDGElVnidUdLzZWYKwo1MwWJbG22CB9DmMKB90KjwGlvQe3L0M_0Gkuq1AciKAt7c8RNfNAwPEEWu587_1oIX4sJr642T8eWbs6R4gNSAAM7kIoYArpSdazPc4adrp7EOfkhdUJHLlSsNchD2B35IZJx4zlatIR1uMKh_3H05ygt-d4YOp28OueDWddHHinFGBLh0AN-qXkX2zJX1Yv4ihShQA7d17mkiyiGEADy7W_FL2S9R5ZsY6Tz5cUulXlYIdAQHPR_qri4"/>
+</div>
+<!-- Trust Floating Badge -->
+<div class="absolute -bottom-6 -left-6 z-20 bg-white p-6 rounded-xl security-shadow border border-slate-100 flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" data-icon="verified_user" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+</div>
+<div>
+<div class="font-label-md text-label-md text-primary-container">ISO 27001 Certified</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Global Security Standards</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Trust Badges Section -->
+<section class="bg-surface-container-low py-12 border-y border-slate-200">
+<div class="max-w-7xl mx-auto px-6">
+<div class="flex flex-wrap justify-center md:justify-between items-center gap-12 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-container" data-icon="lock" style="font-variation-settings: 'FILL' 1;">lock</span>
+<span class="font-label-md text-label-md">SECURE PAYMENTS</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-container" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-label-md text-label-md">VETTED PROFILES</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-container" data-icon="policy" style="font-variation-settings: 'FILL' 1;">policy</span>
+<span class="font-label-md text-label-md">SLA COMPLIANCE</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-container" data-icon="support_agent" style="font-variation-settings: 'FILL' 1;">support_agent</span>
+<span class="font-label-md text-label-md">24/7 PRIORITY SUPPORT</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Categories Bento Grid -->
+<section class="py-section-gap">
+<div class="max-w-7xl mx-auto px-6">
+<div class="mb-12">
+<h2 class="font-h2 text-h2 text-primary-container mb-4 text-center md:text-left">Specialized Expertise</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl text-center md:text-left">Navigate through our ecosystem of premium enterprise-ready services.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 md:grid-rows-2 gap-6 h-auto md:h-[600px]">
+<div class="md:col-span-2 md:row-span-2 relative rounded-2xl overflow-hidden group border border-slate-200 shadow-sm bg-white p-8 flex flex-col justify-end">
+<div class="absolute inset-0 z-0 opacity-10 group-hover:scale-110 transition-transform duration-700">
+<img alt="Analytics dashboard" class="w-full h-full object-cover" data-alt="abstract business data visualization with glowing lines and corporate graphs on a dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKqwAOfQlMOxD5AfNWRHbosa4Tysf6AA_DmhoEfv0dQgNMjmT5-G-mF7mDEsRY-iIjUayZLmTxhA_GxYo11gzJVoqzyBVb2ziIxlayqF-bxi9o3xx3cTzv4_mfMOl7H06_4irBNEJAQlSMZL9ODevAxS-cfSVFtATpl-eKcOQGdnANlCgBPhLiSdWheRFYs5Flxl-4CqVOcKb2IOIe1aLY1DC62LFCN5CtLA2lAsoffD9iSkNCDF6m7H2nw7bGfXJEplsq9g26ROo"/>
+</div>
+<div class="relative z-10">
+<div class="w-14 h-14 bg-primary-container text-white rounded-xl flex items-center justify-center mb-6">
+<span class="material-symbols-outlined" data-icon="monitoring">monitoring</span>
+</div>
+<h3 class="font-h3 text-h3 text-primary-container mb-2">Strategy &amp; Analytics</h3>
+<p class="font-body-md text-on-surface-variant mb-6">Market expansion, data science, and digital transformation roadmaps.</p>
+<a class="text-secondary font-button flex items-center gap-2 hover:gap-3 transition-all" href="#">Explore Category <span class="material-symbols-outlined">arrow_forward</span></a>
+</div>
+</div>
+<div class="relative rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-white p-6 hover:shadow-md transition-all">
+<div class="w-12 h-12 bg-secondary-container text-secondary rounded-lg flex items-center justify-center mb-4">
+<span class="material-symbols-outlined" data-icon="code">code</span>
+</div>
+<h4 class="font-h3 text-lg font-bold text-primary-container mb-2">Engineering</h4>
+<p class="font-body-sm text-on-surface-variant">Cloud architecture, AI integration, and full-stack enterprise systems.</p>
+</div>
+<div class="relative rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-white p-6 hover:shadow-md transition-all">
+<div class="w-12 h-12 bg-tertiary-fixed text-on-tertiary-fixed-variant rounded-lg flex items-center justify-center mb-4">
+<span class="material-symbols-outlined" data-icon="security">security</span>
+</div>
+<h4 class="font-h3 text-lg font-bold text-primary-container mb-2">Legal &amp; Risk</h4>
+<p class="font-body-sm text-on-surface-variant">Compliance auditing, IP protection, and corporate governance.</p>
+</div>
+<div class="md:col-span-2 relative rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-white p-8 flex items-center justify-between hover:shadow-md transition-all">
+<div class="max-w-xs">
+<h4 class="font-h3 text-h3 text-primary-container mb-2">Marketing</h4>
+<p class="font-body-md text-on-surface-variant">Brand repositioning, high-scale acquisition, and enterprise PR.</p>
+</div>
+<div class="w-24 h-24 bg-surface-container-high rounded-full flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-4xl text-primary-container" data-icon="campaign">campaign</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- How It Works Section -->
+<section class="bg-primary-container text-white py-section-gap">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-20">
+<span class="text-secondary font-label-md tracking-widest uppercase mb-4 block">Process</span>
+<h2 class="font-h2 text-h2 text-white mb-6">Engineered for Efficiency</h2>
+<p class="font-body-lg text-on-primary-container max-w-2xl mx-auto">Our rigorous selection and management process ensures zero friction from RFP to delivery.</p>
+</div>
+<div class="grid md:grid-cols-3 gap-12">
+<div class="relative group">
+<div class="mb-8 flex items-baseline gap-4">
+<span class="text-6xl font-black text-secondary/20 font-h1 group-hover:text-secondary/40 transition-colors">01</span>
+<div class="h-0.5 flex-1 bg-white/10 mt-8 relative">
+<div class="absolute right-0 -top-1 w-2 h-2 rounded-full bg-secondary"></div>
+</div>
+</div>
+<h3 class="font-h3 text-h3 mb-4">Scope &amp; Match</h3>
+<p class="font-body-md text-on-primary-container">Post your project requirements and our proprietary algorithm matches you with the top 3% of specialized talent.</p>
+</div>
+<div class="relative group">
+<div class="mb-8 flex items-baseline gap-4">
+<span class="text-6xl font-black text-secondary/20 font-h1 group-hover:text-secondary/40 transition-colors">02</span>
+<div class="h-0.5 flex-1 bg-white/10 mt-8 relative">
+<div class="absolute right-0 -top-1 w-2 h-2 rounded-full bg-secondary"></div>
+</div>
+</div>
+<h3 class="font-h3 text-h3 mb-4">Secure Collaboration</h3>
+<p class="font-body-md text-on-primary-container">Contracting, compliance checks, and payments are managed within our encrypted portal under unified Master Service Agreements.</p>
+</div>
+<div class="relative group">
+<div class="mb-8 flex items-baseline gap-4">
+<span class="text-6xl font-black text-secondary/20 font-h1 group-hover:text-secondary/40 transition-colors">03</span>
+<div class="h-0.5 flex-1 bg-white/10 mt-8"></div>
+</div>
+<h3 class="font-h3 text-h3 mb-4">Milestone Delivery</h3>
+<p class="font-body-md text-on-primary-container">Review work against KPIs, approve milestones, and release payments with full financial audit trails and reporting.</p>
+</div>
+</div>
+<div class="mt-20 bg-white/5 rounded-2xl p-8 border border-white/10 flex flex-col md:flex-row items-center justify-between gap-8">
+<div class="flex items-center gap-6">
+<div class="w-16 h-16 rounded-full bg-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-3xl text-primary-container" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<div>
+<h4 class="font-h3 text-xl mb-1">Guaranteed Outcomes</h4>
+<p class="font-body-sm text-on-primary-container">Every project is covered by our Enterprise Escrow Protection.</p>
+</div>
+</div>
+<button class="bg-secondary text-on-secondary px-8 py-4 rounded-lg font-button text-button hover:opacity-90 transition-all">Get Started Today</button>
+</div>
+</div>
+</section>
+<!-- Security Banner -->
+<section class="py-16">
+<div class="max-w-7xl mx-auto px-6">
+<div class="bg-secondary-fixed/20 border border-secondary-fixed p-10 rounded-3xl flex flex-col md:flex-row gap-10 items-center">
+<div class="flex-1">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-secondary-fixed rounded-full text-on-secondary-fixed-variant text-label-sm font-label-sm mb-6">
+<span class="material-symbols-outlined text-sm" data-icon="lock">lock</span>
+                            ENTERPRISE SECURITY
+                        </div>
+<h2 class="font-h2 text-h2 text-primary-container mb-4">Security is our Foundation</h2>
+<p class="font-body-lg text-on-surface-variant">We implement military-grade encryption, rigorous background checks, and automated compliance monitoring to ensure your corporate data and intellectual property remain protected at all times.</p>
+</div>
+<div class="w-full md:w-1/3 grid grid-cols-2 gap-4">
+<div class="bg-white p-4 rounded-xl security-shadow border border-slate-100 text-center">
+<div class="font-h3 text-primary-container">256-bit</div>
+<div class="text-label-sm text-on-surface-variant">AES ENCRYPTION</div>
+</div>
+<div class="bg-white p-4 rounded-xl security-shadow border border-slate-100 text-center">
+<div class="font-h3 text-primary-container">100%</div>
+<div class="text-label-sm text-on-surface-variant">VETTED TALENT</div>
+</div>
+<div class="bg-white p-4 rounded-xl security-shadow border border-slate-100 text-center">
+<div class="font-h3 text-primary-container">SSO</div>
+<div class="text-label-sm text-on-surface-variant">READY ACCESS</div>
+</div>
+<div class="bg-white p-4 rounded-xl security-shadow border border-slate-100 text-center">
+<div class="font-h3 text-primary-container">GDPR</div>
+<div class="text-label-sm text-on-surface-variant">COMPLIANT</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800">
+<div class="w-full py-8 px-6 flex flex-col md:flex-row justify-between items-center max-w-7xl mx-auto">
+<div class="mb-6 md:mb-0">
+<span class="font-bold text-slate-900 dark:text-white font-manrope mr-4">ProLink Enterprise</span>
+<span class="font-manrope text-xs text-slate-500 dark:text-slate-400">© 2024 ProLink Enterprise. All rights reserved.</span>
+</div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="font-manrope text-xs text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all" href="#">Terms of Service</a>
+<a class="font-manrope text-xs text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all underline text-slate-900 dark:text-white" href="#">Privacy Policy</a>
+<a class="font-manrope text-xs text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all" href="#">Security Compliance</a>
+<a class="font-manrope text-xs text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all" href="#">Cookie Settings</a>
+</div>
+</div>
+</footer>
+</body></html>

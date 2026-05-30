@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-container": "#76859b",
+                    "on-primary-container": "#7c839b",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed": "#131b2e",
+                    "primary-container": "#131b2e",
+                    "inverse-surface": "#2d3133",
+                    "on-secondary-container": "#00714d",
+                    "surface-variant": "#e0e3e5",
+                    "surface-container-highest": "#e0e3e5",
+                    "on-surface-variant": "#45464d",
+                    "inverse-primary": "#bec6e0",
+                    "surface": "#f7f9fb",
+                    "surface-bright": "#f7f9fb",
+                    "primary": "#000000",
+                    "primary-fixed": "#dae2fd",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed": "#d5e3fd",
+                    "on-surface": "#191c1e",
+                    "outline-variant": "#c6c6cd",
+                    "on-tertiary-fixed": "#0d1c2f",
+                    "surface-dim": "#d8dadc",
+                    "tertiary-container": "#0d1c2f",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "surface-container-low": "#f2f4f6",
+                    "secondary": "#006c49",
+                    "on-tertiary-fixed-variant": "#3a485c",
+                    "on-secondary-fixed-variant": "#005236",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "surface-container": "#eceef0",
+                    "inverse-on-surface": "#eff1f3",
+                    "on-background": "#191c1e",
+                    "error-container": "#ffdad6",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-high": "#e6e8ea",
+                    "tertiary": "#000000",
+                    "outline": "#76777d",
+                    "on-secondary-fixed": "#002113",
+                    "tertiary-fixed-dim": "#b9c7e0",
+                    "secondary-fixed-dim": "#4edea3",
+                    "on-error-container": "#93000a",
+                    "surface-tint": "#565e74",
+                    "primary-fixed-dim": "#bec6e0",
+                    "secondary-fixed": "#6ffbbe",
+                    "background": "#f7f9fb",
+                    "secondary-container": "#6cf8bb",
+                    "on-error": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "section-gap": "5rem",
+                    "gutter": "1.5rem",
+                    "container-max": "1280px",
+                    "stack-md": "1rem",
+                    "margin-x": "2rem",
+                    "stack-xs": "0.5rem",
+                    "stack-lg": "2rem"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "button": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "h3": ["Manrope"],
+                    "h2": ["Manrope"],
+                    "body-sm": ["Inter"],
+                    "h1": ["Manrope"]
+            },
+            "fontSize": {
+                    "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                    "button": ["16px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.04em", "fontWeight": "500"}],
+                    "h3": ["24px", {"lineHeight": "1.3", "letterSpacing": "0", "fontWeight": "600"}],
+                    "h2": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                    "h1": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .security-shadow {
+            box-shadow: 0 10px 30px -12px rgba(19, 27, 46, 0.08);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md overflow-hidden h-screen flex">
+<!-- SideNavBar (Authority: JSON & Contextual mapping) -->
+<aside class="fixed left-0 top-0 h-full flex flex-col p-4 z-40 bg-slate-50 border-r border-slate-200 h-screen w-64 font-manrope text-sm transition-all duration-200 ease-in-out">
+<div class="mb-8 px-4">
+<h1 class="text-lg font-black text-slate-900">ProLink Service</h1>
+<p class="text-[10px] text-slate-500 font-bold uppercase tracking-widest mt-1">Console Admin</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 text-slate-600 px-4 py-2 hover:bg-slate-100 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Tableau de bord</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 px-4 py-2 hover:bg-slate-100 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="work">work</span>
+<span>Missions</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 px-4 py-2 hover:bg-slate-100 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+<span>Vérification Documents</span>
+</a>
+<!-- Active State for Logs/Audit mapping to Paramètres or a new logical group -->
+<a class="flex items-center gap-3 bg-slate-200 text-slate-900 rounded-lg px-4 py-2 font-bold" href="#">
+<span class="material-symbols-outlined" data-icon="security" style="font-variation-settings: 'FILL' 1;">security</span>
+<span>Audit &amp; Sécurité</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 px-4 py-2 hover:bg-slate-100 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span>Paiements MTN/Orange</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 px-4 py-2 hover:bg-slate-100 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="location_on">location_on</span>
+<span>Géolocalisation</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 px-4 py-2 hover:bg-slate-100 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Paramètres</span>
+</a>
+</nav>
+<div class="mt-auto space-y-1 pt-4 border-t border-slate-200">
+<div class="px-4 py-3 bg-white rounded-xl border border-slate-200 mb-4 security-shadow">
+<div class="flex items-center gap-2 mb-1">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+<span class="text-[10px] font-bold text-emerald-700">Système Sain</span>
+</div>
+<p class="text-[11px] text-slate-500">Dernier scan : Il y a 2 min</p>
+</div>
+<a class="flex items-center gap-3 text-slate-600 px-4 py-2 hover:bg-slate-100 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span>Aide &amp; Support</span>
+</a>
+<a class="flex items-center gap-3 text-error px-4 py-2 hover:bg-red-50 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Déconnexion</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-64 flex flex-col h-screen overflow-hidden">
+<!-- TopAppBar (Authority: JSON) -->
+<header class="flex justify-between items-center w-full px-6 py-3 max-w-full bg-white text-slate-900 font-manrope text-sm font-medium border-b border-slate-200 shadow-sm z-30">
+<div class="flex items-center gap-4">
+<h2 class="text-lg font-bold tracking-tight text-slate-900">Journal d'Audit</h2>
+<div class="h-4 w-px bg-slate-200"></div>
+<div class="flex gap-4">
+<span class="text-slate-500">Expertises</span>
+<span class="text-slate-500">Vérification AI</span>
+<span class="text-slate-500">Aide</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+<input class="pl-10 pr-4 py-1.5 bg-slate-100 border-none rounded-full text-xs w-64 focus:ring-2 focus:ring-primary-container transition-all" placeholder="Rechercher un ID, une IP ou une action..." type="text"/>
+</div>
+<button class="flex items-center gap-2 px-3 py-1.5 bg-primary-container text-on-primary rounded-lg text-xs font-bold transition-all scale-95 active:opacity-80">
+<span class="material-symbols-outlined text-sm" data-icon="download">download</span>
+                    Exporter CSV
+                </button>
+<div class="h-4 w-px bg-slate-200"></div>
+<div class="flex items-center gap-3 pl-2">
+<div class="text-right">
+<p class="text-xs font-bold">Admin Central</p>
+<p class="text-[10px] text-emerald-600 font-medium">En ligne</p>
+</div>
+<img alt="Profil Admin" class="w-8 h-8 rounded-full border border-slate-200 object-cover" data-alt="professional portrait of a confident male executive in a charcoal suit with soft office lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBACm1kYI41D3C8bC38FrcYuZqHHgIJ4JdibUR4RFk3JdlNwElJGMVt8CzRAwvg3W-1vXk_Id2Vws3-QbX2RXfvWlqchokCnn5uYCIfsWE-BwMzdCrLhtYqLtbBfmFTlspMSrLxVRxtAza4hMkrSaqmhq4kGgdVCPwAPRTjN-rZB7E4sG59SHkvbzK9cMcs9JQma4jjNG0WyzNL0XVco82CQZJ2WsqEdlzwoB5KFtcpKjQnQ393UcYyiCL4T1vBUSQKi8TvOCdHgBU"/>
+</div>
+</div>
+</header>
+<!-- Content Area -->
+<div class="flex-1 p-6 overflow-y-auto custom-scrollbar bg-surface-container-low">
+<!-- Security Overview Cards (Modern Corporate Aesthetic) -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+<div class="bg-white p-5 rounded-xl border border-slate-200 security-shadow group hover:border-primary transition-all">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-slate-100 rounded-lg text-primary">
+<span class="material-symbols-outlined" data-icon="login">login</span>
+</div>
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">Aujourd'hui</span>
+</div>
+<h4 class="text-2xl font-h2 font-black text-slate-900">42</h4>
+<p class="text-sm font-body-sm text-slate-500">Connexions Admin</p>
+</div>
+<div class="bg-white p-5 rounded-xl border border-slate-200 security-shadow group hover:border-error transition-all">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-red-50 rounded-lg text-error">
+<span class="material-symbols-outlined" data-icon="gavel">gavel</span>
+</div>
+<span class="text-[10px] font-bold text-error uppercase tracking-tighter">Urgent</span>
+</div>
+<h4 class="text-2xl font-h2 font-black text-slate-900">12</h4>
+<p class="text-sm font-body-sm text-slate-500">Bannissements</p>
+</div>
+<div class="bg-white p-5 rounded-xl border border-slate-200 security-shadow group hover:border-secondary transition-all">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-emerald-50 rounded-lg text-secondary">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+</div>
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">Tarification</span>
+</div>
+<h4 class="text-2xl font-h2 font-black text-slate-900">08</h4>
+<p class="text-sm font-body-sm text-slate-500">Modifs de tarifs</p>
+</div>
+<div class="bg-white p-5 rounded-xl border border-slate-200 security-shadow group hover:border-primary-container transition-all">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-blue-50 rounded-lg text-primary-container">
+<span class="material-symbols-outlined" data-icon="person_off">person_off</span>
+</div>
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">Compte</span>
+</div>
+<h4 class="text-2xl font-h2 font-black text-slate-900">03</h4>
+<p class="text-sm font-body-sm text-slate-500">Suppressions effectuées</p>
+</div>
+</div>
+<!-- Audit Table Section -->
+<div class="bg-white rounded-xl border border-slate-200 security-shadow overflow-hidden">
+<div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
+<div>
+<h3 class="text-lg font-h3 text-slate-900">Journal technique des événements</h3>
+<p class="text-xs text-slate-500">Historique complet des actions sensibles du système</p>
+</div>
+<div class="flex gap-2">
+<select class="text-xs border-slate-200 rounded-lg bg-white focus:ring-primary py-1.5 px-3">
+<option>Toutes les actions</option>
+<option>Sécurité</option>
+<option>Tarifs</option>
+<option>Utilisateurs</option>
+</select>
+<button class="p-2 text-slate-500 hover:bg-slate-100 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-xl">filter_list</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50/80 border-b border-slate-100">
+<th class="px-6 py-4 text-[11px] font-black text-slate-500 uppercase tracking-wider">Horodatage</th>
+<th class="px-6 py-4 text-[11px] font-black text-slate-500 uppercase tracking-wider">ID Utilisateur / Admin</th>
+<th class="px-6 py-4 text-[11px] font-black text-slate-500 uppercase tracking-wider">Action effectuée</th>
+<th class="px-6 py-4 text-[11px] font-black text-slate-500 uppercase tracking-wider">Adresse IP</th>
+<th class="px-6 py-4 text-[11px] font-black text-slate-500 uppercase tracking-wider">Statut</th>
+<th class="px-6 py-4 text-[11px] font-black text-slate-500 uppercase tracking-wider text-right">Détails</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 font-body-sm">
+<!-- Row 1 -->
+<tr class="hover:bg-slate-50/50 transition-colors">
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="text-sm font-medium text-slate-900">24 Oct 2024</div>
+<div class="text-[10px] text-slate-400">14:22:05 (UTC+1)</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-slate-900 text-white flex items-center justify-center text-[10px] font-bold">AC</div>
+<div>
+<div class="text-sm font-bold text-slate-900">admin_central_01</div>
+<div class="text-[10px] text-slate-500">ID: #88219</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm text-slate-900">Modification de tarif</span>
+<span class="text-[10px] text-emerald-600 bg-emerald-50 px-1.5 rounded self-start mt-1 font-bold">Secteur: BTP</span>
+</div>
+</td>
+<td class="px-6 py-4 font-mono text-xs text-slate-600">192.168.1.45</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">
+<span class="w-1 h-1 rounded-full bg-emerald-600"></span> Succès
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-slate-50/50 transition-colors bg-red-50/20">
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="text-sm font-medium text-slate-900">24 Oct 2024</div>
+<div class="text-[10px] text-slate-400">14:05:12 (UTC+1)</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-slate-200 text-slate-600 flex items-center justify-center text-[10px] font-bold">SM</div>
+<div>
+<div class="text-sm font-bold text-slate-900">support_mod_02</div>
+<div class="text-[10px] text-slate-500">ID: #44012</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm text-slate-900">Bannissement permanent</span>
+<span class="text-[10px] text-red-600 bg-red-50 px-1.5 rounded self-start mt-1 font-bold">User: #99238 (Fraude)</span>
+</div>
+</td>
+<td class="px-6 py-4 font-mono text-xs text-slate-600">105.235.12.89</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">
+<span class="w-1 h-1 rounded-full bg-amber-600"></span> Revue Requise
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-slate-50/50 transition-colors">
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="text-sm font-medium text-slate-900">24 Oct 2024</div>
+<div class="text-[10px] text-slate-400">13:50:33 (UTC+1)</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-slate-900 text-white flex items-center justify-center text-[10px] font-bold">AC</div>
+<div>
+<div class="text-sm font-bold text-slate-900">admin_central_01</div>
+<div class="text-[10px] text-slate-500">ID: #88219</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm text-slate-900">Suppression de compte</span>
+<span class="text-[10px] text-slate-500 bg-slate-100 px-1.5 rounded self-start mt-1 font-bold">User: #11293 (Inactif)</span>
+</div>
+</td>
+<td class="px-6 py-4 font-mono text-xs text-slate-600">192.168.1.45</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">
+<span class="w-1 h-1 rounded-full bg-emerald-600"></span> Succès
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-slate-50/50 transition-colors">
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="text-sm font-medium text-slate-900">24 Oct 2024</div>
+<div class="text-[10px] text-slate-400">13:45:01 (UTC+1)</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-slate-200 text-slate-600 flex items-center justify-center text-[10px] font-bold">AI</div>
+<div>
+<div class="text-sm font-bold text-slate-900">system_ai_verify</div>
+<div class="text-[10px] text-slate-500">Automated Audit</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm text-slate-900">Vérification Documents</span>
+<span class="text-[10px] text-secondary bg-secondary-container px-1.5 rounded self-start mt-1 font-bold">CNI Approuvée</span>
+</div>
+</td>
+<td class="px-6 py-4 font-mono text-xs text-slate-600">localhost:8080</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">
+<span class="w-1 h-1 rounded-full bg-emerald-600"></span> Auto-Validé
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">visibility</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination (Modern Corporate Footer Style) -->
+<div class="px-6 py-4 border-t border-slate-100 flex items-center justify-between text-xs bg-slate-50/30">
+<span class="text-slate-500">Affichage de <span class="font-bold text-slate-900">1 - 25</span> sur <span class="font-bold text-slate-900">1,402</span> événements</span>
+<div class="flex gap-1">
+<button class="w-8 h-8 flex items-center justify-center rounded border border-slate-200 text-slate-400 hover:bg-white transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded bg-primary-container text-white font-bold">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-slate-200 text-slate-600 hover:bg-white transition-colors">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-slate-200 text-slate-600 hover:bg-white transition-colors">3</button>
+<span class="w-8 h-8 flex items-center justify-center text-slate-400">...</span>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-slate-200 text-slate-600 hover:bg-white transition-colors">56</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-slate-200 text-slate-400 hover:bg-white transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Security Banner (Authority: Style Guidance) -->
+<div class="mt-8 p-4 bg-blue-50 border border-blue-100 rounded-xl flex items-start gap-4">
+<div class="p-2 bg-white rounded-lg shadow-sm text-blue-600">
+<span class="material-symbols-outlined" data-icon="lock" style="font-variation-settings: 'FILL' 1;">lock</span>
+</div>
+<div>
+<h5 class="text-sm font-bold text-blue-900">Protocole de Sécurité Audit</h5>
+<p class="text-xs text-blue-700 mt-1 leading-relaxed">
+                        Ces journaux sont immuables et conservés pendant 365 jours conformément aux normes de sécurité ProLink. 
+                        Toute tentative d'accès non autorisé au journal technique déclenche une alerte critique auprès du CSO.
+                    </p>
+</div>
+</div>
+<!-- Footer (Authority: JSON & Responsive Pivot) -->
+<footer class="mt-section-gap w-full py-8 border-t border-slate-100 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-manrope text-slate-500">
+<div class="flex items-center gap-6">
+<span class="font-bold text-slate-900">ProLink.</span>
+<span>© 2024 ProLink. Sécurisé par AI Verification.</span>
+</div>
+<div class="flex gap-6">
+<a class="hover:text-emerald-600 transition-colors" href="#">Conditions d'utilisation</a>
+<a class="hover:text-emerald-600 transition-colors" href="#">Confidentialité</a>
+<a class="hover:text-emerald-600 transition-colors" href="#">Sécurité</a>
+<a class="hover:text-emerald-600 transition-colors" href="#">Partenaires Orange/MTN</a>
+</div>
+</footer>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,28 @@
+# ============================================
+# Dépendances pour les Tests - Plateforme
+# ============================================
+
+# Framework de test
+pytest==7.4.3
+pytest-cov==4.1.0
+pytest-asyncio==0.21.1
+pytest-xdist==3.5.0
+
+# Client HTTP pour tests API
+httpx==0.26.0
+
+# Génération de données de test
+faker==21.0.0
+
+# Mocking
+unittest2==1.1.2
+mock==5.1.0
+
+# Tests de performance (optionnel)
+locust==2.20.0
+
+# Qualité de code (optionnel)
+flake8==7.0.0
+black==23.12.1
+isort==5.13.2
+pylint==3.0.3

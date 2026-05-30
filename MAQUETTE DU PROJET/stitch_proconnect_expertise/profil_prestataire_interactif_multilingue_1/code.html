@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-container": "#7c839b",
+                        "tertiary": "#000000",
+                        "primary-fixed-dim": "#bec6e0",
+                        "secondary-fixed-dim": "#4edea3",
+                        "on-tertiary-fixed": "#0d1c2f",
+                        "surface-bright": "#f7f9fb",
+                        "on-secondary-fixed-variant": "#005236",
+                        "inverse-surface": "#2d3133",
+                        "outline": "#76777d",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed": "#002113",
+                        "inverse-on-surface": "#eff1f3",
+                        "background": "#f7f9fb",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#bec6e0",
+                        "tertiary-fixed-dim": "#b9c7e0",
+                        "tertiary-fixed": "#d5e3fd",
+                        "surface-dim": "#d8dadc",
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-background": "#191c1e",
+                        "surface-container-low": "#f2f4f6",
+                        "primary-container": "#131b2e",
+                        "on-tertiary-container": "#76859b",
+                        "tertiary-container": "#0d1c2f",
+                        "on-secondary-container": "#00714d",
+                        "surface-container": "#eceef0",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#c6c6cd",
+                        "primary-fixed": "#dae2fd",
+                        "secondary": "#006c49",
+                        "error": "#ba1a1a",
+                        "on-surface": "#191c1e",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed-variant": "#3a485c",
+                        "on-surface-variant": "#45464d",
+                        "surface": "#f7f9fb",
+                        "on-secondary": "#ffffff",
+                        "surface-variant": "#e0e3e5",
+                        "secondary-container": "#6cf8bb",
+                        "surface-container-high": "#e6e8ea",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-primary-fixed": "#131b2e",
+                        "primary": "#0F172A",
+                        "surface-tint": "#565e74"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "stack-lg": "2rem",
+                        "gutter": "1.5rem",
+                        "stack-xs": "0.5rem",
+                        "stack-md": "1rem",
+                        "margin-x": "2rem",
+                        "section-gap": "5rem"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "button": ["Inter"],
+                        "h1": ["Manrope"],
+                        "h2": ["Manrope"],
+                        "label-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "h3": ["Manrope"],
+                        "label-md": ["Inter"],
+                        "manrope": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                        "button": ["16px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "h1": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "h2": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.04em", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                        "h3": ["24px", {"lineHeight": "1.3", "letterSpacing": "0", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .security-shadow {
+            box-shadow: 0 10px 40px -10px rgba(19, 27, 46, 0.08);
+        }
+        .rating-star:hover, .rating-star.active {
+            font-variation-settings: 'FILL' 1;
+            color: #fbbf24;
+        }
+    </style>
+</head>
+<body class="bg-background font-body-md text-on-surface">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-6 h-16 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-slate-900 dark:text-white">ProLink Enterprise</span>
+<div class="hidden md:flex gap-6">
+<a class="font-manrope text-sm font-medium tracking-tight text-slate-900 dark:text-white border-b-2 border-slate-900 dark:border-white pb-1" href="#">Trouver des services</a>
+<a class="font-manrope text-sm font-medium tracking-tight text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors duration-200" href="#">Messages</a>
+<a class="font-manrope text-sm font-medium tracking-tight text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors duration-200" href="#">Tableau de bord</a>
+<a class="font-manrope text-sm font-medium tracking-tight text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors duration-200" href="#">Ressources</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<!-- Language Selector -->
+<div class="flex items-center border border-outline-variant rounded-full px-3 py-1 bg-surface-container-low mr-2">
+<span class="text-[12px] font-bold text-primary mr-1">FR</span>
+<span class="text-[12px] text-outline">/</span>
+<button class="text-[12px] font-medium text-outline hover:text-primary transition-colors ml-1">EN</button>
+</div>
+<div class="flex items-center gap-2 mr-4">
+<span class="material-symbols-outlined text-slate-500 cursor-pointer hover:bg-slate-50 p-2 rounded-full transition-colors" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined text-slate-500 cursor-pointer hover:bg-slate-50 p-2 rounded-full transition-colors" data-icon="help">help</span>
+</div>
+<button class="bg-primary-container text-white px-4 py-2 rounded font-button text-button hover:opacity-90 active:scale-[0.98] transition-all">Publier un projet</button>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-slate-200">
+<img alt="User profile avatar" data-alt="professional headshot of a business executive in a dark suit with a clean office background and natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6_mlNAo12PVd1IIur4_dfmV-1eMVV5cxYxWBQqeEDCNH0FN0VgPNVQIWQvTBMfzKzuproTJKCitoQEhdbCNkVL0jEe6ZjBC4MKGK49VXtTDe0KcRDdZUHTPdi-mxOJ8NoZSYziKxMVkqztndd0CH4ps49QRYjH__AMUtydQFJuJkTG65tHtT8fobVlnmr5p3UYuBZ-wega7HKGCfYYaycQf-Pa8Bwk_dK7YWcKSHFqHJuYCiHFbJOO5uqhHdv9EPPObxOurtHIJo"/>
+</div>
+</div>
+</nav>
+<main class="pt-24 pb-20 px-6 max-w-7xl mx-auto grid grid-cols-12 gap-8">
+<!-- Profile Sidebar -->
+<aside class="col-span-12 lg:col-span-4 flex flex-col gap-6">
+<!-- Header Card -->
+<div class="bg-white border border-outline-variant p-8 rounded-xl security-shadow flex flex-col items-center text-center">
+<div class="relative mb-6">
+<div class="w-32 h-32 rounded-full border-4 border-white shadow-md overflow-hidden">
+<img alt="Profile" data-alt="close-up of a professional female consultant with a confident smile, wearing a blazer in a modern architectural setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9Fmj4XtK2LIMNX1ZgZy1cdoTQxZpoo64hHm5lkU5SDudHyqkqqkacaAb_sQ7RXqAMHatIPnHcy7Wj-gqfHMXdXC4HNc-2DbSlHi5U0xemva8VEO2Jc0csIJxECMXNf0u7OT9rzmzrtFi_pHXSvTeIr6Rx-YKF5GD64vszVqoQlPaSzjYCbpU-HMjbCvhvuSy1VUJXoN1hFp0g0SR4wF7N3W8BAEHxh4jh6RvzR_KXb-nUlzrDq3y2Irlk_tseyzmoFGGXsjnf2X8"/>
+</div>
+<div class="absolute bottom-1 right-1 bg-secondary-container text-on-secondary-container px-2 py-1 rounded-full flex items-center gap-1 shadow-sm border border-white">
+<span class="material-symbols-outlined text-[14px]" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="text-[10px] font-bold uppercase tracking-wider">Vérifié</span>
+</div>
+</div>
+<h1 class="font-h2 text-h2 text-on-surface mb-1">Elena Rodriguez</h1>
+<p class="font-body-md text-on-primary-container mb-4">Architecte Systèmes Senior &amp; Consultante Sécurité</p>
+<div class="flex flex-col items-center gap-2 mb-6">
+<div class="flex text-yellow-400">
+<span class="material-symbols-outlined scale-110" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined scale-110" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined scale-110" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined scale-110" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined scale-110" data-icon="star_half" style="font-variation-settings: 'FILL' 1;">star_half</span>
+</div>
+<span class="font-label-md text-on-surface text-lg">4.9 <span class="text-on-primary-container font-normal">(124 avis)</span></span>
+</div>
+<div class="w-full grid grid-cols-2 gap-4 py-6 border-y border-slate-100 mb-6">
+<div class="text-left">
+<p class="text-label-sm font-label-sm text-outline mb-1 uppercase tracking-widest">Tarif</p>
+<p class="text-h3 font-h3 text-on-surface">185€<span class="text-body-sm font-normal text-on-primary-container">/h</span></p>
+</div>
+<div class="text-left">
+<p class="text-label-sm font-label-sm text-outline mb-1 uppercase tracking-widest">Expérience</p>
+<p class="text-h3 font-h3 text-on-surface">12+<span class="text-body-sm font-normal text-on-primary-container">ans</span></p>
+</div>
+</div>
+<div class="flex flex-col w-full gap-3">
+<button class="w-full bg-primary text-white py-4 rounded-lg font-button text-button shadow-sm hover:opacity-95 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+                        Envoyer un message
+                    </button>
+<button class="w-full bg-primary-container text-white py-4 rounded-lg font-button text-button shadow-sm hover:opacity-95 transition-all">Réserver un service</button>
+<button class="w-full bg-white border border-outline text-on-surface py-4 rounded-lg font-button text-button hover:bg-slate-50 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" data-icon="chat_bubble_outline">chat_bubble_outline</span>
+                        Discuter avec le prestataire
+                    </button>
+</div>
+</div>
+<!-- Review Action Card -->
+<div class="bg-white border border-outline-variant p-6 rounded-xl security-shadow">
+<h3 class="font-label-md text-on-surface uppercase tracking-widest mb-4">Laisser un avis</h3>
+<div class="flex gap-1 mb-4 justify-center">
+<span class="material-symbols-outlined text-slate-300 cursor-pointer rating-star active" data-icon="star">star</span>
+<span class="material-symbols-outlined text-slate-300 cursor-pointer rating-star active" data-icon="star">star</span>
+<span class="material-symbols-outlined text-slate-300 cursor-pointer rating-star active" data-icon="star">star</span>
+<span class="material-symbols-outlined text-slate-300 cursor-pointer rating-star active" data-icon="star">star</span>
+<span class="material-symbols-outlined text-slate-300 cursor-pointer rating-star" data-icon="star">star</span>
+</div>
+<textarea class="w-full border border-outline-variant rounded-lg p-3 text-body-sm mb-3 focus:ring-1 focus:ring-primary focus:border-primary outline-none min-h-[100px]" placeholder="Partagez votre expérience avec ce prestataire..."></textarea>
+<button class="w-full bg-surface-container text-on-surface-variant py-2 rounded-lg font-button text-sm hover:bg-outline-variant/20 transition-all">Soumettre l'avis</button>
+</div>
+<!-- Stats/Badge Card -->
+<div class="bg-white border border-outline-variant p-6 rounded-xl security-shadow">
+<h3 class="font-h3 text-body-lg font-bold mb-4">Certifications</h3>
+<div class="flex flex-col gap-3">
+<div class="flex items-start gap-3 p-3 bg-slate-50 rounded-lg">
+<span class="material-symbols-outlined text-secondary" data-icon="workspace_premium">workspace_premium</span>
+<div>
+<p class="font-label-md text-on-surface">AWS Certified Security Specialist</p>
+<p class="text-label-sm text-on-primary-container">Amazon Web Services · 2023</p>
+</div>
+</div>
+<div class="flex items-start gap-3 p-3 bg-slate-50 rounded-lg">
+<span class="material-symbols-outlined text-secondary" data-icon="workspace_premium">workspace_premium</span>
+<div>
+<p class="font-label-md text-on-surface">Certification CISSP</p>
+<p class="text-label-sm text-on-primary-container">(ISC)² · 2022</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Security Assurance Banner -->
+<div class="bg-primary/5 border border-primary/10 p-4 rounded-lg flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="lock" style="font-variation-settings: 'FILL' 1;">lock</span>
+<p class="text-label-sm text-on-surface-variant">Vérifié par ProLink Escrow. Les paiements sont sécurisés et retenus jusqu'à la livraison.</p>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="col-span-12 lg:col-span-8 flex flex-col gap-10">
+<!-- Tabs Navigation -->
+<div class="border-b border-outline-variant">
+<div class="flex gap-8">
+<button class="pb-4 text-primary border-b-2 border-primary font-label-md">Profil</button>
+<button class="pb-4 text-on-primary-container font-label-md hover:text-on-surface transition-colors">Actualités Communauté</button>
+<button class="pb-4 text-on-primary-container font-label-md hover:text-on-surface transition-colors">Portfolio</button>
+</div>
+</div>
+<!-- Bio Section -->
+<section class="bg-white p-8 rounded-xl border border-outline-variant security-shadow">
+<h2 class="font-h2 text-h3 mb-6 flex items-center gap-3">
+<span class="material-symbols-outlined text-on-primary-container" data-icon="person_outline">person_outline</span>
+                    Biographie Professionnelle
+                </h2>
+<div class="space-y-4 text-on-surface-variant font-body-md leading-relaxed">
+<p>En tant qu'architecte systèmes senior avec plus de 12 ans d'expérience, je me spécialise dans la construction d'infrastructures cloud hautement résilientes et sécurisées pour des clients de niveau entreprise. Mon approche combine des protocoles de sécurité rigoureux avec une efficacité opérationnelle de haute performance.</p>
+<p>J'ai dirigé avec succès des transformations numériques pour des entreprises du Fortune 500, en me concentrant sur les architectures zero-trust et les workflows de conformité automatisés. Je m'engage à fournir un niveau d'expertise professionnel et une vision technologique pointue dans chaque engagement.</p>
+</div>
+<div class="mt-8">
+<h4 class="font-label-md text-outline uppercase tracking-widest mb-4">Expertises Clés</h4>
+<div class="flex flex-wrap gap-2">
+<span class="px-4 py-2 bg-surface-container text-on-surface-variant rounded-full text-body-sm font-medium">Architecture Cloud</span>
+<span class="px-4 py-2 bg-surface-container text-on-surface-variant rounded-full text-body-sm font-medium">Audit Cybersécurité</span>
+<span class="px-4 py-2 bg-surface-container text-on-surface-variant rounded-full text-body-sm font-medium">DevSecOps</span>
+<span class="px-4 py-2 bg-surface-container text-on-surface-variant rounded-full text-body-sm font-medium">Terraform</span>
+<span class="px-4 py-2 bg-surface-container text-on-surface-variant rounded-full text-body-sm font-medium">Sécurité Kubernetes</span>
+<span class="px-4 py-2 bg-surface-container text-on-surface-variant rounded-full text-body-sm font-medium">Conformité (ISO 27001)</span>
+</div>
+</div>
+</section>
+<!-- Community Updates / Content Publication Section -->
+<section>
+<div class="flex justify-between items-center mb-6">
+<h2 class="font-h2 text-h3 flex items-center gap-3">
+<span class="material-symbols-outlined text-on-primary-container" data-icon="dynamic_feed">dynamic_feed</span>
+                        Actualités de la Communauté
+                    </h2>
+<button class="text-primary font-label-md hover:underline flex items-center gap-1">
+                        Tout voir <span class="material-symbols-outlined text-[18px]" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+<div class="space-y-6">
+<!-- Post 1: Image + Text -->
+<article class="bg-white rounded-xl border border-outline-variant security-shadow overflow-hidden">
+<div class="p-6">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 rounded-full overflow-hidden">
+<img alt="Elena" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9Fmj4XtK2LIMNX1ZgZy1cdoTQxZpoo64hHm5lkU5SDudHyqkqqkacaAb_sQ7RXqAMHatIPnHcy7Wj-gqfHMXdXC4HNc-2DbSlHi5U0xemva8VEO2Jc0csIJxECMXNf0u7OT9rzmzrtFi_pHXSvTeIr6Rx-YKF5GD64vszVqoQlPaSzjYCbpU-HMjbCvhvuSy1VUJXoN1hFp0g0SR4wF7N3W8BAEHxh4jh6RvzR_KXb-nUlzrDq3y2Irlk_tseyzmoFGGXsjnf2X8"/>
+</div>
+<div>
+<p class="font-label-md text-on-surface">Elena Rodriguez</p>
+<p class="text-label-sm text-on-primary-container">Il y a 2 jours</p>
+</div>
+</div>
+<p class="text-on-surface-variant mb-4">Je viens de terminer une analyse approfondie sur les nouvelles menaces zero-day ciblant les environnements Kubernetes. La clé réside dans une segmentation réseau plus granulaire. 🛠️🛡️</p>
+</div>
+<div class="aspect-video w-full relative group cursor-pointer overflow-hidden">
+<img alt="Post visual" class="w-full h-full object-cover transition-transform group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAamKRdBUcLWeJW1JUxpu0MsJl_ntSQQh70g1rDrsHJSbFdQXh2N2hW_uP-A4ObQbSah8xHwcKxBSpm78of_gM6uVI8m8Z4LRyaaieHJuib0QlK8uyJQxfm3sNkDu6cAANTkv2HJmqP_4KZiiqdtEweRHpRPHAPUpCdRWrrFgi43dLTVIMSezt-mvQMkXfifxLJ8hYOLmZUute4Tp8bmY9-humeubKAXSyVn940jY7xTYyeM0YuAgx8j08oB32KfQgGPibTGTAbU0I"/>
+</div>
+<div class="px-6 py-4 border-t border-slate-50 flex items-center gap-6">
+<button class="flex items-center gap-2 text-on-primary-container hover:text-primary transition-colors group">
+<span class="material-symbols-outlined text-[20px] group-hover:fill-current" data-icon="thumb_up">thumb_up</span>
+<span class="text-label-sm font-medium">Liker (24)</span>
+</button>
+<button class="flex items-center gap-2 text-on-primary-container hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="chat_bubble">chat_bubble</span>
+<span class="text-label-sm font-medium">Commenter (8)</span>
+</button>
+<button class="flex items-center gap-2 text-on-primary-container hover:text-primary transition-colors ml-auto">
+<span class="material-symbols-outlined text-[20px]" data-icon="share">share</span>
+<span class="text-label-sm font-medium">Partager</span>
+</button>
+</div>
+</article>
+<!-- Post 2: Video Thumbnail + Text -->
+<article class="bg-white rounded-xl border border-outline-variant security-shadow overflow-hidden">
+<div class="p-6">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 rounded-full overflow-hidden">
+<img alt="Elena" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9Fmj4XtK2LIMNX1ZgZy1cdoTQxZpoo64hHm5lkU5SDudHyqkqqkacaAb_sQ7RXqAMHatIPnHcy7Wj-gqfHMXdXC4HNc-2DbSlHi5U0xemva8VEO2Jc0csIJxECMXNf0u7OT9rzmzrtFi_pHXSvTeIr6Rx-YKF5GD64vszVqoQlPaSzjYCbpU-HMjbCvhvuSy1VUJXoN1hFp0g0SR4wF7N3W8BAEHxh4jh6RvzR_KXb-nUlzrDq3y2Irlk_tseyzmoFGGXsjnf2X8"/>
+</div>
+<div>
+<p class="font-label-md text-on-surface">Elena Rodriguez</p>
+<p class="text-label-sm text-on-primary-container">Il y a 1 semaine</p>
+</div>
+</div>
+<p class="text-on-surface-variant mb-4">Aperçu de mon dernier webinaire sur l'automatisation de la conformité ISO 27001 avec Terraform. Regardez comment nous réduisons le temps d'audit de 60%.</p>
+</div>
+<div class="aspect-video w-full relative group cursor-pointer bg-slate-900">
+<img alt="Video thumbnail" class="w-full h-full object-cover opacity-70 group-hover:opacity-50 transition-opacity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2l5B8CdBDOEu5WO_6_Welzsrg3IGpFhhGD71sp_omkchVmft4fId0XWkRRaYgGVnfMAWXp6AjSNJcGVOOCACRnvBGSB8MoHmA4Cvornysu8JphOJl-yDepF6wATTNLY97bVsCx9it8BT6pBaHHToYabGN1j6nFR9CjdEZCdsbWFFVpg_P-zfYYBjxOWelM92Hkl74EoYEYgXUxPxlXhaLGNeI19XPi4Nbkh6NmQprfwvq5yJfoNdpdGYtZNOBn9CaEDInGLIFAos"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-16 h-16 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-white text-4xl" data-icon="play_arrow" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+</div>
+<div class="px-6 py-4 border-t border-slate-50 flex items-center gap-6">
+<button class="flex items-center gap-2 text-on-primary-container hover:text-primary transition-colors group">
+<span class="material-symbols-outlined text-[20px] group-hover:fill-current" data-icon="thumb_up">thumb_up</span>
+<span class="text-label-sm font-medium">Liker (56)</span>
+</button>
+<button class="flex items-center gap-2 text-on-primary-container hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="chat_bubble">chat_bubble</span>
+<span class="text-label-sm font-medium">Commenter (12)</span>
+</button>
+<button class="flex items-center gap-2 text-on-primary-container hover:text-primary transition-colors ml-auto">
+<span class="material-symbols-outlined text-[20px]" data-icon="share">share</span>
+<span class="text-label-sm font-medium">Partager</span>
+</button>
+</div>
+</article>
+</div>
+</section>
+<!-- Testimonials Section -->
+<section>
+<h2 class="font-h2 text-h3 mb-6 flex items-center gap-3">
+<span class="material-symbols-outlined text-on-primary-container" data-icon="forum">forum</span>
+                    Témoignages Clients
+                </h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Review 1 -->
+<div class="bg-white p-6 rounded-xl border border-outline-variant security-shadow flex flex-col justify-between">
+<div>
+<div class="flex text-yellow-400 mb-4">
+<span class="material-symbols-outlined text-[20px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[20px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[20px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[20px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[20px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-on-surface-variant italic mb-6">"Elena a livré notre audit de sécurité en avance. Sa vision technique a permis d'éviter une vulnérabilité majeure dans notre pipeline CI/CD."</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-slate-200 overflow-hidden">
+<img alt="Reviewer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJJU4ybsTB0uSOG2OYBLHSPxBezSocrPtEy8I7re4aKrKD67fZMQY6Orr0PA0IvfchkrnXyRNJyuL_Wq1Q4bcVVGPltWVdSTYDrEBznKkdwiNHci1K7FYv7aPJzE6-o2Qq2vAomFeNTAPMixH59b3v1gMGTgvVLSagKSYDfbi97aA6_0mrFifQzX4rtWa0oNzWhzoTv-OeFTt9quBH3TWOUmnIGRN_QnjwTjQIj-l9ILBYKpl-3iJUgvu4ZZSGBcd_NkHod4G2XoM"/>
+</div>
+<div>
+<p class="font-label-md text-on-surface">Mark Janson</p>
+<p class="text-label-sm text-on-primary-container">CTO chez TechFlow Solutions</p>
+</div>
+</div>
+</div>
+<!-- Review 2 -->
+<div class="bg-white p-6 rounded-xl border border-outline-variant security-shadow flex flex-col justify-between">
+<div>
+<div class="flex text-yellow-400 mb-4">
+<span class="material-symbols-outlined text-[20px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[20px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[20px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[20px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[20px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-on-surface-variant italic mb-6">"Professionnelle absolue. Hautement recommandée pour tous les défis architecturaux complexes. Elle vaut chaque centime de son tarif."</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-slate-200 overflow-hidden">
+<img alt="Reviewer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAvRVreu90lljWDaeUMOMzm5Mr-HL5BXPRU667-nvvNhRakP6kEJpgkXYbcNQEmJbHH883iEXhwWdSENEHny6XQ8gr43Rl8KJwoOMsyMOd64H3CcR2SuXyiJ4-HxiAuAsiGXY5VKZ7JyAlKY-eF8gvdvjYzk-r-sbvenQm7PNHlUFVL5tGqHEcRaD-444hyNnc3TUdABq_DmUfpZoiKHkbsABzbHna8xs0gEJMBzrv5u68hpPQlpfcXxOdgzh0h80Sb_7pQfcaO-Q"/>
+</div>
+<div>
+<p class="font-label-md text-on-surface">Sarah Mitchell</p>
+<p class="text-label-sm text-on-primary-container">VP Engineering chez GlobalData</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800">
+<div class="w-full py-8 px-6 flex flex-col md:flex-row justify-between items-center max-w-7xl mx-auto">
+<div class="flex flex-col items-center md:items-start mb-4 md:mb-0">
+<span class="font-bold text-slate-900 dark:text-white">ProLink Enterprise</span>
+<p class="font-manrope text-xs text-slate-500 dark:text-slate-400 mt-2">© 2024 ProLink Enterprise. Tous droits réservés.</p>
+</div>
+<div class="flex gap-6 flex-wrap justify-center">
+<a class="font-manrope text-xs text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors" href="#">Conditions d'utilisation</a>
+<a class="font-manrope text-xs text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors" href="#">Politique de confidentialité</a>
+<a class="font-manrope text-xs text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors" href="#">Conformité Sécurité</a>
+<a class="font-manrope text-xs text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors" href="#">Paramètres des cookies</a>
+</div>
+</div>
+</footer>
+</body></html>

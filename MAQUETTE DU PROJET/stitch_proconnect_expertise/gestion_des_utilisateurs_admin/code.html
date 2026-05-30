@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#76859b",
+                        "on-primary-container": "#7c839b",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed": "#131b2e",
+                        "primary-container": "#131b2e",
+                        "inverse-surface": "#2d3133",
+                        "on-secondary-container": "#00714d",
+                        "surface-variant": "#e0e3e5",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-surface-variant": "#45464d",
+                        "inverse-primary": "#bec6e0",
+                        "surface": "#f7f9fb",
+                        "surface-bright": "#f7f9fb",
+                        "primary": "#000000",
+                        "primary-fixed": "#dae2fd",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#d5e3fd",
+                        "on-surface": "#191c1e",
+                        "outline-variant": "#c6c6cd",
+                        "on-tertiary-fixed": "#0d1c2f",
+                        "surface-dim": "#d8dadc",
+                        "tertiary-container": "#0d1c2f",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "surface-container-low": "#f2f4f6",
+                        "secondary": "#006c49",
+                        "on-tertiary-fixed-variant": "#3a485c",
+                        "on-secondary-fixed-variant": "#005236",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "surface-container": "#eceef0",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-background": "#191c1e",
+                        "error-container": "#ffdad6",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-high": "#e6e8ea",
+                        "tertiary": "#000000",
+                        "outline": "#76777d",
+                        "on-secondary-fixed": "#002113",
+                        "tertiary-fixed-dim": "#b9c7e0",
+                        "secondary-fixed-dim": "#4edea3",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#565e74",
+                        "primary-fixed-dim": "#bec6e0",
+                        "secondary-fixed": "#6ffbbe",
+                        "background": "#f7f9fb",
+                        "secondary-container": "#6cf8bb",
+                        "on-error": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-gap": "5rem",
+                        "gutter": "1.5rem",
+                        "container-max": "1280px",
+                        "stack-md": "1rem",
+                        "margin-x": "2rem",
+                        "stack-xs": "0.5rem",
+                        "stack-lg": "2rem"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "button": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "h3": ["Manrope"],
+                        "h2": ["Manrope"],
+                        "body-sm": ["Inter"],
+                        "h1": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                        "button": ["16px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.04em", "fontWeight": "500"}],
+                        "h3": ["24px", {"lineHeight": "1.3", "letterSpacing": "0", "fontWeight": "600"}],
+                        "h2": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                        "h1": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        body {
+            background-color: #f7f9fb;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md">
+<!-- SideNavBar Integration -->
+<aside class="fixed left-0 top-0 h-full w-64 bg-slate-50 dark:bg-slate-950 border-r border-slate-200 dark:border-slate-800 flex flex-col p-4 z-40 transition-all duration-200 ease-in-out">
+<div class="mb-8 px-4">
+<span class="text-lg font-black text-slate-900 dark:text-white uppercase tracking-tighter">ProLink Service</span>
+<p class="text-xs text-slate-500 font-label-sm mt-1">Espace Professionnel</p>
+</div>
+<nav class="flex-grow space-y-1">
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg transition-all font-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Tableau de bord
+            </a>
+<a class="flex items-center gap-3 bg-slate-200 dark:bg-slate-800 text-slate-900 dark:text-white rounded-lg px-4 py-2 font-bold font-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="group" data-weight="fill" style="font-variation-settings: 'FILL' 1;">group</span>
+                Utilisateurs
+            </a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg transition-all font-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="work">work</span>
+                Missions
+            </a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg transition-all font-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+                Vérification Documents
+            </a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg transition-all font-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+                Paiements MTN/Orange
+            </a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg transition-all font-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="location_on">location_on</span>
+                Géolocalisation
+            </a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg transition-all font-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+                Paramètres
+            </a>
+</nav>
+<div class="mt-auto pt-4 border-t border-slate-200 dark:border-slate-800 space-y-1">
+<div class="px-4 py-3 mb-4 bg-primary-container text-white rounded-xl">
+<p class="text-[10px] uppercase font-bold tracking-widest opacity-70">Statut</p>
+<p class="text-sm font-semibold">Vérifié Premium</p>
+</div>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg transition-all font-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+                Aide &amp; Support
+            </a>
+<a class="flex items-center gap-3 text-error px-4 py-2 hover:bg-error-container/20 rounded-lg transition-all font-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+                Déconnexion
+            </a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 min-h-screen flex flex-col">
+<!-- TopNavBar Integration -->
+<header class="sticky top-0 z-30 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-none h-16 flex items-center justify-between px-8">
+<div class="flex items-center gap-4 w-1/3">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">search</span>
+<input class="w-full bg-slate-50 border-none rounded-lg pl-10 text-sm focus:ring-2 focus:ring-primary-container transition-all" placeholder="Rechercher un utilisateur, un ID ou un email..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2 text-slate-500 font-label-md">
+<span class="material-symbols-outlined text-lg" data-icon="language">language</span>
+<span>FR / EN</span>
+</div>
+<div class="flex items-center gap-3 border-l border-slate-200 pl-6">
+<div class="text-right">
+<p class="text-sm font-bold text-slate-900">Admin Console</p>
+<p class="text-[10px] text-slate-500 uppercase tracking-tighter">Modérateur Global</p>
+</div>
+<img alt="Profil Admin" class="w-10 h-10 rounded-full border-2 border-white shadow-sm object-cover" data-alt="Close-up portrait of a professional male administrator in a clean office setting, soft natural lighting, high resolution" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwFBMpcaUq1gED-lBd1OxtvtLOFD8oeOXHV9vvagMm0KH2FUT8Bo9IjmgqEF7MFQ0_0KWoevhZWM54H5tXfyrjC-tR1GOCpnKLHT8VItET3SA_FIW66ovAADF_z3LaKhYCtsLA9l9P7NpwijT8rb4WZLTigY-NOrh7H-_jLYQgOWa_gDWQmHGohztizjhT_Sq1VppkkmCveWMr3LoDBEjTInIRHXRPy2XA951dW2gg8USpNkOhvhwRKjzKI5wLwuh7ls3LYmLEkx4"/>
+</div>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="p-8 max-w-[1400px] w-full mx-auto">
+<div class="flex justify-between items-end mb-8">
+<div>
+<h1 class="font-h1 text-h2 text-slate-900">Gestion des Utilisateurs</h1>
+<p class="text-body-md text-slate-500 mt-1">Modérez les comptes clients et prestataires pour maintenir la sécurité de la plateforme.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 bg-white border border-outline-variant px-4 py-2.5 rounded-lg text-slate-700 font-button hover:bg-slate-50 transition-all shadow-sm">
+<span class="material-symbols-outlined" data-icon="file_download">file_download</span>
+                        Exporter CSV
+                    </button>
+<button class="flex items-center gap-2 bg-primary-container text-on-primary px-6 py-2.5 rounded-lg font-button hover:opacity-90 transition-all shadow-md">
+<span class="material-symbols-outlined" data-icon="person_add">person_add</span>
+                        Nouvel Utilisateur
+                    </button>
+</div>
+</div>
+<!-- Dashboard Overview Stats (Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10">
+<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<span class="text-slate-500 font-label-sm uppercase tracking-wider">Total Utilisateurs</span>
+<div class="w-10 h-10 bg-slate-100 rounded-full flex items-center justify-center text-slate-600">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+</div>
+</div>
+<p class="text-3xl font-h3 text-slate-900">12,482</p>
+<p class="text-xs text-secondary font-medium mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">trending_up</span> +14% ce mois
+                    </p>
+</div>
+<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<span class="text-slate-500 font-label-sm uppercase tracking-wider">Prestataires Pros</span>
+<div class="w-10 h-10 bg-secondary-container/20 rounded-full flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="verified">verified</span>
+</div>
+</div>
+<p class="text-3xl font-h3 text-slate-900">3,104</p>
+<p class="text-xs text-secondary font-medium mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">trending_up</span> +8% ce mois
+                    </p>
+</div>
+<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<span class="text-slate-500 font-label-sm uppercase tracking-wider">Signalements</span>
+<div class="w-10 h-10 bg-error-container/20 rounded-full flex items-center justify-center text-error">
+<span class="material-symbols-outlined" data-icon="report">report</span>
+</div>
+</div>
+<p class="text-3xl font-h3 text-slate-900">24</p>
+<p class="text-xs text-error font-medium mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">warning</span> À traiter d'urgence
+                    </p>
+</div>
+<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<span class="text-slate-500 font-label-sm uppercase tracking-wider">En attente ID</span>
+<div class="w-10 h-10 bg-tertiary-fixed/20 rounded-full flex items-center justify-center text-on-tertiary-fixed-variant">
+<span class="material-symbols-outlined" data-icon="id_card">id_card</span>
+</div>
+</div>
+<p class="text-3xl font-h3 text-slate-900">142</p>
+<p class="text-xs text-on-tertiary-container font-medium mt-2">Vérification AI en cours</p>
+</div>
+</div>
+<!-- Filters & Main Table Container -->
+<div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+<div class="p-6 border-b border-slate-100 flex flex-wrap items-center justify-between gap-4 bg-slate-50/50">
+<div class="flex items-center gap-3">
+<div class="flex items-center bg-white border border-outline-variant rounded-lg p-1">
+<button class="px-4 py-1.5 rounded-md text-sm font-label-md bg-slate-900 text-white shadow-sm">Tous</button>
+<button class="px-4 py-1.5 rounded-md text-sm font-label-md text-slate-600 hover:bg-slate-50">Clients</button>
+<button class="px-4 py-1.5 rounded-md text-sm font-label-md text-slate-600 hover:bg-slate-50">Prestataires</button>
+</div>
+<select class="bg-white border border-outline-variant rounded-lg text-sm font-label-md text-slate-700 py-2 pl-3 pr-10 focus:ring-primary focus:border-primary">
+<option>Statut: Tous</option>
+<option>Vérifié</option>
+<option>En attente</option>
+<option>Suspendu</option>
+</select>
+<select class="bg-white border border-outline-variant rounded-lg text-sm font-label-md text-slate-700 py-2 pl-3 pr-10 focus:ring-primary focus:border-primary">
+<option>Date: 30 derniers jours</option>
+<option>Ce trimestre</option>
+<option>Cette année</option>
+</select>
+</div>
+<div class="flex items-center gap-2 text-sm text-slate-500 font-body-sm">
+<span class="material-symbols-outlined text-sm">filter_alt</span>
+                        Filtres avancés
+                    </div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50/80 border-b border-slate-200">
+<th class="px-6 py-4 font-label-md text-slate-900 uppercase tracking-tighter text-xs">Utilisateur</th>
+<th class="px-6 py-4 font-label-md text-slate-900 uppercase tracking-tighter text-xs">Type de compte</th>
+<th class="px-6 py-4 font-label-md text-slate-900 uppercase tracking-tighter text-xs">Statut</th>
+<th class="px-6 py-4 font-label-md text-slate-900 uppercase tracking-tighter text-xs text-center">Signalements</th>
+<th class="px-6 py-4 font-label-md text-slate-900 uppercase tracking-tighter text-xs">Inscription</th>
+<th class="px-6 py-4 font-label-md text-slate-900 uppercase tracking-tighter text-xs text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<!-- User Row 1 -->
+<tr class="hover:bg-slate-50/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="User" class="w-10 h-10 rounded-full object-cover" data-alt="Portrait of a smiling professional man in business casual attire, clean minimal background, bright lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCctpE-zicZD2oFgsb7j5-MgK0zQWfgR2-8-iZsuyq-DtXlePwuKdIVVrVmHJlCWFuxGztMQPHJ7b-ppCtL7mBPkGoyYjt64whhLjIPBrcesXEXpw8nx-tgqPeVVIGjsSTxPEzjV7TwTQshDN93Sq4atfQ8glWqhp5xL-piGaHf61ksfhE8Cz37brN38lImSb0FLqwKWrYeHpAwwlnSgqwLHqi71nEhF0QKGNvcL2E0bcZXK9D7vGnObzlN_UF2EyRL_P2i7vijdBQ"/>
+<div>
+<p class="font-bold text-slate-900 text-sm">Jean-Marc Tchakounté</p>
+<p class="text-xs text-slate-500">jm.tchakounte@email.com</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700">
+<span class="material-symbols-outlined text-xs">engineering</span> Prestataire (Pro)
+                                    </span>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700">
+<span class="material-symbols-outlined text-[10px]" style="font-variation-settings: 'FILL' 1;">check_circle</span> Vérifié
+                                    </span>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="text-slate-400 font-medium">0</span>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600">12 Mai 2024</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 text-slate-400 hover:text-primary-container hover:bg-slate-100 rounded-lg transition-all" title="Voir profil">
+<span class="material-symbols-outlined text-lg">visibility</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-amber-600 hover:bg-amber-50 rounded-lg transition-all" title="Envoyer avertissement">
+<span class="material-symbols-outlined text-lg">campaign</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-error hover:bg-error-container/20 rounded-lg transition-all" title="Suspendre">
+<span class="material-symbols-outlined text-lg">block</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- User Row 2 -->
+<tr class="hover:bg-slate-50/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-slate-200 flex items-center justify-center text-slate-500 font-bold">SM</div>
+<div>
+<p class="font-bold text-slate-900 text-sm">Sophie Mengué</p>
+<p class="text-xs text-slate-500">sophie.m@orange.cm</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">
+<span class="material-symbols-outlined text-xs">person</span> Client
+                                    </span>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700">
+<span class="material-symbols-outlined text-[10px]" style="font-variation-settings: 'FILL' 1;">pending</span> En attente
+                                    </span>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="text-error font-bold bg-error-container/20 px-2 py-0.5 rounded-md text-xs">3</span>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600">14 Mai 2024</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 text-slate-400 hover:text-primary-container hover:bg-slate-100 rounded-lg transition-all">
+<span class="material-symbols-outlined text-lg">visibility</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-amber-600 hover:bg-amber-50 rounded-lg transition-all">
+<span class="material-symbols-outlined text-lg">campaign</span>
+</button>
+<button class="p-2 text-error hover:bg-error-container/20 rounded-lg transition-all">
+<span class="material-symbols-outlined text-lg" data-weight="fill" style="font-variation-settings: 'FILL' 1;">gavel</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- User Row 3 -->
+<tr class="hover:bg-slate-50/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="User" class="w-10 h-10 rounded-full object-cover" data-alt="Portrait of a young professional woman, neutral corporate headshot, soft focused background, high quality photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDr79FtLp5v12Kvg58s7DaIMQxRIoPnSbcCs1CpS9WA7hD66CyegPoPdqqSBUVU9QSvVC5LFX7kvnsizFzRjgEfj1JesGIb5DGuZuoAVPu9vWVLfx_DYOR6CrHCG7z2Pw7Brw78F3cuKHeRAks0koSv6LwNkIfSY4IfPeWcQ0_53GeAwktXqsNp6Lrg2pjD6pQDccseAL9wMH3M14u2Y_lrOhcQWdzXmFr5mS2_vYalS_Ge7sV3-4DaTItfzaayIEWwma6_ChF5i8w"/>
+<div>
+<p class="font-bold text-slate-900 text-sm">Marie-Claire Ngo</p>
+<p class="text-xs text-slate-500">mc.ngo@business.fr</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700">
+<span class="material-symbols-outlined text-xs">engineering</span> Prestataire (Pro)
+                                    </span>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700">
+<span class="material-symbols-outlined text-[10px]" style="font-variation-settings: 'FILL' 1;">check_circle</span> Vérifié
+                                    </span>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="text-slate-400 font-medium">0</span>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600">08 Mai 2024</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 text-slate-400 hover:text-primary-container hover:bg-slate-100 rounded-lg transition-all">
+<span class="material-symbols-outlined text-lg">visibility</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-amber-600 hover:bg-amber-50 rounded-lg transition-all">
+<span class="material-symbols-outlined text-lg">campaign</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-error hover:bg-error-container/20 rounded-lg transition-all">
+<span class="material-symbols-outlined text-lg">block</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- User Row 4 -->
+<tr class="hover:bg-slate-50/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3 opacity-60">
+<div class="w-10 h-10 rounded-full bg-slate-300 flex items-center justify-center text-slate-600 font-bold">AK</div>
+<div>
+<p class="font-bold text-slate-900 text-sm line-through">Alain Kotto</p>
+<p class="text-xs text-slate-500">kotto.alain@gmail.com</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 opacity-60">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">
+<span class="material-symbols-outlined text-xs">person</span> Client
+                                    </span>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-500 border border-slate-200">
+<span class="material-symbols-outlined text-[10px]">do_not_disturb_on</span> Suspendu
+                                    </span>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="text-slate-500 font-bold px-2 py-0.5 rounded-md text-xs">8</span>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 opacity-60">01 Mai 2024</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="px-3 py-1.5 bg-slate-100 text-slate-700 rounded-lg text-xs font-bold hover:bg-slate-200 transition-all">Réactiver</button>
+<button class="p-2 text-error hover:bg-error-container/20 rounded-lg transition-all" title="Bannir définitivement">
+<span class="material-symbols-outlined text-lg">delete_forever</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-6 border-t border-slate-100 bg-slate-50/30 flex items-center justify-between">
+<p class="text-sm text-slate-500 font-body-sm">Affichage de 1 à 10 sur 12,482 utilisateurs</p>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-lg border border-slate-200 bg-white text-slate-400 hover:text-slate-900 disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 rounded-lg bg-primary-container text-white font-bold text-sm">1</button>
+<button class="w-10 h-10 rounded-lg border border-slate-200 bg-white text-slate-600 font-bold text-sm hover:bg-slate-50">2</button>
+<button class="w-10 h-10 rounded-lg border border-slate-200 bg-white text-slate-600 font-bold text-sm hover:bg-slate-50">3</button>
+<span class="text-slate-400">...</span>
+<button class="w-10 h-10 rounded-lg border border-slate-200 bg-white text-slate-600 font-bold text-sm hover:bg-slate-50">1,248</button>
+<button class="p-2 rounded-lg border border-slate-200 bg-white text-slate-400 hover:text-slate-900">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Footer Integration -->
+<footer class="mt-12 py-8 border-t border-slate-100 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="font-manrope text-xs text-slate-500">© 2024 ProLink. Sécurisé par AI Verification.</p>
+<div class="flex gap-6">
+<a class="font-manrope text-xs text-slate-500 hover:text-emerald-600 transition-colors" href="#">Conditions d'utilisation</a>
+<a class="font-manrope text-xs text-slate-500 hover:text-emerald-600 transition-colors" href="#">Confidentialité</a>
+<a class="font-manrope text-xs text-slate-500 hover:text-emerald-600 transition-colors" href="#">Sécurité</a>
+<a class="font-manrope text-xs text-slate-500 hover:text-emerald-600 transition-colors" href="#">Partenaires Orange/MTN</a>
+</div>
+</footer>
+</div>
+</main>
+<!-- Contextual Security Banner -->
+<div class="fixed bottom-6 right-6 z-50 animate-bounce">
+<div class="bg-[#eef2ff] border border-blue-200 rounded-xl p-4 shadow-xl flex items-center gap-4 max-w-sm">
+<div class="bg-blue-600 text-white p-2 rounded-lg">
+<span class="material-symbols-outlined">security</span>
+</div>
+<div>
+<p class="text-sm font-bold text-blue-900">Vérification Requise</p>
+<p class="text-xs text-blue-700">14 nouveaux prestataires attendent la validation de leurs documents officiels.</p>
+</div>
+<button class="p-1 hover:bg-blue-100 rounded-full transition-colors">
+<span class="material-symbols-outlined text-blue-900 text-sm">close</span>
+</button>
+</div>
+</div>
+</body></html>

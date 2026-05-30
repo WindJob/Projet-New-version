@@ -1,0 +1,43 @@
+# ============================================
+# Dépendances Globales - Plateforme Marketplace
+# ============================================
+# Ce fichier installe toutes les dépendances 
+# nécessaires pour TOUS les microservices
+# ============================================
+
+# Framework Web
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+
+# Validation de données
+pydantic==2.5.3
+email-validator==2.1.0
+
+# Authentification
+pyjwt==2.8.0
+bcrypt==4.2.1
+
+# Base de données - PostgreSQL
+sqlalchemy==2.0.25
+psycopg2-binary==2.9.9
+
+# Base de données - MongoDB
+pymongo==4.6.1
+motor==3.4.0
+
+# Base de données - Redis
+redis==5.0.1
+
+# WebSocket (pour messaging et notifications)
+websockets==12.0
+
+# Fichiers et uploads
+python-multipart==0.0.6
+pillow==10.2.0
+
+# HTTP Client (pour API Gateway)
+httpx==0.26.0
+
+# Utilitaires
+python-dotenv==1.0.0
+python-dateutil==2.8.2

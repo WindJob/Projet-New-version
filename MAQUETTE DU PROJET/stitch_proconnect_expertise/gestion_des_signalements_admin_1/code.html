@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#0d1c2f",
+                        "inverse-surface": "#2d3133",
+                        "surface-tint": "#565e74",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#d8dadc",
+                        "secondary-container": "#6cf8bb",
+                        "on-secondary-container": "#00714d",
+                        "primary-container": "#131b2e",
+                        "surface-variant": "#e0e3e5",
+                        "on-background": "#191c1e",
+                        "tertiary-fixed": "#d5e3fd",
+                        "on-primary-container": "#7c839b",
+                        "inverse-primary": "#bec6e0",
+                        "tertiary-container": "#0d1c2f",
+                        "secondary": "#006c49",
+                        "tertiary-fixed-dim": "#b9c7e0",
+                        "on-tertiary-fixed-variant": "#3a485c",
+                        "surface": "#f7f9fb",
+                        "secondary-fixed-dim": "#4edea3",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-secondary-fixed-variant": "#005236",
+                        "on-primary-fixed": "#131b2e",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-surface": "#191c1e",
+                        "surface-container-highest": "#e0e3e5",
+                        "tertiary": "#000000",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "surface-container-low": "#f2f4f6",
+                        "on-surface-variant": "#45464d",
+                        "on-error-container": "#93000a",
+                        "surface-bright": "#f7f9fb",
+                        "error": "#ba1a1a",
+                        "outline": "#76777d",
+                        "on-secondary-fixed": "#002113",
+                        "surface-container": "#eceef0",
+                        "on-tertiary-container": "#76859b",
+                        "surface-container-high": "#e6e8ea",
+                        "primary-fixed": "#dae2fd",
+                        "on-primary": "#ffffff",
+                        "primary": "#000000",
+                        "background": "#f7f9fb",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#c6c6cd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "1rem",
+                        "section-gap": "5rem",
+                        "margin-x": "2rem",
+                        "gutter": "1.5rem",
+                        "stack-lg": "2rem",
+                        "stack-xs": "0.5rem",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "h1": ["Manrope"],
+                        "button": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "h3": ["Manrope"],
+                        "h2": ["Manrope"],
+                        "label-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "h1": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "button": ["16px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                        "h3": ["24px", {"lineHeight": "1.3", "letterSpacing": "0", "fontWeight": "600"}],
+                        "h2": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.04em", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface antialiased">
+<div class="flex h-screen overflow-hidden">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col h-screen w-64 border-r border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4 space-y-2 z-50">
+<div class="flex items-center px-2 py-4 mb-6">
+<div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center mr-3">
+<span class="material-symbols-outlined text-white" data-icon="admin_panel_settings">admin_panel_settings</span>
+</div>
+<div>
+<h2 class="text-lg font-black text-slate-900 dark:text-slate-100 font-h1 leading-tight">Service Platform</h2>
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Enterprise Portal</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900/50 rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="dashboard">dashboard</span>
+<span class="font-label-md">Tableau de bord</span>
+</a>
+<a class="flex items-center px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900/50 rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="assignment">assignment</span>
+<span class="font-label-md">Missions</span>
+</a>
+<a class="flex items-center px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900/50 rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="payments">payments</span>
+<span class="font-label-md">Paiements</span>
+</a>
+<a class="flex items-center px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900/50 rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="bar_chart">bar_chart</span>
+<span class="font-label-md">Visibilité</span>
+</a>
+<a class="flex items-center px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900/50 rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="folder_shared">folder_shared</span>
+<span class="font-label-md">Portfolio</span>
+</a>
+<a class="flex items-center px-4 py-3 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-50 shadow-sm border border-slate-200 dark:border-slate-800 rounded-lg font-bold transition-all duration-200" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="admin_panel_settings">admin_panel_settings</span>
+<span class="font-label-md">Administration</span>
+</a>
+</nav>
+<div class="pt-4 border-t border-slate-200 dark:border-slate-800">
+<a class="flex items-center px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900/50 rounded-lg" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="logout">logout</span>
+<span class="font-label-md">Déconnexion</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col min-w-0 overflow-hidden">
+<!-- TopNavBar -->
+<header class="h-16 flex items-center justify-between px-6 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 sticky top-0 z-40">
+<div class="flex items-center">
+<h1 class="text-xl font-extrabold text-slate-900 dark:text-slate-50 tracking-tighter font-h2">Gestion des Signalements</h1>
+</div>
+<div class="flex items-center space-x-6">
+<div class="flex items-center space-x-4">
+<span class="font-manrope text-sm font-semibold tracking-tight text-slate-500 hover:text-slate-900 transition-colors cursor-pointer">FR</span>
+<span class="font-manrope text-sm font-semibold tracking-tight text-slate-500 hover:text-slate-900 transition-colors cursor-pointer">EN</span>
+</div>
+<div class="h-6 w-[1px] bg-slate-200 dark:bg-slate-800"></div>
+<div class="flex items-center space-x-3">
+<button class="p-2 text-slate-500 hover:text-slate-900 transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:text-slate-900 transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border-2 border-slate-100">
+<img alt="User avatar" class="w-full h-full object-cover" data-alt="professional corporate headshot of a senior administrator in a minimalist office setting with soft professional lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsC5069MNVpN-BKFed9mlOjmLL2JlAwAmpbIyoDuKsOAloylHE4QLBiDEU-K9tiHB2kIRZ7dFzw2VvGu7mspBmUlxH6rxGdbZaawytshkO2avINV2iVW3lJ4KfkaCSzQMwJXadaTrGtfmaVGfgqOlGWQGnivhHqQWVbq0Wjc-i6d3VJAYJ25Uww94KNHoIlEYehvwLHr9KgkgMZ5X6rdWscKBnL7Wl49NEynymMB7odLUWlYq_dChJVv0wtvJvn-Pae22y2U-rGZE"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Dashboard Content -->
+<main class="flex-1 overflow-y-auto p-8 space-y-8 max-w-[1400px] mx-auto w-full">
+<!-- Summary Stats (Security Banner Aesthetic) -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+<div class="bg-blue-50 border border-blue-100 p-4 rounded-xl flex items-center space-x-4">
+<div class="bg-white p-2 rounded-lg shadow-sm text-blue-600">
+<span class="material-symbols-outlined" data-icon="warning">warning</span>
+</div>
+<div>
+<p class="text-xs font-bold text-blue-700 uppercase tracking-tight">Signalements Ouverts</p>
+<p class="text-2xl font-black text-blue-900">24</p>
+</div>
+</div>
+<div class="bg-surface-container-low border border-outline-variant p-4 rounded-xl flex items-center space-x-4">
+<div class="bg-white p-2 rounded-lg shadow-sm text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+</div>
+<div>
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-tight">Traités aujourd'hui</p>
+<p class="text-2xl font-black text-on-surface">12</p>
+</div>
+</div>
+<div class="bg-surface-container-low border border-outline-variant p-4 rounded-xl flex items-center space-x-4">
+<div class="bg-white p-2 rounded-lg shadow-sm text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+</div>
+<div>
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-tight">Délai moyen</p>
+<p class="text-2xl font-black text-on-surface">4h 15m</p>
+</div>
+</div>
+<div class="bg-error-container/20 border border-error-container p-4 rounded-xl flex items-center space-x-4">
+<div class="bg-white p-2 rounded-lg shadow-sm text-error">
+<span class="material-symbols-outlined" data-icon="block">block</span>
+</div>
+<div>
+<p class="text-xs font-bold text-error uppercase tracking-tight">Prestataires bannis</p>
+<p class="text-2xl font-black text-on-error-container">102</p>
+</div>
+</div>
+</div>
+<!-- Main Management Table (Asymmetric Bento Card Style) -->
+<div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+<div class="p-6 border-b border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex items-center space-x-2">
+<span class="material-symbols-outlined text-slate-400" data-icon="filter_list">filter_list</span>
+<span class="text-sm font-semibold text-slate-700">Filtrer par :</span>
+<div class="flex space-x-2">
+<span class="px-3 py-1 bg-slate-100 text-slate-600 text-xs font-bold rounded-full cursor-pointer hover:bg-slate-200">Nouveaux</span>
+<span class="px-3 py-1 bg-white border border-slate-200 text-slate-600 text-xs font-bold rounded-full cursor-pointer">En cours</span>
+<span class="px-3 py-1 bg-white border border-slate-200 text-slate-600 text-xs font-bold rounded-full cursor-pointer">Urgence élevée</span>
+</div>
+</div>
+<div class="relative w-full md:w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm" data-icon="search">search</span>
+<input class="w-full pl-9 pr-4 py-2 bg-slate-50 border-slate-200 rounded-lg text-sm focus:ring-primary focus:border-primary" placeholder="Rechercher un prestataire..." type="text"/>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50/50 text-slate-500 font-label-sm uppercase tracking-wider text-[11px]">
+<th class="px-6 py-4 font-bold">Prestataire</th>
+<th class="px-6 py-4 font-bold">Motif du Signalement</th>
+<th class="px-6 py-4 font-bold">Preuves</th>
+<th class="px-6 py-4 font-bold text-center">Urgence</th>
+<th class="px-6 py-4 font-bold text-right">Actions Admin</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<!-- Row 1 -->
+<tr class="hover:bg-slate-50/50 transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center space-x-3">
+<div class="w-10 h-10 rounded-full bg-slate-200 overflow-hidden">
+<img alt="Avatar" class="w-full h-full object-cover" data-alt="professional female expert portrait against a neutral office background with bright clear lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYJ7nQYaWo1F1j2WTY5GysofrIKMvTFebL1KuE9D697O1TsYEAVfWf6l1-nYBGv6mr8kgrrcn62A0Biph7WTQmD3XoZiXEycpqjbVIec3MypLEqtIac3cSTY0Fwt9Qy8UWYG7axksl0CHzEO9jheeuUAONQ--5tDTkfBsE6BRBT_DfJr2LDb4xYWu55MLXfpy2c8u7StL1lCFFkCl6jEzie9JNxsgsQtetfqR5aDOhYQxRvPJHZnonIRUvSD3oBAiN7PKddY0h4yI"/>
+</div>
+<div>
+<div class="text-sm font-bold text-slate-900">Sophie Valon</div>
+<div class="text-xs text-slate-500">ID: PRO-8921</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="max-w-xs">
+<div class="text-sm font-semibold text-slate-800">Retard systématique</div>
+<p class="text-xs text-slate-500 line-clamp-2">Signale une présence à 9h mais n'arrive jamais avant 10h15. Plusieurs avertissements clients ignorés.</p>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded border-2 border-white bg-slate-100 flex items-center justify-center text-slate-400 overflow-hidden cursor-pointer hover:z-10 transition-transform hover:scale-110">
+<span class="material-symbols-outlined text-sm" data-icon="image">image</span>
+</div>
+<div class="w-8 h-8 rounded border-2 border-white bg-slate-100 flex items-center justify-center text-slate-400 overflow-hidden cursor-pointer hover:z-10 transition-transform hover:scale-110">
+<span class="material-symbols-outlined text-sm" data-icon="description">description</span>
+</div>
+<div class="w-8 h-8 rounded border-2 border-white bg-slate-800 flex items-center justify-center text-white text-[10px] font-bold cursor-pointer hover:z-10 transition-transform hover:scale-110">+3</div>
+</div>
+</td>
+<td class="px-6 py-5 text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-black uppercase bg-orange-100 text-orange-700">Moyenne</span>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end space-x-2">
+<button class="px-3 py-1.5 bg-white border border-slate-200 text-slate-700 text-xs font-bold rounded hover:bg-slate-50 transition-colors">Avertir</button>
+<button class="px-3 py-1.5 bg-slate-900 text-white text-xs font-bold rounded hover:bg-slate-800 transition-colors">Suspendre</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-slate-50/50 transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center space-x-3">
+<div class="w-10 h-10 rounded-full bg-slate-200 overflow-hidden">
+<img alt="Avatar" class="w-full h-full object-cover" data-alt="portrait of a focused male technician in a clean workspace environment with professional look" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_EcZGE6AYEzpo8e-P0XQ4gZNMZx0R4B1XxCWtMJPMkam4oDHB44WWYdo6bq1ealBm8zrwRMTQ10PO1WMNlaqhCYxfSpSbrQ3Yl8Kmez12xpbKr-b6_5J04WXK1FRaWBlrL6adNsI2WS0sZNoBzl2AAjSkjVHiUYPXIbyHb-_xXiqFpn-D8cLDxLpg87WEy8UxIHeSrO1jb5aVKJjwuZaP0BHkJU5XH68KSR1_vXxsdWC-5N6dLpuPbuWAznDuRGX5NYNNg1yzmmU"/>
+</div>
+<div>
+<div class="text-sm font-bold text-slate-900">Marc Gauthier</div>
+<div class="text-xs text-slate-500">ID: PRO-1032</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="max-w-xs">
+<div class="text-sm font-semibold text-slate-800">Comportement inapproprié</div>
+<p class="text-xs text-slate-500 line-clamp-2">Usage de langage agressif lors de la mission du 12/10. Client se sent en insécurité.</p>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex">
+<div class="w-8 h-8 rounded border-2 border-white bg-slate-100 flex items-center justify-center text-slate-400 overflow-hidden cursor-pointer hover:z-10 transition-transform hover:scale-110">
+<span class="material-symbols-outlined text-sm" data-icon="audio_file">audio_file</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-black uppercase bg-red-100 text-red-700">Haute</span>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end space-x-2">
+<button class="px-3 py-1.5 bg-slate-900 text-white text-xs font-bold rounded hover:bg-slate-800 transition-colors">Suspendre</button>
+<button class="px-3 py-1.5 bg-error text-white text-xs font-bold rounded hover:opacity-90 transition-colors">Bannir</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-slate-50/50 transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center space-x-3">
+<div class="w-10 h-10 rounded-full bg-slate-200 overflow-hidden">
+<img alt="Avatar" class="w-full h-full object-cover" data-alt="clean professional studio portrait of a man in business casual attire with natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBexMwnPD_Kdn4_aYQ4Dh85LL8yoBRxRAJ7t7xSxtLU9zzY_4bszgYit8q7LqGuxJrlrUADb0H8piyE9Q0OVXc-MvT0YMPSbzSGlYsG41wodxoTi4TOTEGtcfQ6EpABEodaR4-EblUZXwo8rX-s17giWnsenSfKaVC8-N97aTqG7xoofqrzKGl2PLTt3A_Wjpn8m2EFwsd26JabKr3O9jj1PWMheXV52neAAzSr0Ngc2Tln-sF8kuo0fgjq0CseH90Cqg86im2xjro"/>
+</div>
+<div>
+<div class="text-sm font-bold text-slate-900">David Lefebvre</div>
+<div class="text-xs text-slate-500">ID: PRO-4455</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="max-w-xs">
+<div class="text-sm font-semibold text-slate-800">Fraude au paiement</div>
+<p class="text-xs text-slate-500 line-clamp-2">Demande de paiements directs en dehors de la plateforme. Capture d'écran WhatsApp fournie.</p>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded border-2 border-white bg-slate-100 flex items-center justify-center text-slate-400 overflow-hidden cursor-pointer hover:z-10 transition-transform hover:scale-110">
+<span class="material-symbols-outlined text-sm" data-icon="chat">chat</span>
+</div>
+<div class="w-8 h-8 rounded border-2 border-white bg-slate-100 flex items-center justify-center text-slate-400 overflow-hidden cursor-pointer hover:z-10 transition-transform hover:scale-110">
+<span class="material-symbols-outlined text-sm" data-icon="screenshot">screenshot</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-black uppercase bg-red-100 text-red-700">Haute</span>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end space-x-2">
+<button class="px-3 py-1.5 bg-slate-900 text-white text-xs font-bold rounded hover:bg-slate-800 transition-colors">Suspendre</button>
+<button class="px-3 py-1.5 bg-error text-white text-xs font-bold rounded hover:opacity-90 transition-colors">Bannir</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-slate-50/50 transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center space-x-3">
+<div class="w-10 h-10 rounded-full bg-slate-200 overflow-hidden">
+<img alt="Avatar" class="w-full h-full object-cover" data-alt="professional portrait of a young creative professional with a modern workspace background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSa4aUKtb5wUHA6Mfb1-QJRRuo6hrd9m4lktY7DCPfLv0qf8FW3zwRY9zkj2Cd94Rmj506pXEd6WHi_LCmKQqnzrh4Bq_7aP6UzuVuqb-fCm_uGrpWSc5E1T6UBAqRr-Q6D6GUfhyRSc3mUKqdB8Ww3UXoCWRCxFOP8Wm3gl-HKZskHILSeA_9Ag-Te1VfA4tvrplQpiAt2ln1sEfDwHVrBYlOnKVkGJw-tQ2lQNkrgh1AAUk7dDqROK31VFhm5Ke4U8fOp28sYpI"/>
+</div>
+<div>
+<div class="text-sm font-bold text-slate-900">Camille Rousseau</div>
+<div class="text-xs text-slate-500">ID: PRO-7712</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="max-w-xs">
+<div class="text-sm font-semibold text-slate-800">Travail bâclé</div>
+<p class="text-xs text-slate-500 line-clamp-2">Livrables ne correspondant pas au cahier des charges initial. Refus de rectification.</p>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex">
+<div class="w-8 h-8 rounded border-2 border-white bg-slate-100 flex items-center justify-center text-slate-400 overflow-hidden cursor-pointer hover:z-10 transition-transform hover:scale-110">
+<span class="material-symbols-outlined text-sm" data-icon="attachment">attachment</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-black uppercase bg-blue-100 text-blue-700">Faible</span>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end space-x-2">
+<button class="px-3 py-1.5 bg-white border border-slate-200 text-slate-700 text-xs font-bold rounded hover:bg-slate-50 transition-colors">Avertir</button>
+<button class="px-3 py-1.5 bg-slate-900 text-white text-xs font-bold rounded hover:bg-slate-800 transition-colors">Détails</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 border-t border-slate-100 bg-slate-50/30 flex items-center justify-between">
+<span class="text-xs font-medium text-slate-500">Affichage de 1-4 sur 24 signalements</span>
+<div class="flex space-x-1">
+<button class="w-8 h-8 flex items-center justify-center rounded border border-slate-200 bg-white text-slate-500 hover:bg-slate-50">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-primary bg-primary text-white text-xs font-bold">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-slate-200 bg-white text-slate-500 text-xs font-bold hover:bg-slate-50">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-slate-200 bg-white text-slate-500 text-xs font-bold hover:bg-slate-50">3</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-slate-200 bg-white text-slate-500 hover:bg-slate-50">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Featured Action Section (Bento Grid Insight) -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<div class="lg:col-span-2 bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-lg font-bold text-slate-900 font-h3">Journal des Actions Récentes</h3>
+<button class="text-xs font-bold text-primary hover:underline">Voir tout le log</button>
+</div>
+<div class="space-y-4">
+<div class="flex items-start space-x-3 p-3 bg-slate-50 rounded-lg">
+<div class="w-2 h-2 rounded-full bg-error mt-1.5"></div>
+<div class="flex-1">
+<p class="text-sm text-slate-800 font-medium">Bannissement définitif de <span class="font-bold">Jean Durand</span> (ID: PRO-2241)</p>
+<p class="text-[11px] text-slate-500">Par Admin Sarah • Il y a 14 minutes</p>
+</div>
+<span class="material-symbols-outlined text-slate-300" data-icon="open_in_new">open_in_new</span>
+</div>
+<div class="flex items-start space-x-3 p-3 border border-slate-100 rounded-lg">
+<div class="w-2 h-2 rounded-full bg-orange-400 mt-1.5"></div>
+<div class="flex-1">
+<p class="text-sm text-slate-800 font-medium">Avertissement envoyé à <span class="font-bold">Lucie Petit</span> (ID: PRO-9903)</p>
+<p class="text-[11px] text-slate-500">Par Admin Thomas • Il y a 2 heures</p>
+</div>
+<span class="material-symbols-outlined text-slate-300" data-icon="open_in_new">open_in_new</span>
+</div>
+<div class="flex items-start space-x-3 p-3 border border-slate-100 rounded-lg">
+<div class="w-2 h-2 rounded-full bg-blue-400 mt-1.5"></div>
+<div class="flex-1">
+<p class="text-sm text-slate-800 font-medium">Suspension de 7 jours pour <span class="font-bold">Pierre Morel</span> (ID: PRO-1212)</p>
+<p class="text-[11px] text-slate-500">Par Système Automatique • Hier, 18:45</p>
+</div>
+<span class="material-symbols-outlined text-slate-300" data-icon="open_in_new">open_in_new</span>
+</div>
+</div>
+</div>
+<div class="bg-primary-container p-6 rounded-xl shadow-lg flex flex-col justify-between text-on-primary-container">
+<div>
+<div class="w-12 h-12 bg-white/10 rounded-lg flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-white" data-icon="security">security</span>
+</div>
+<h3 class="text-xl font-bold text-white mb-2">Conseils de Sécurité</h3>
+<p class="text-sm text-on-primary-container/80 leading-relaxed">
+                                Les signalements de "Fraude au paiement" doivent être traités avec une priorité absolue sous 2h pour minimiser les risques financiers.
+                            </p>
+</div>
+<div class="mt-6 pt-6 border-t border-white/10">
+<button class="w-full py-3 bg-secondary text-on-secondary font-bold rounded-lg hover:opacity-90 transition-all">
+                                Consulter la Politique
+                            </button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+<!-- Security Banner (Contextual Toast) -->
+<div class="fixed bottom-6 right-6 z-50 animate-in fade-in slide-in-from-bottom-4 duration-300">
+<div class="bg-white border-l-4 border-emerald-500 shadow-xl rounded-lg p-4 flex items-center space-x-4 max-w-sm">
+<div class="flex-shrink-0 w-8 h-8 bg-emerald-100 rounded-full flex items-center justify-center text-emerald-600">
+<span class="material-symbols-outlined text-sm" data-icon="check_circle">check_circle</span>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-900">Action confirmée</p>
+<p class="text-xs text-slate-500">L'avertissement a été envoyé au prestataire.</p>
+</div>
+<button class="text-slate-300 hover:text-slate-600">
+<span class="material-symbols-outlined text-lg" data-icon="close">close</span>
+</button>
+</div>
+</div>
+</body></html>

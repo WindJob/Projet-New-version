@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ProLink Enterprise - Secure Messages</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-container": "#7c839b",
+                        "tertiary": "#000000",
+                        "primary-fixed-dim": "#bec6e0",
+                        "secondary-fixed-dim": "#4edea3",
+                        "on-tertiary-fixed": "#0d1c2f",
+                        "surface-bright": "#f7f9fb",
+                        "on-secondary-fixed-variant": "#005236",
+                        "inverse-surface": "#2d3133",
+                        "outline": "#76777d",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed": "#002113",
+                        "inverse-on-surface": "#eff1f3",
+                        "background": "#f7f9fb",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#bec6e0",
+                        "tertiary-fixed-dim": "#b9c7e0",
+                        "tertiary-fixed": "#d5e3fd",
+                        "surface-dim": "#d8dadc",
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-background": "#191c1e",
+                        "surface-container-low": "#f2f4f6",
+                        "primary-container": "#131b2e",
+                        "on-tertiary-container": "#76859b",
+                        "tertiary-container": "#0d1c2f",
+                        "on-secondary-container": "#00714d",
+                        "surface-container": "#eceef0",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#c6c6cd",
+                        "primary-fixed": "#dae2fd",
+                        "secondary": "#006c49",
+                        "error": "#ba1a1a",
+                        "on-surface": "#191c1e",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed-variant": "#3a485c",
+                        "on-surface-variant": "#45464d",
+                        "surface": "#f7f9fb",
+                        "on-secondary": "#ffffff",
+                        "surface-variant": "#e0e3e5",
+                        "secondary-container": "#6cf8bb",
+                        "surface-container-high": "#e6e8ea",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-primary-fixed": "#131b2e",
+                        "primary": "#000000",
+                        "surface-tint": "#565e74"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "stack-lg": "2rem",
+                        "gutter": "1.5rem",
+                        "stack-xs": "0.5rem",
+                        "stack-md": "1rem",
+                        "margin-x": "2rem",
+                        "section-gap": "5rem"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "button": ["Inter"],
+                        "h1": ["Manrope"],
+                        "h2": ["Manrope"],
+                        "label-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "h3": ["Manrope"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                        "button": ["16px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "h1": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "h2": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.04em", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                        "h3": ["24px", {"lineHeight": "1.3", "letterSpacing": "0", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .security-shadow {
+            box-shadow: 0 10px 30px -5px rgba(13, 28, 47, 0.08);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background font-body-md text-on-surface overflow-hidden">
+<!-- TopNavBar Execution -->
+<header class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-6 h-16 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-slate-900 dark:text-white font-h2">ProLink Enterprise</span>
+<nav class="hidden md:flex items-center gap-6">
+<a class="font-manrope text-sm font-medium tracking-tight text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors duration-200" href="#">Find Services</a>
+<a class="font-manrope text-sm font-medium tracking-tight text-slate-900 dark:text-white border-b-2 border-slate-900 dark:border-white pb-1" href="#">Messages</a>
+<a class="font-manrope text-sm font-medium tracking-tight text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors duration-200" href="#">Dashboard</a>
+<a class="font-manrope text-sm font-medium tracking-tight text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors duration-200" href="#">Resources</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 mr-4">
+<button class="p-2 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+</div>
+<button class="px-4 py-2 bg-primary-container text-white text-label-md font-button rounded-lg hover:opacity-90 active:scale-[0.98] transition-all">Post a Project</button>
+<div class="w-10 h-10 rounded-full bg-slate-200 overflow-hidden border border-slate-300">
+<img alt="User profile avatar" data-alt="professional portrait of a middle-aged male executive in a grey suit, soft office lighting, clean minimalist background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2BCfZP-JzqPfQtMeuvDUF3qsW6yy2T4c_w-nxmqJCQ9kAPhuqfG6GidEBJTaW6a5_G2rWvvEgF7gO8hIj_BIeaI-2tU13xlhgRHqSw3Xhl3bhtbXIFVVnFm37-keW_FtsVWIQB4Y2yRkQBhSStyUyIyu0qQBi_ZPyblV8Mg_MhHlRLXMMmUmYnaz2RWvZv1ko4HACNgE60sSV6as9QXFnuEC17F-_GXEocrjkHzYFFeYQYnDYq2Y5B1J41dINPiTjHfWDn8a1LUY"/>
+</div>
+</div>
+</header>
+<!-- Main Messenger Layout -->
+<main class="pt-16 h-screen flex">
+<!-- Left Sidebar: Conversation List -->
+<aside class="w-80 md:w-96 flex flex-col border-r border-slate-200 bg-white">
+<div class="p-4 border-b border-slate-100">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline-variant">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-lg text-body-sm focus:ring-2 focus:ring-primary-container/20 focus:border-primary-container outline-none transition-all" placeholder="Search conversations..." type="text"/>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar">
+<!-- Conversation Items -->
+<div class="group flex items-start gap-3 p-4 border-b border-slate-50 bg-secondary-container/10 cursor-pointer transition-all border-l-4 border-l-secondary">
+<div class="relative flex-shrink-0">
+<img alt="Contact" class="w-12 h-12 rounded-lg object-cover" data-alt="professional woman executive portrait, confident expression, corporate office environment, neutral tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVGKjpWy3145TsjNm9szulGrvQWHYIEe71GRvY_UAzjs3mKgs8iBrrhAg4-fZR8HCpa1xe6hY-KWCBHkYmUlYak96e1_260IrwAWnktZ11Wp9rQzA6s-1bkPz1Fh1_E5aFbloU-j-QNoDYnW9tgZUEv5Bjj2rsA71-6-P7g6nsgWO5igrfRMQfBfrUTc83T4FQvKgTu-vcXg9VYYVgy2goLoSdTpQFEnxCBF4BN62P4k-Eb7dpyEiHsjFexFKgJ6yD-inyoAvs6Ak"/>
+<span class="absolute -bottom-1 -right-1 w-3 h-3 bg-secondary-fixed-dim border-2 border-white rounded-full"></span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-center mb-0.5">
+<h4 class="font-label-md text-slate-900 truncate">Sarah Chen</h4>
+<span class="text-[10px] font-medium text-on-primary-container">12:45 PM</span>
+</div>
+<p class="text-body-sm text-slate-900 font-semibold truncate">Enterprise Cloud Migration Project</p>
+<p class="text-body-sm text-slate-500 truncate">The security audit is complete. Can we discuss the...</p>
+</div>
+<div class="flex flex-col items-end gap-2">
+<span class="w-2 h-2 bg-secondary rounded-full"></span>
+</div>
+</div>
+<div class="flex items-start gap-3 p-4 border-b border-slate-50 hover:bg-slate-50 cursor-pointer transition-all border-l-4 border-l-transparent">
+<div class="relative flex-shrink-0">
+<img alt="Contact" class="w-12 h-12 rounded-lg object-cover" data-alt="male software engineer professional headshot, casual tech attire, bright studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqmjzFtCX-2g113bXoIqQSd2tTWksCHKzEmHBkFAJBVneGmQVPAnlzbXbxN6NTP_SHKGAnoGoCQYkXfqupK0EWolCIw0brBFReJCBYSInbVsbf4nmwyvPk5mKJVL0_xhnTgJDHNrDMR5CNmazvH65yQqlmlRQeOQfCPp2--N_Io9r3wSA9-Vx9lldfjZAtGqthQBjJm79rfBl6PZOKLMjCcgpDYXEQ5mUmIn628cLwOL5vFyyzbhNgUX-Zr-xKBV7vOnslpPGXVzA"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-center mb-0.5">
+<h4 class="font-label-md text-slate-900 truncate">Marcus Thompson</h4>
+<span class="text-[10px] font-medium text-on-primary-container">Yesterday</span>
+</div>
+<p class="text-body-sm text-slate-600 truncate">QA Automation Pipeline</p>
+<p class="text-body-sm text-slate-500 truncate">I've uploaded the final documentation for your review.</p>
+</div>
+</div>
+<div class="flex items-start gap-3 p-4 border-b border-slate-50 hover:bg-slate-50 cursor-pointer transition-all border-l-4 border-l-transparent">
+<div class="relative flex-shrink-0">
+<div class="w-12 h-12 rounded-lg bg-primary-container flex items-center justify-center text-white font-bold text-lg">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-center mb-0.5">
+<h4 class="font-label-md text-slate-900 truncate">Project: Global Logistics</h4>
+<span class="text-[10px] font-medium text-on-primary-container">Mon</span>
+</div>
+<p class="text-body-sm text-slate-600 truncate">System Integration Team</p>
+<p class="text-body-sm text-slate-500 truncate">Sarah: Let's sync on the API keys tomorrow morning.</p>
+</div>
+</div>
+<div class="flex items-start gap-3 p-4 border-b border-slate-50 hover:bg-slate-50 cursor-pointer transition-all border-l-4 border-l-transparent">
+<div class="relative flex-shrink-0">
+<img alt="Contact" class="w-12 h-12 rounded-lg object-cover" data-alt="professional female designer portrait, artistic office background, soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8bE1pDuAgAqgLZmkTvs0kcV-q6ZkBofbQe8_wQJCO6jNPXoytOmOtM6SdMDUC-fTEE9AfElHuraQtTBbEh8bqw74J6kbYbqlKiT5kzMtnHjrffEC_9zQFnxYvgwyVgyO_UWyHAJcOhjGv9Dgh_nWVZFKYBjT_6n_Ebhtzv4rHodhE49BbCdYmrSNucJ0QyCf6Zx0ZLa_XUPHovlrL5CgX6yPnteLSde22gpZazlmKKG_1h1_yODtfKeNTI2XGVWMz0tEOkaooCMs"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-center mb-0.5">
+<h4 class="font-label-md text-slate-900 truncate">Elena Rodriguez</h4>
+<span class="text-[10px] font-medium text-on-primary-container">22 Oct</span>
+</div>
+<p class="text-body-sm text-slate-600 truncate">UI/UX Design Sprint</p>
+<p class="text-body-sm text-slate-500 truncate">The prototype link has been shared in the portal.</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Chat Area -->
+<section class="flex-1 flex flex-col bg-surface overflow-hidden">
+<!-- Chat Header -->
+<header class="h-16 flex items-center justify-between px-6 bg-white border-b border-slate-200">
+<div class="flex items-center gap-3">
+<div class="relative">
+<img alt="Contact" class="w-10 h-10 rounded-lg object-cover" data-alt="professional woman executive portrait, confident expression, corporate office environment, neutral tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKEj4yArkbOLBygU2qcAIdix7Gh-WzBhND_fKkxhKHDiovyGd5TJeKOAr1j0sZ7mNFARQ5V1jT8kQkzqxPuwhqu1deRMhIUEuOrFDX4C9kIhdFtspPB0WHUvzwEbiFuqCWHD7SP-sY0kg5XVtFsdLMsE8HDPKYKwZY1vqF4yI_w9nwmADFf1jY4uJFa_IfXqfqvbMur_h1qnW7qdUNguvf5aH8HzI6ahYrSclm4Qyh8S9rkIrqBmRqoRqLs12rm2ABs4tG8sBV2O0"/>
+<span class="absolute -bottom-1 -right-1 w-2.5 h-2.5 bg-secondary-fixed-dim border-2 border-white rounded-full"></span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h3 class="font-label-md text-slate-900 leading-none">Sarah Chen</h3>
+<span class="flex items-center gap-1 px-1.5 py-0.5 bg-secondary-container text-on-secondary-container text-[10px] font-bold rounded uppercase tracking-wider">
+<span class="material-symbols-outlined text-[12px]" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+                                Verified
+                            </span>
+</div>
+<p class="text-[12px] text-slate-500 mt-0.5">Enterprise Cloud Migration • Online</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-lg transition-colors border border-transparent hover:border-slate-200">
+<span class="material-symbols-outlined" data-icon="video_call">video_call</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-lg transition-colors border border-transparent hover:border-slate-200">
+<span class="material-symbols-outlined" data-icon="info">info</span>
+</button>
+<button class="px-4 py-2 bg-slate-900 text-white text-label-sm font-button rounded-lg hover:bg-slate-800 transition-colors ml-2">Request Proposal</button>
+</div>
+</header>
+<!-- Security Banner -->
+<div class="bg-blue-50 border-b border-blue-100 px-6 py-2 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-blue-600 text-[18px]" data-icon="lock" style="font-variation-settings: 'FILL' 1;">lock</span>
+<span class="text-[12px] font-medium text-blue-800">Your conversation is secured by ProLink Enterprise Shield™ encryption.</span>
+</div>
+<!-- Messages Area -->
+<div class="flex-1 overflow-y-auto p-6 space-y-6 custom-scrollbar bg-slate-50/50">
+<div class="flex flex-col items-center">
+<span class="px-3 py-1 bg-white border border-slate-200 rounded-full text-[11px] font-semibold text-slate-400 uppercase tracking-widest mb-4">Today</span>
+</div>
+<!-- Recipient Message -->
+<div class="flex items-start gap-3 max-w-[80%]">
+<img alt="Sarah" class="w-8 h-8 rounded-md flex-shrink-0" data-alt="small square portrait of professional woman" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3_qgkoc4i6P-YmKmzLw4M9WaGPkzn_A71GNYFS7UpLdE6_pLzjyE4x1JUj-SryNJ6lTodjMYzn5UuUOPHkl1B4gtT7uGpiRw-3TkzIfSv4YTK9ZWd-gf1Cew5rJvK8O_v23dhQk_n_ewtByVU34TLOhBTmB8avAU3SCZ7WpLOkV3F9fc9ODxXAW_mArDcFSas4cvSpZoDQfnFHvrKD6XchYvqAwclq_eaa54AaRFV6qljRdmY6cOTeT_un0-xWIl_mN3qkRgQRZs"/>
+<div>
+<div class="bg-white p-4 rounded-xl rounded-tl-none border border-slate-200 security-shadow">
+<p class="text-body-sm text-slate-800">Hello team! I've just uploaded the security compliance reports for the Q4 cloud migration project. Everything looks within the expected parameters.</p>
+</div>
+<span class="text-[10px] text-slate-400 mt-1 block">12:30 PM</span>
+</div>
+</div>
+<!-- Sender Message -->
+<div class="flex items-start gap-3 max-w-[80%] ml-auto flex-row-reverse">
+<div class="w-8 h-8 rounded-md bg-slate-900 flex items-center justify-center text-white text-[12px] font-bold flex-shrink-0">ME</div>
+<div class="flex flex-col items-end">
+<div class="bg-slate-900 text-white p-4 rounded-xl rounded-tr-none security-shadow">
+<p class="text-body-sm">Excellent work, Sarah. I'll have our procurement officer review the documentation this afternoon. Did you include the redundancy plan for the APAC region?</p>
+</div>
+<div class="flex items-center gap-1 mt-1">
+<span class="text-[10px] text-slate-400">12:34 PM</span>
+<span class="material-symbols-outlined text-[14px] text-secondary" data-icon="done_all">done_all</span>
+</div>
+</div>
+</div>
+<!-- Attachment Message (Recipient) -->
+<div class="flex items-start gap-3 max-w-[80%]">
+<img alt="Sarah" class="w-8 h-8 rounded-md flex-shrink-0" data-alt="small square portrait of professional woman" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRbwijCijZMtyuMZfuG5c-N3LbklAgcK4G7m9ws14teNePqrEn2rW35tSBqGUF04RXVhPZk4Bj2oSybLte_X5fyIKgr2ug-ojzRnqitv9LtMVf0RzPT_zFPCXsIYWGOJRn2-QTCIZLkuMAnAuyBEfqOKolWARrXYE-ZagM9m7zWGGlesxhYuDgFK2ZQlxcQb012tVzQNiwhsGUz9N9ttOl7jWkFXv75urQiOlyDNCjaS66bcZFgquGRHhGrH51AeqLdIsIEJ_7tMA"/>
+<div class="space-y-2">
+<div class="bg-white p-4 rounded-xl rounded-tl-none border border-slate-200 security-shadow">
+<p class="text-body-sm text-slate-800">Yes, it's included in the Appendix B of the PDF. Here is the direct link to that module.</p>
+</div>
+<div class="bg-white border border-slate-200 p-3 rounded-lg flex items-center gap-3 w-72 hover:border-primary-container transition-colors cursor-pointer group">
+<div class="w-10 h-10 rounded bg-red-50 flex items-center justify-center text-red-600">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-body-sm font-semibold text-slate-900 truncate">Redundancy_Plan_v2.pdf</p>
+<p class="text-[11px] text-slate-500">4.2 MB • PDF File</p>
+</div>
+<span class="material-symbols-outlined text-slate-400 group-hover:text-slate-900" data-icon="download">download</span>
+</div>
+<span class="text-[10px] text-slate-400 mt-1 block">12:45 PM</span>
+</div>
+</div>
+<!-- Typing indicator -->
+<div class="flex items-center gap-2 text-slate-400">
+<div class="flex gap-1 ml-11">
+<span class="w-1.5 h-1.5 bg-slate-300 rounded-full animate-bounce"></span>
+<span class="w-1.5 h-1.5 bg-slate-300 rounded-full animate-bounce" style="animation-delay: 0.2s"></span>
+<span class="w-1.5 h-1.5 bg-slate-300 rounded-full animate-bounce" style="animation-delay: 0.4s"></span>
+</div>
+<span class="text-[11px] font-medium italic">Sarah is typing...</span>
+</div>
+</div>
+<!-- Chat Input -->
+<footer class="p-6 bg-white border-t border-slate-200">
+<div class="flex flex-col gap-3">
+<div class="flex items-center gap-2 mb-1">
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors" title="Attach file">
+<span class="material-symbols-outlined" data-icon="attach_file">attach_file</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors" title="Add image">
+<span class="material-symbols-outlined" data-icon="image">image</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors" title="Emoji">
+<span class="material-symbols-outlined" data-icon="mood">mood</span>
+</button>
+<div class="w-px h-5 bg-slate-200 mx-1"></div>
+<button class="flex items-center gap-1 px-3 py-1 text-slate-600 hover:bg-slate-50 rounded-lg transition-colors border border-slate-200 text-label-sm">
+<span class="material-symbols-outlined text-[18px]" data-icon="schedule">schedule</span>
+                            Schedule Meeting
+                        </button>
+</div>
+<div class="relative flex items-end gap-3">
+<div class="flex-1 min-h-[44px] max-h-32 bg-slate-50 border border-slate-200 rounded-xl focus-within:ring-2 focus-within:ring-primary-container/10 focus-within:border-primary-container transition-all p-1">
+<textarea class="w-full bg-transparent border-none focus:ring-0 text-body-sm text-slate-900 py-2 px-3 resize-none custom-scrollbar" placeholder="Type your message here..." rows="1"></textarea>
+</div>
+<button class="h-11 w-11 flex-shrink-0 flex items-center justify-center bg-slate-900 text-white rounded-xl hover:bg-slate-800 active:scale-95 transition-all security-shadow">
+<span class="material-symbols-outlined" data-icon="send">send</span>
+</button>
+</div>
+<p class="text-[11px] text-on-primary-container text-center">Press Enter to send. Use Shift+Enter for a new line.</p>
+</div>
+</footer>
+</section>
+<!-- Right Detail Panel (Optional but adds Enterprise feel) -->
+<aside class="hidden lg:flex w-72 flex-col border-l border-slate-200 bg-white overflow-y-auto custom-scrollbar">
+<div class="p-6 text-center">
+<img alt="Sarah Chen" class="w-24 h-24 rounded-2xl object-cover mx-auto mb-4 border-2 border-slate-50 shadow-sm" data-alt="close up professional portrait of a woman in business attire" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD27M5hwECVNx3WMROpulFV6e3AMDUfLr2edecnNdluAYsrz2ZIpD18G00yqgILewiVgeUz6ocwrhCr52hiau28oKzG_NyKmD2NjfDxMRDbmok02B98aYNK7t1ESvx6hmQiA0NmSy61L3pFjHbU_l-UFoHHDuwu1n5Qvs391ATHUzxhxppZs8j24LjNICr5bzfbGjZTdgE_pJyjn_At35E1jyOIyrFDSUCU15yS8gphETkuLl3m6sQMu4B9jw4wRNfYFt727mvAyL8"/>
+<h4 class="font-h3 text-slate-900">Sarah Chen</h4>
+<p class="text-body-sm text-slate-500">Cloud Systems Architect</p>
+<div class="flex justify-center gap-2 mt-4">
+<button class="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center text-slate-500 hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="mail">mail</span>
+</button>
+<button class="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center text-slate-500 hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="call">call</span>
+</button>
+<button class="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center text-slate-500 hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="more_horiz">more_horiz</span>
+</button>
+</div>
+</div>
+<div class="px-6 py-4 border-t border-slate-100">
+<h5 class="text-label-sm font-bold text-slate-400 uppercase tracking-wider mb-4">Active Project</h5>
+<div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+<p class="text-body-sm font-bold text-slate-900 mb-1">Cloud Migration Q4</p>
+<div class="flex items-center justify-between text-[11px] text-slate-500 mb-2">
+<span>Progress</span>
+<span>65%</span>
+</div>
+<div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 65%"></div>
+</div>
+</div>
+</div>
+<div class="px-6 py-4 border-t border-slate-100 flex-1">
+<div class="flex items-center justify-between mb-4">
+<h5 class="text-label-sm font-bold text-slate-400 uppercase tracking-wider">Shared Files</h5>
+<button class="text-[11px] font-bold text-primary-container hover:underline">View All</button>
+</div>
+<div class="space-y-3">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-slate-100 flex items-center justify-center text-slate-600">
+<span class="material-symbols-outlined text-[18px]" data-icon="picture_as_pdf">picture_as_pdf</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-[12px] font-medium text-slate-900 truncate">Scope_of_Work.pdf</p>
+<p class="text-[10px] text-slate-500">2 days ago</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-slate-100 flex items-center justify-center text-slate-600">
+<span class="material-symbols-outlined text-[18px]" data-icon="image">image</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-[12px] font-medium text-slate-900 truncate">architecture_diagram.png</p>
+<p class="text-[10px] text-slate-500">Last week</p>
+</div>
+</div>
+</div>
+</div>
+</aside>
+</main>
+</body></html>

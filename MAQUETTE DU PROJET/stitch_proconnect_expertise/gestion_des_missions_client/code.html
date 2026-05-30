@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EliteConnect - Gestion des Missions</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-secondary": "#ffffff",
+                "surface-container-lowest": "#ffffff",
+                "on-tertiary-fixed": "#0d1c2f",
+                "inverse-surface": "#2d3133",
+                "surface-tint": "#565e74",
+                "primary-fixed-dim": "#bec6e0",
+                "on-tertiary": "#ffffff",
+                "surface-dim": "#d8dadc",
+                "secondary-container": "#6cf8bb",
+                "on-secondary-container": "#00714d",
+                "primary-container": "#131b2e",
+                "surface-variant": "#e0e3e5",
+                "on-background": "#191c1e",
+                "tertiary-fixed": "#d5e3fd",
+                "on-primary-container": "#7c839b",
+                "inverse-primary": "#bec6e0",
+                "tertiary-container": "#0d1c2f",
+                "secondary": "#006c49",
+                "tertiary-fixed-dim": "#b9c7e0",
+                "on-tertiary-fixed-variant": "#3a485c",
+                "surface": "#f7f9fb",
+                "secondary-fixed-dim": "#4edea3",
+                "on-error": "#ffffff",
+                "inverse-on-surface": "#eff1f3",
+                "on-secondary-fixed-variant": "#005236",
+                "on-primary-fixed": "#131b2e",
+                "secondary-fixed": "#6ffbbe",
+                "on-surface": "#191c1e",
+                "surface-container-highest": "#e0e3e5",
+                "tertiary": "#000000",
+                "on-primary-fixed-variant": "#3f465c",
+                "surface-container-low": "#f2f4f6",
+                "on-surface-variant": "#45464d",
+                "on-error-container": "#93000a",
+                "surface-bright": "#f7f9fb",
+                "error": "#ba1a1a",
+                "outline": "#76777d",
+                "on-secondary-fixed": "#002113",
+                "surface-container": "#eceef0",
+                "on-tertiary-container": "#76859b",
+                "surface-container-high": "#e6e8ea",
+                "primary-fixed": "#dae2fd",
+                "on-primary": "#ffffff",
+                "primary": "#000000",
+                "background": "#f7f9fb",
+                "error-container": "#ffdad6",
+                "outline-variant": "#c6c6cd"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "stack-md": "1rem",
+                "section-gap": "5rem",
+                "margin-x": "2rem",
+                "gutter": "1.5rem",
+                "stack-lg": "2rem",
+                "stack-xs": "0.5rem",
+                "container-max": "1280px"
+            },
+            "fontFamily": {
+                "h1": ["Manrope"],
+                "button": ["Inter"],
+                "body-lg": ["Inter"],
+                "h3": ["Manrope"],
+                "h2": ["Manrope"],
+                "label-md": ["Inter"],
+                "label-sm": ["Inter"],
+                "body-md": ["Inter"],
+                "body-sm": ["Inter"]
+            },
+            "fontSize": {
+                "h1": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "button": ["16px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                "h3": ["24px", {"lineHeight": "1.3", "letterSpacing": "0", "fontWeight": "600"}],
+                "h2": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.04em", "fontWeight": "500"}],
+                "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                "body-sm": ["14px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .raised-card {
+            background-color: white;
+            border: 1px solid #E2E8F0;
+            box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.04);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .raised-card:hover {
+            box-shadow: 0 12px 24px -4px rgba(15, 23, 42, 0.08);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 w-full flex justify-between items-center px-6 h-16 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm shadow-slate-200/50 dark:shadow-none z-40">
+<div class="flex items-center gap-8">
+<span class="text-xl font-extrabold text-slate-900 dark:text-slate-50 tracking-tighter">EliteConnect</span>
+<div class="hidden md:flex items-center bg-surface-container rounded-full px-4 py-1.5 border border-outline-variant/30">
+<span class="material-symbols-outlined text-on-surface-variant mr-2" style="font-size: 18px;">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-64 placeholder-on-surface-variant/60 font-body-sm" placeholder="Rechercher une mission..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<nav class="hidden lg:flex items-center space-x-6 font-manrope text-sm font-semibold tracking-tight">
+<a class="text-slate-900 dark:text-slate-50 border-b-2 border-slate-900 dark:border-slate-50 pb-1" href="#">FR</a>
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-slate-900 dark:hover:text-slate-50 transition-colors" href="#">EN</a>
+</nav>
+<div class="flex items-center gap-4 text-slate-500">
+<button class="hover:text-slate-900 transition-colors"><span class="material-symbols-outlined">notifications</span></button>
+<button class="hover:text-slate-900 transition-colors"><span class="material-symbols-outlined">help</span></button>
+<button class="hover:text-slate-900 transition-colors"><span class="material-symbols-outlined">settings</span></button>
+<div class="h-8 w-8 rounded-full bg-slate-200 overflow-hidden ml-2 border border-slate-300">
+<img alt="User avatar" data-alt="portrait of a professional executive in business attire with a confident expression and clean background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJ6MmocOuvUegTNxOGtScm_qBNf6QNQ9nm5-4ybelrXF2Zm1CUPVAbrSTS1K4Az6HYqoton_ZqYGHtV0E3MHQPZFAsFkPScsqfMrW0QmIK1AqrWSHOPVU1OAMdeBLd5tJADn33dlr1_e-Cfdh9Jqzo-ULP7DiMK-iDzYspYLACq057lGW1cAbElGAPZLlm-NGre3pZEpWxs3e23NWdIm66HGzmx7xt1XSjFmLd4wIdV22JOTFOh0D7Hqv1Mdm4UeG1r6tEQt1XQjc"/>
+</div>
+</div>
+</div>
+</header>
+<div class="flex pt-16 h-screen overflow-hidden">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col h-full w-64 border-r border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4 space-y-2 z-30">
+<div class="mb-8 px-2 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-white">corporate_fare</span>
+</div>
+<div>
+<h3 class="text-sm font-black text-slate-900 dark:text-slate-100 uppercase tracking-wider">Service Platform</h3>
+<p class="text-[10px] text-slate-500 font-bold tracking-widest uppercase">Enterprise Portal</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1 font-manrope text-sm antialiased">
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900/50 rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                    Tableau de bord
+                </a>
+<a class="flex items-center gap-3 px-3 py-2.5 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-50 shadow-sm border border-slate-200 dark:border-slate-800 rounded-lg font-bold transition-all duration-200" href="#">
+<span class="material-symbols-outlined">assignment</span>
+                    Missions
+                </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900/50 rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">payments</span>
+                    Paiements
+                </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900/50 rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+                    Visibilité
+                </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900/50 rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">folder_shared</span>
+                    Portfolio
+                </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900/50 rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">admin_panel_settings</span>
+                    Administration
+                </a>
+</nav>
+<button class="mt-4 flex items-center justify-center gap-2 w-full py-3 bg-primary text-white font-button text-sm rounded-lg hover:opacity-90 active:scale-95 duration-100 transition-all">
+<span class="material-symbols-outlined text-lg">add_circle</span>
+                Nouvelle Mission
+            </button>
+<div class="mt-auto pt-4 border-t border-slate-200 dark:border-slate-800">
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:text-error transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">logout</span>
+                    Déconnexion
+                </a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-y-auto bg-surface p-8 pb-20">
+<div class="max-w-container-max mx-auto">
+<!-- Header & Filters -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+<div>
+<nav class="flex items-center gap-2 text-xs text-slate-400 mb-2 uppercase tracking-widest font-bold">
+<span>Plateforme</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary-container">Missions</span>
+</nav>
+<h1 class="font-h2 text-primary leading-none">Gestion des Missions</h1>
+<p class="text-body-md text-on-surface-variant mt-2 max-w-2xl">Supervisez l'ensemble de vos projets en cours, suivez l'avancement des prestataires et gérez vos publications actives.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 border border-outline-variant bg-white text-on-surface font-label-md rounded-lg hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined text-lg">filter_list</span>
+                            Filtrer
+                        </button>
+<button class="flex items-center gap-2 px-4 py-2 border border-outline-variant bg-white text-on-surface font-label-md rounded-lg hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined text-lg">download</span>
+                            Exporter
+                        </button>
+</div>
+</div>
+<!-- Stats Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10">
+<div class="raised-card p-6 rounded-xl">
+<p class="text-label-sm text-slate-500 uppercase tracking-widest mb-1">Total Missions</p>
+<div class="flex items-end justify-between">
+<span class="text-3xl font-h2">24</span>
+<span class="text-emerald-600 text-xs font-bold bg-emerald-50 px-2 py-1 rounded">+12%</span>
+</div>
+</div>
+<div class="raised-card p-6 rounded-xl border-l-4 border-l-primary">
+<p class="text-label-sm text-slate-500 uppercase tracking-widest mb-1">En cours</p>
+<div class="flex items-end justify-between">
+<span class="text-3xl font-h2">08</span>
+<span class="material-symbols-outlined text-primary">sync</span>
+</div>
+</div>
+<div class="raised-card p-6 rounded-xl border-l-4 border-l-secondary">
+<p class="text-label-sm text-slate-500 uppercase tracking-widest mb-1">Terminé</p>
+<div class="flex items-end justify-between">
+<span class="text-3xl font-h2">14</span>
+<span class="material-symbols-outlined text-secondary">check_circle</span>
+</div>
+</div>
+<div class="raised-card p-6 rounded-xl border-l-4 border-l-amber-500">
+<p class="text-label-sm text-slate-500 uppercase tracking-widest mb-1">En attente</p>
+<div class="flex items-end justify-between">
+<span class="text-3xl font-h2">02</span>
+<span class="material-symbols-outlined text-amber-500">hourglass_empty</span>
+</div>
+</div>
+</div>
+<!-- Mission List (Bento-style layout for high-end feel) -->
+<div class="space-y-4">
+<!-- Mission Item 1: En Cours -->
+<div class="raised-card rounded-xl overflow-hidden group">
+<div class="p-6 flex flex-col lg:flex-row lg:items-center gap-6">
+<div class="flex-1">
+<div class="flex items-center gap-3 mb-2">
+<span class="bg-primary-container text-on-primary-container text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-tighter">Projet IT</span>
+<span class="text-body-sm text-slate-400">Publié le 12 Oct. 2023</span>
+</div>
+<h3 class="font-h3 text-xl mb-1 group-hover:text-primary transition-colors">Développement du Portail Client Enterprise</h3>
+<div class="flex items-center gap-4 mt-4">
+<div class="flex items-center gap-2">
+<div class="h-6 w-6 rounded-full overflow-hidden bg-slate-100 ring-2 ring-white">
+<img alt="Assignee" data-alt="professional male software engineer portrait with modern glasses and focused neutral expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0n0HB2JNFbe3gbCWWiI-y0LGvCgnNu32yZAgR9Xs6pTZi5K6OLeDV4irUjOnFibLR6bneKadMqLFPZ5dw1KQodc7IY-xalHtNGOS1qL2aQsYavHT7Bv8XAg4Txcev3qSNd7nJ9Rj1YgEKIRjOUpxv07bQQx2ezA9X2tNdKjlpGdb-qayLHtfpI9pe5nJrj_DFIXKYe136RBOupl-coAXKetdPoplLi4Gcjm58ddnm06nHmOCkGScMH7Sbtkf0LzEAJLmsQTXaCxE"/>
+</div>
+<span class="text-body-sm font-medium">Marc Lefebvre (Lead Dev)</span>
+</div>
+<div class="h-4 w-[1px] bg-slate-200"></div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-sm">schedule</span>
+<span class="text-body-sm font-semibold text-primary">En cours</span>
+</div>
+</div>
+</div>
+<div class="lg:w-48">
+<div class="flex flex-col gap-1">
+<div class="flex justify-between text-[11px] font-bold uppercase text-slate-400 mb-1">
+<span>Progression</span>
+<span>65%</span>
+</div>
+<div class="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 65%"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-5 py-2.5 bg-primary text-white rounded-lg font-button text-sm hover:opacity-90 transition-opacity whitespace-nowrap">Voir détails</button>
+<button class="p-2.5 border border-outline-variant text-slate-500 rounded-lg hover:bg-slate-50 hover:text-error transition-all">
+<span class="material-symbols-outlined">block</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Mission Item 2: Terminé -->
+<div class="raised-card rounded-xl overflow-hidden group">
+<div class="p-6 flex flex-col lg:flex-row lg:items-center gap-6">
+<div class="flex-1">
+<div class="flex items-center gap-3 mb-2">
+<span class="bg-secondary-container text-on-secondary-container text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-tighter">Design &amp; UX</span>
+<span class="text-body-sm text-slate-400">Publié le 28 Sept. 2023</span>
+</div>
+<h3 class="font-h3 text-xl mb-1">Refonte de l'Identité Visuelle Corporate</h3>
+<div class="flex items-center gap-4 mt-4">
+<div class="flex items-center gap-2">
+<div class="h-6 w-6 rounded-full overflow-hidden bg-slate-100 ring-2 ring-white">
+<img alt="Assignee" data-alt="creative female designer portrait with colorful artistic background and friendly smile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8SBIb0upuSYj9YfINZnscekcELdlhm4R7OymUvoT61KrfQb-WXyYzOQTy4uKn7-rPe7_8z5rPTT5VKwojKcsgnwKIe_pHF5WdlDh6_rFgssgfpk3m19JNaF4QJlC29pqzw5_3W-ZRYVETZc5M7iOxGn99niKMWN8_fFOhZhtFK7H034SeltG3D5diwWN3sTJEeECghDG9EIRs5hg8eeB9g4VdovL2X19oK1qX1LtoFuDeqHrVHuEoOE3OF9R47QvDKs1NzCFnni0"/>
+</div>
+<span class="text-body-sm font-medium">Sophie Renard (UX Designer)</span>
+</div>
+<div class="h-4 w-[1px] bg-slate-200"></div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary text-sm">verified</span>
+<span class="text-body-sm font-semibold text-secondary">Terminé</span>
+</div>
+</div>
+</div>
+<div class="lg:w-48 flex flex-col justify-center">
+<div class="bg-emerald-50 text-secondary border border-emerald-100 rounded-lg px-3 py-2 text-center">
+<span class="text-xs font-bold uppercase block">Livrables approuvés</span>
+<span class="text-body-sm font-semibold">15 Oct. 2023</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-5 py-2.5 bg-slate-100 text-slate-700 rounded-lg font-button text-sm hover:bg-slate-200 transition-all whitespace-nowrap">Facture</button>
+<button class="px-5 py-2.5 bg-primary text-white rounded-lg font-button text-sm hover:opacity-90 transition-opacity whitespace-nowrap">Clore la mission</button>
+</div>
+</div>
+</div>
+<!-- Mission Item 3: En Attente -->
+<div class="raised-card rounded-xl overflow-hidden group bg-slate-50/30 border-dashed">
+<div class="p-6 flex flex-col lg:flex-row lg:items-center gap-6">
+<div class="flex-1 opacity-70 group-hover:opacity-100 transition-opacity">
+<div class="flex items-center gap-3 mb-2">
+<span class="bg-surface-container-highest text-on-surface-variant text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-tighter">Audit</span>
+<span class="text-body-sm text-slate-400">Publié le 02 Nov. 2023</span>
+</div>
+<h3 class="font-h3 text-xl mb-1">Audit de Sécurité Infrastructure Cloud</h3>
+<div class="flex items-center gap-4 mt-4">
+<div class="flex items-center gap-2">
+<div class="h-6 w-6 rounded-full border-2 border-dashed border-slate-300 flex items-center justify-center bg-white">
+<span class="material-symbols-outlined text-[12px] text-slate-400">person_add</span>
+</div>
+<span class="text-body-sm italic text-slate-500">Prestataire non-assigné</span>
+</div>
+<div class="h-4 w-[1px] bg-slate-200"></div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-amber-600 text-sm">pending_actions</span>
+<span class="text-body-sm font-semibold text-amber-600">En attente</span>
+</div>
+</div>
+</div>
+<div class="lg:w-48 flex items-center justify-center">
+<div class="flex -space-x-2">
+<div class="h-8 w-8 rounded-full bg-white border border-slate-200 flex items-center justify-center text-[10px] font-bold text-primary">5+</div>
+<div class="text-[11px] font-bold text-slate-400 ml-4 uppercase tracking-tighter self-center">Candidatures</div>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-5 py-2.5 bg-white border border-primary text-primary rounded-lg font-button text-sm hover:bg-primary hover:text-white transition-all whitespace-nowrap">Gérer offres</button>
+<button class="p-2.5 border border-outline-variant text-slate-400 rounded-lg hover:bg-white transition-all">
+<span class="material-symbols-outlined">edit</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Mission Item 4: En Cours -->
+<div class="raised-card rounded-xl overflow-hidden group">
+<div class="p-6 flex flex-col lg:flex-row lg:items-center gap-6">
+<div class="flex-1">
+<div class="flex items-center gap-3 mb-2">
+<span class="bg-primary-container text-on-primary-container text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-tighter">Marketing</span>
+<span class="text-body-sm text-slate-400">Publié le 18 Oct. 2023</span>
+</div>
+<h3 class="font-h3 text-xl mb-1 group-hover:text-primary transition-colors">Campagne Social Media Q4</h3>
+<div class="flex items-center gap-4 mt-4">
+<div class="flex items-center gap-2">
+<div class="h-6 w-6 rounded-full overflow-hidden bg-slate-100 ring-2 ring-white">
+<img alt="Assignee" data-alt="professional female marketing consultant with a bright warm smile and smart business casual attire" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2juN-vxeCEOimzjf8tn1RmigC9I_CsXkSgqXHJGXIsJIUDxGgT-IRDHk255YmaIAAxSnvg_Io1ftCIGFY4cYxZWVBD71cvItukh4vKV5jDHv4gkXompvXZMIWrKYpwT6I-eYRl3Nw82CTLMyqPZBfuB5DJpcsx8UoLAw2zg315PDKzgRb7kaA3CmoGYEJysbBG7eF4UwCTxgBLTpVSUO9k9iWpmS0dHSXXIoW-bxT7s6URMm6Sq5jeboXXBXQpwwzEnnpU4H-eSA"/>
+</div>
+<span class="text-body-sm font-medium">Clara Morel (Growth Lead)</span>
+</div>
+<div class="h-4 w-[1px] bg-slate-200"></div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-sm">schedule</span>
+<span class="text-body-sm font-semibold text-primary">En cours</span>
+</div>
+</div>
+</div>
+<div class="lg:w-48">
+<div class="flex flex-col gap-1">
+<div class="flex justify-between text-[11px] font-bold uppercase text-slate-400 mb-1">
+<span>Progression</span>
+<span>15%</span>
+</div>
+<div class="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 15%"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-5 py-2.5 bg-primary text-white rounded-lg font-button text-sm hover:opacity-90 transition-opacity whitespace-nowrap">Voir détails</button>
+<button class="p-2.5 border border-outline-variant text-slate-500 rounded-lg hover:bg-slate-50 hover:text-error transition-all">
+<span class="material-symbols-outlined">block</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Security Reassurance -->
+<div class="mt-12 bg-blue-50/50 border border-blue-100 rounded-xl p-6 flex items-start gap-4">
+<div class="bg-white p-2 rounded-lg shadow-sm">
+<span class="material-symbols-outlined text-blue-600">verified_user</span>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 text-sm">Vos transactions sont sécurisées</h4>
+<p class="text-body-sm text-slate-600 mt-1">L'ensemble des fonds est conservé sur un compte séquestre certifié jusqu'à la validation finale de chaque mission. La conformité des prestataires est vérifiée par nos services de sécurité.</p>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Floating Action Button for Contextual Quick Action -->
+<button class="fixed bottom-8 right-8 h-14 w-14 bg-primary text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-50 group">
+<span class="material-symbols-outlined group-hover:rotate-90 transition-transform">add</span>
+<div class="absolute right-full mr-4 bg-slate-900 text-white text-xs px-3 py-1.5 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+            Publier une mission
+        </div>
+</button>
+</body></html>

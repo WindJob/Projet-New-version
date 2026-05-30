@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Administration - Configuration du Système | EliteConnect</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#0d1c2f",
+                        "inverse-surface": "#2d3133",
+                        "surface-tint": "#565e74",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#d8dadc",
+                        "secondary-container": "#6cf8bb",
+                        "on-secondary-container": "#00714d",
+                        "primary-container": "#131b2e",
+                        "surface-variant": "#e0e3e5",
+                        "on-background": "#191c1e",
+                        "tertiary-fixed": "#d5e3fd",
+                        "on-primary-container": "#7c839b",
+                        "inverse-primary": "#bec6e0",
+                        "tertiary-container": "#0d1c2f",
+                        "secondary": "#006c49",
+                        "tertiary-fixed-dim": "#b9c7e0",
+                        "on-tertiary-fixed-variant": "#3a485c",
+                        "surface": "#f7f9fb",
+                        "secondary-fixed-dim": "#4edea3",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-secondary-fixed-variant": "#005236",
+                        "on-primary-fixed": "#131b2e",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-surface": "#191c1e",
+                        "surface-container-highest": "#e0e3e5",
+                        "tertiary": "#000000",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "surface-container-low": "#f2f4f6",
+                        "on-surface-variant": "#45464d",
+                        "on-error-container": "#93000a",
+                        "surface-bright": "#f7f9fb",
+                        "error": "#ba1a1a",
+                        "outline": "#76777d",
+                        "on-secondary-fixed": "#002113",
+                        "surface-container": "#eceef0",
+                        "on-tertiary-container": "#76859b",
+                        "surface-container-high": "#e6e8ea",
+                        "primary-fixed": "#dae2fd",
+                        "on-primary": "#ffffff",
+                        "primary": "#000000",
+                        "background": "#f7f9fb",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#c6c6cd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "1rem",
+                        "section-gap": "5rem",
+                        "margin-x": "2rem",
+                        "gutter": "1.5rem",
+                        "stack-lg": "2rem",
+                        "stack-xs": "0.5rem",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "h1": ["Manrope"],
+                        "button": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "h3": ["Manrope"],
+                        "h2": ["Manrope"],
+                        "label-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "h1": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "button": ["16px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                        "h3": ["24px", {"lineHeight": "1.3", "letterSpacing": "0", "fontWeight": "600"}],
+                        "h2": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.04em", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .shadow-security {
+            box-shadow: 0 4px 20px -2px rgba(19, 27, 46, 0.06);
+        }
+    </style>
+</head>
+<body class="bg-background font-body-md text-on-surface">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 w-full flex justify-between items-center px-6 h-16 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md text-slate-900 dark:text-slate-100 font-manrope text-sm font-semibold tracking-tight docked full-width border-b z-40 border-slate-200 dark:border-slate-800 shadow-sm shadow-slate-200/50 dark:shadow-none">
+<div class="flex items-center gap-8">
+<span class="text-xl font-extrabold text-slate-900 dark:text-slate-50 tracking-tighter">EliteConnect</span>
+<div class="hidden md:flex gap-4 items-center">
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-slate-900 transition-colors" href="#">FR</a>
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-slate-900 transition-colors" href="#">EN</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-slate-100 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 hover:bg-slate-100 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<button class="p-2 hover:bg-slate-100 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<img alt="User avatar" class="w-8 h-8 rounded-full object-cover border border-slate-200" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwJKZTFzlqglO0_w8rAi6pciB1_FfPlfkkQ4F5HEk_SPkEk7tJ7pn4AxxITEWyPMCDxLzfe183TznLJNDRGIIpRijibmFl42tyGua1hX_deuLEv5YNyWdKFuLEYS-IvZSBbtmednNJnEvBY2FeDR5nawzk0ewNBxDT3yHP4AiF1knDU_LMOu9upRU1whLFGBKcZX0h7EUbGWuMl-Vsd-xifEEZIWCIOHCcj9_YEBZZT1OxRV-PnZGDsLf6ckBL1W5GXq9PEPqeqS4"/>
+</div>
+</header>
+<div class="flex pt-16">
+<!-- SideNavBar - System Management Links Only -->
+<aside class="docked h-[calc(100vh-64px)] w-64 border-r left-0 top-16 bg-slate-50 dark:bg-slate-950 font-manrope text-sm antialiased border-slate-200 dark:border-slate-800 flex flex-col h-full p-4 space-y-2 sticky top-16">
+<div class="mb-8 px-2 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white" data-icon="admin_panel_settings">admin_panel_settings</span>
+</div>
+<div>
+<div class="text-lg font-black text-slate-900 dark:text-slate-100">Panel Admin</div>
+<div class="text-[10px] uppercase tracking-widest text-on-primary-container font-bold">Système &amp; Configuration</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 p-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900/50 rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="settings_input_component">settings_input_component</span>
+<span>Configuration Système</span>
+</a>
+<a class="flex items-center gap-3 p-3 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-50 shadow-sm border border-slate-200 dark:border-slate-800 rounded-lg font-bold transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="category">category</span>
+<span>Arborescence Services</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900/50 rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+<span>Règles de Validation</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900/50 rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span>Gestion Utilisateurs</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900/50 rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="shield">shield</span>
+<span>Journal de Sécurité</span>
+</a>
+</nav>
+<div class="pt-4 mt-4 border-t border-slate-200">
+<a class="flex items-center gap-3 p-3 text-error hover:bg-error-container/20 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Déconnexion Admin</span>
+</a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 min-h-screen p-margin-x bg-surface">
+<div class="max-w-container-max mx-auto">
+<!-- Page Header -->
+<header class="flex justify-between items-end mb-stack-lg">
+<div>
+<h1 class="font-h1 text-h2 text-primary-container mb-2">Configuration des Catégories</h1>
+<p class="text-on-primary-container font-body-md">Gérez l'arborescence des services et définissez les prérequis de qualification obligatoires.</p>
+</div>
+<div class="flex gap-stack-md">
+<button class="flex items-center gap-2 px-4 py-2 border border-outline rounded text-label-md hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="download">download</span>
+                            Exporter Structure
+                        </button>
+<button class="flex items-center gap-2 px-6 py-2 bg-secondary text-white rounded font-button text-button shadow-md hover:opacity-90 active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+                            Nouvelle Catégorie
+                        </button>
+</div>
+</header>
+<!-- Grid Layout for Arborescence vs. Details -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Left: Arborescence Tree -->
+<section class="col-span-12 lg:col-span-5 bg-white rounded-xl border border-outline-variant p-6 shadow-security">
+<div class="flex items-center justify-between mb-stack-md">
+<h3 class="font-h3 text-h3 text-primary">Structure des Services</h3>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="pl-10 pr-4 py-2 border border-outline-variant rounded-full text-body-sm w-48 focus:ring-2 focus:ring-primary focus:border-primary transition-all" placeholder="Rechercher..." type="text"/>
+</div>
+</div>
+<div class="space-y-3">
+<!-- Category Group 1 -->
+<div class="space-y-1">
+<div class="flex items-center justify-between p-3 bg-surface-container rounded-lg border border-outline-variant group cursor-pointer hover:border-primary/30 transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors" data-icon="expand_more">expand_more</span>
+<span class="material-symbols-outlined text-primary-container" data-icon="engineering">engineering</span>
+<span class="font-label-md">Ingénierie &amp; BTP</span>
+</div>
+<div class="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1 hover:text-primary"><span class="material-symbols-outlined text-sm" data-icon="edit">edit</span></button>
+<button class="p-1 hover:text-error"><span class="material-symbols-outlined text-sm" data-icon="delete">delete</span></button>
+</div>
+</div>
+<!-- Subcategories -->
+<div class="ml-9 border-l-2 border-outline-variant pl-4 space-y-2 mt-2 pb-2">
+<div class="flex items-center justify-between p-2.5 bg-white rounded border border-transparent hover:border-outline-variant hover:bg-surface transition-all cursor-pointer">
+<span class="text-body-sm">Audit Structurel</span>
+<span class="bg-secondary/10 text-secondary text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">Vérifié</span>
+</div>
+<div class="flex items-center justify-between p-2.5 bg-white rounded border border-primary/50 bg-primary/5 transition-all cursor-pointer">
+<span class="text-body-sm font-semibold text-primary">Expertise Géotechnique</span>
+<span class="material-symbols-outlined text-primary text-sm" data-icon="chevron_right">chevron_right</span>
+</div>
+<div class="flex items-center justify-between p-2.5 bg-white rounded border border-transparent hover:border-outline-variant hover:bg-surface transition-all cursor-pointer">
+<span class="text-body-sm">Diagnostic Énergétique</span>
+<span class="text-outline text-[10px]">Configuré</span>
+</div>
+</div>
+</div>
+<!-- Category Group 2 -->
+<div class="space-y-1">
+<div class="flex items-center justify-between p-3 bg-white rounded-lg border border-outline-variant group cursor-pointer hover:border-primary/30 transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+<span class="material-symbols-outlined text-primary-container" data-icon="balance">balance</span>
+<span class="font-label-md">Conseil Juridique</span>
+</div>
+<div class="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1 hover:text-primary"><span class="material-symbols-outlined text-sm" data-icon="edit">edit</span></button>
+<button class="p-1 hover:text-error"><span class="material-symbols-outlined text-sm" data-icon="delete">delete</span></button>
+</div>
+</div>
+</div>
+<!-- Category Group 3 -->
+<div class="space-y-1">
+<div class="flex items-center justify-between p-3 bg-white rounded-lg border border-outline-variant group cursor-pointer hover:border-primary/30 transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+<span class="material-symbols-outlined text-primary-container" data-icon="security">security</span>
+<span class="font-label-md">Cyber-sécurité</span>
+</div>
+<div class="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1 hover:text-primary"><span class="material-symbols-outlined text-sm" data-icon="edit">edit</span></button>
+<button class="p-1 hover:text-error"><span class="material-symbols-outlined text-sm" data-icon="delete">delete</span></button>
+</div>
+</div>
+</div>
+</div>
+<button class="w-full mt-6 py-3 border-2 border-dashed border-outline-variant rounded-lg text-outline font-label-md hover:border-primary hover:text-primary transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+                            Ajouter une catégorie parente
+                        </button>
+</section>
+<!-- Right: Category Details / Form -->
+<section class="col-span-12 lg:col-span-7 space-y-stack-md">
+<!-- System Alert Banner -->
+<div class="bg-primary-container text-white p-4 rounded-lg flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="admin_panel_settings">admin_panel_settings</span>
+<p class="text-body-sm">
+<span class="font-bold">Mode Configuration Système :</span> Les modifications de cette section impactent directement le workflow de validation des prestataires et la structure des contrats.
+                            </p>
+</div>
+<div class="bg-white rounded-xl border border-outline-variant p-stack-lg shadow-security">
+<div class="flex items-center justify-between mb-8 border-b border-outline-variant pb-6">
+<div class="flex items-center gap-4">
+<div class="w-14 h-14 bg-surface-container rounded-xl flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="layers">layers</span>
+</div>
+<div>
+<h2 class="font-h3 text-h3 text-primary">Expertise Géotechnique</h2>
+<span class="text-label-sm text-on-primary-container uppercase">Sous-catégorie de Ingénierie &amp; BTP</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 bg-secondary/10 text-secondary rounded-full font-label-sm">
+<span class="w-1.5 h-1.5 bg-secondary rounded-full"></span>
+                                        Statut : Actif
+                                    </span>
+</div>
+</div>
+<form class="space-y-6">
+<div class="grid grid-cols-2 gap-gutter">
+<div class="space-y-1.5">
+<label class="font-label-md text-on-surface">Libellé Administration</label>
+<input class="w-full p-3 border border-outline-variant rounded-lg focus:ring-4 focus:ring-primary/5 focus:border-primary transition-all font-body-md" type="text" value="Expertise Géotechnique"/>
+</div>
+<div class="space-y-1.5">
+<label class="font-label-md text-on-surface">ID Système (Slug unique)</label>
+<input class="w-full p-3 border border-outline-variant rounded-lg bg-surface-container-low text-outline font-body-md cursor-not-allowed" readonly="" type="text" value="expertise-geotechnique"/>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="font-label-md text-on-surface">Description du Service (Affichée aux prestataires)</label>
+<textarea class="w-full p-3 border border-outline-variant rounded-lg focus:ring-4 focus:ring-primary/5 focus:border-primary transition-all font-body-md" rows="3">Expertise des sols pour fondations complexes, études sismiques et diagnostics de stabilité des terrains.</textarea>
+</div>
+<div class="p-6 bg-surface-container rounded-xl border border-outline-variant space-y-4">
+<h4 class="font-label-md text-primary-container flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="rule">rule</span>
+                                        Critères de Validation Obligatoires
+                                    </h4>
+<div class="flex items-center justify-between py-2 border-b border-outline-variant/30">
+<div class="flex flex-col">
+<span class="font-label-md">Vérification du Diplôme</span>
+<span class="text-body-sm text-outline">Exiger un scan de diplôme d'état certifié</span>
+</div>
+<button class="w-12 h-6 bg-secondary rounded-full relative transition-colors">
+<span class="absolute right-1 top-1 w-4 h-4 bg-white rounded-full"></span>
+</button>
+</div>
+<div class="flex items-center justify-between py-2 border-b border-outline-variant/30">
+<div class="flex flex-col">
+<span class="font-label-md">Garantie Décennale</span>
+<span class="text-body-sm text-outline">Attestation d'assurance responsabilité civile pro</span>
+</div>
+<button class="w-12 h-6 bg-secondary rounded-full relative transition-colors">
+<span class="absolute right-1 top-1 w-4 h-4 bg-white rounded-full"></span>
+</button>
+</div>
+<div class="flex items-center justify-between py-2">
+<div class="flex flex-col">
+<span class="font-label-md">Audit manuel des dossiers</span>
+<span class="text-body-sm text-outline">Validation obligatoire par l'équipe Compliance</span>
+</div>
+<button class="w-12 h-6 bg-outline-variant rounded-full relative transition-colors">
+<span class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full"></span>
+</button>
+</div>
+</div>
+<div class="flex items-center justify-between pt-6">
+<button class="flex items-center gap-2 text-error font-label-md hover:underline decoration-2 underline-offset-4" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="archive">archive</span>
+                                        Archiver la catégorie
+                                    </button>
+<div class="flex gap-4">
+<button class="px-6 py-2.5 text-on-surface-variant font-button hover:bg-surface-container rounded transition-colors" type="button">Réinitialiser</button>
+<button class="px-8 py-2.5 bg-primary text-white font-button rounded shadow-lg hover:opacity-90 active:scale-95 transition-all" type="submit">Appliquer au Système</button>
+</div>
+</div>
+</form>
+</div>
+<!-- System Context Stats -->
+<div class="grid grid-cols-3 gap-gutter">
+<div class="bg-white p-6 rounded-xl border border-outline-variant shadow-sm">
+<span class="text-outline text-label-sm uppercase font-bold block mb-1">Prestataires Affiliés</span>
+<span class="text-h3 font-h3 text-primary">24</span>
+<div class="mt-2 text-primary text-xs font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="group">group</span>
+                                    Tous qualifiés
+                                </div>
+</div>
+<div class="bg-white p-6 rounded-xl border border-outline-variant shadow-sm">
+<span class="text-outline text-label-sm uppercase font-bold block mb-1">Flux d'Activité</span>
+<span class="text-h3 font-h3 text-primary">High</span>
+<div class="mt-2 text-secondary text-xs font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="sync">sync</span>
+                                    En production
+                                </div>
+</div>
+<div class="bg-white p-6 rounded-xl border border-outline-variant shadow-sm">
+<span class="text-outline text-label-sm uppercase font-bold block mb-1">Conformité Moy.</span>
+<span class="text-h3 font-h3 text-primary">100%</span>
+<div class="mt-2 text-secondary text-xs font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="verified">verified</span>
+                                    Conforme
+                                </div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+</div>
+</body></html>

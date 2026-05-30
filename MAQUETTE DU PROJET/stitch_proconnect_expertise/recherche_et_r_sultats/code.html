@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-container": "#7c839b",
+                    "tertiary": "#000000",
+                    "primary-fixed-dim": "#bec6e0",
+                    "secondary-fixed-dim": "#4edea3",
+                    "on-tertiary-fixed": "#0d1c2f",
+                    "surface-bright": "#f7f9fb",
+                    "on-secondary-fixed-variant": "#005236",
+                    "inverse-surface": "#2d3133",
+                    "outline": "#76777d",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed": "#002113",
+                    "inverse-on-surface": "#eff1f3",
+                    "background": "#f7f9fb",
+                    "secondary-fixed": "#6ffbbe",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#bec6e0",
+                    "tertiary-fixed-dim": "#b9c7e0",
+                    "tertiary-fixed": "#d5e3fd",
+                    "surface-dim": "#d8dadc",
+                    "on-primary": "#ffffff",
+                    "surface-container-highest": "#e0e3e5",
+                    "on-background": "#191c1e",
+                    "surface-container-low": "#f2f4f6",
+                    "primary-container": "#131b2e",
+                    "on-tertiary-container": "#76859b",
+                    "tertiary-container": "#0d1c2f",
+                    "on-secondary-container": "#00714d",
+                    "surface-container": "#eceef0",
+                    "error-container": "#ffdad6",
+                    "outline-variant": "#c6c6cd",
+                    "primary-fixed": "#dae2fd",
+                    "secondary": "#006c49",
+                    "error": "#ba1a1a",
+                    "on-surface": "#191c1e",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed-variant": "#3a485c",
+                    "on-surface-variant": "#45464d",
+                    "surface": "#f7f9fb",
+                    "on-secondary": "#ffffff",
+                    "surface-variant": "#e0e3e5",
+                    "secondary-container": "#6cf8bb",
+                    "surface-container-high": "#e6e8ea",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "on-primary-fixed": "#131b2e",
+                    "primary": "#000000",
+                    "surface-tint": "#565e74"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-max": "1280px",
+                    "stack-lg": "2rem",
+                    "gutter": "1.5rem",
+                    "stack-xs": "0.5rem",
+                    "stack-md": "1rem",
+                    "margin-x": "2rem",
+                    "section-gap": "5rem"
+            },
+            "fontFamily": {
+                    "body-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "button": ["Inter"],
+                    "h1": ["Manrope"],
+                    "h2": ["Manrope"],
+                    "label-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "h3": ["Manrope"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "body-sm": ["14px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                    "button": ["16px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "h1": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "h2": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.04em", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                    "h3": ["24px", {"lineHeight": "1.3", "letterSpacing": "0", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .security-shadow {
+            box-shadow: 0 4px 20px -4px rgba(19, 27, 46, 0.08);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-secondary-container">
+<!-- TopNavBar Shell -->
+<header class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-6 h-16 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-slate-900 dark:text-white">ProLink Enterprise</span>
+<nav class="hidden md:flex items-center gap-6 font-manrope text-sm font-medium tracking-tight">
+<a class="text-slate-900 dark:text-white border-b-2 border-slate-900 dark:border-white pb-1" href="#">Find Services</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors duration-200" href="#">Messages</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors duration-200" href="#">Dashboard</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors duration-200" href="#">Resources</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden lg:flex items-center bg-surface-container-low px-3 py-1.5 rounded-lg border border-outline-variant">
+<span class="material-symbols-outlined text-outline mr-2 text-lg">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-48 text-on-surface" placeholder="Search experts..." type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-200 rounded-full">
+<span class="material-symbols-outlined text-slate-700 dark:text-slate-300">notifications</span>
+</button>
+<button class="p-2 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-200 rounded-full">
+<span class="material-symbols-outlined text-slate-700 dark:text-slate-300">help</span>
+</button>
+</div>
+<button class="px-4 py-2 bg-primary-container text-white rounded-lg font-button text-button hover:opacity-90 active:scale-[0.98] transition-all">Post a Project</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest overflow-hidden border border-outline-variant">
+<img alt="User profile avatar" class="w-full h-full object-cover" data-alt="professional portrait of a corporate executive with a friendly expression in a clean studio setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAd2GADLdLjsVm_MDYXKBaZFTTCUdjis5XH9-qpLnzLqqhkir1jJQdKkQB-vy41qhyEMNjX1DfyxKmStrbEqGAKV9OHY-aChOHYhPeqmqF2f7u73occ3bZ2oCV_9_8st3II8518J8TV7uLCuUnTDuexDEohnua5ynircZh5vwKuciV4qIfdYtnGi7UZXcnuoyBKJryXsj34l58tDxhCDZYFPc1OTg-P1pw0-51i9nYkTFnumYC6Kx85ZANN0tuagUhrDR_5n6z7FI"/>
+</div>
+</div>
+</header>
+<!-- Main Content Layout -->
+<main class="pt-16 min-h-screen">
+<div class="max-w-[1280px] mx-auto px-6 py-8 flex gap-8">
+<!-- Sidebar Navigation & Filters -->
+<aside class="hidden lg:flex flex-col w-64 shrink-0 gap-8 h-[calc(100vh-6rem)] sticky top-24">
+<!-- Filters Section -->
+<div class="bg-white rounded-xl p-6 border border-slate-200 security-shadow space-y-6">
+<div class="flex items-center justify-between">
+<h3 class="font-h3 text-body-md font-bold">Filters</h3>
+<button class="text-label-sm text-secondary font-semibold hover:underline">Clear all</button>
+</div>
+<!-- Price Range -->
+<div class="space-y-3">
+<label class="font-label-md text-on-surface">Hourly Rate</label>
+<div class="flex items-center gap-2">
+<input class="w-full text-sm border-outline-variant rounded-lg focus:ring-primary focus:border-primary" placeholder="$Min" type="text"/>
+<span class="text-outline-variant">—</span>
+<input class="w-full text-sm border-outline-variant rounded-lg focus:ring-primary focus:border-primary" placeholder="$Max" type="text"/>
+</div>
+</div>
+<!-- Rating -->
+<div class="space-y-3">
+<label class="font-label-md text-on-surface">Minimum Rating</label>
+<div class="space-y-2">
+<label class="flex items-center gap-2 cursor-pointer group">
+<input class="rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<div class="flex text-amber-400 text-sm">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star_half</span>
+</div>
+<span class="text-body-sm text-on-surface-variant group-hover:text-on-surface">4.5 &amp; up</span>
+</label>
+</div>
+</div>
+<!-- Availability -->
+<div class="space-y-3">
+<label class="font-label-md text-on-surface">Availability</label>
+<div class="space-y-2">
+<label class="flex items-center gap-2 cursor-pointer">
+<input class="border-outline-variant text-primary focus:ring-primary" name="availability" type="radio"/>
+<span class="text-body-sm text-on-surface-variant">Immediate Start</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer">
+<input class="border-outline-variant text-primary focus:ring-primary" name="availability" type="radio"/>
+<span class="text-body-sm text-on-surface-variant">Within 1 week</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer">
+<input class="border-outline-variant text-primary focus:ring-primary" name="availability" type="radio"/>
+<span class="text-body-sm text-on-surface-variant">Next Month</span>
+</label>
+</div>
+</div>
+<!-- Location -->
+<div class="space-y-3">
+<label class="font-label-md text-on-surface">Location</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-lg">location_on</span>
+<input class="w-full pl-10 text-sm border-outline-variant rounded-lg focus:ring-primary focus:border-primary" placeholder="City or remote" type="text"/>
+</div>
+</div>
+</div>
+<!-- Security Assurance -->
+<div class="bg-blue-50/50 rounded-xl p-4 border border-blue-100 flex items-start gap-3">
+<span class="material-symbols-outlined text-blue-600 mt-0.5">verified_user</span>
+<div>
+<p class="font-label-md text-blue-900">Verified Providers</p>
+<p class="text-xs text-blue-700 mt-1 leading-relaxed">All experts are background checked and identity verified.</p>
+</div>
+</div>
+</aside>
+<!-- Results Canvas -->
+<section class="flex-1">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h1 class="font-h2 text-h2 text-primary">Service Providers</h1>
+<p class="text-on-surface-variant font-body-md mt-1">Found 1,248 highly qualified professionals</p>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-label-sm text-on-surface-variant">Sort by:</span>
+<select class="bg-white border-outline-variant rounded-lg text-sm focus:ring-primary focus:border-primary px-3 py-2 min-w-[160px]">
+<option>Highest Rated</option>
+<option>Most Experience</option>
+<option>Price: Low to High</option>
+<option>Price: High to Low</option>
+</select>
+</div>
+</div>
+<!-- Bento-style Grid / Dynamic List -->
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+<!-- Provider Card 1 -->
+<div class="bg-white rounded-xl p-6 border border-slate-200 security-shadow group hover:border-slate-300 transition-all">
+<div class="flex gap-5">
+<div class="relative shrink-0">
+<img alt="Provider profile" class="w-20 h-20 rounded-xl object-cover" data-alt="professional female software engineer in a modern office, smiling, warm professional lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAy3H1x089Es4mWilkUOrLOj7XZwR6FuQ0DqbiSYReAp-kathd-hJyD5_5foaCQmrVWJC9EUSDwjAyQtykt-7SkDDCYjC4iYI6S4sA6IyoavXDbcsVNJ5EtREaieltCd_RojvFxDIMyhg25dyZHoKJjD0u4BVT1cqiA0ZwoRapVcb5TMPS0PAlKbp2Eh8JjMpeT7gQuJ9APQVg0vx1i5ry9O3Yty6V2EBiZXgBEVlRr96lgemKTOn7eYTPtovOZBuBVqnN0gUKdWho"/>
+<div class="absolute -bottom-1 -right-1 bg-white p-1 rounded-full border border-slate-100 shadow-sm">
+<span class="material-symbols-outlined text-secondary text-lg" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<div>
+<h2 class="font-h3 text-body-lg font-bold text-primary">Sarah Chen</h2>
+<p class="text-on-surface-variant font-label-md">Senior Cloud Architect</p>
+</div>
+<div class="text-right">
+<div class="flex items-center gap-1 text-amber-400">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-bold text-on-surface text-body-md">4.9</span>
+<span class="text-on-surface-variant text-label-sm">(124)</span>
+</div>
+<p class="text-primary font-bold text-body-md mt-1">$150/hr</p>
+</div>
+</div>
+<div class="mt-4 flex flex-wrap gap-2">
+<span class="px-2.5 py-1 bg-surface-container rounded-md text-label-sm text-on-surface-variant">AWS</span>
+<span class="px-2.5 py-1 bg-surface-container rounded-md text-label-sm text-on-surface-variant">Kubernetes</span>
+<span class="px-2.5 py-1 bg-surface-container rounded-md text-label-sm text-on-surface-variant">Terraform</span>
+<span class="px-2.5 py-1 bg-emerald-50 text-emerald-700 rounded-md text-label-sm font-semibold">Verified Elite</span>
+</div>
+<div class="mt-6 flex gap-3">
+<button class="flex-1 px-4 py-2.5 bg-primary-container text-white rounded-lg font-button text-button hover:opacity-90 active:scale-[0.98] transition-all">View Profile</button>
+<button class="px-4 py-2.5 border border-outline-variant text-primary rounded-lg font-button text-button hover:bg-slate-50 transition-all">
+<span class="material-symbols-outlined">chat_bubble_outline</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Provider Card 2 -->
+<div class="bg-white rounded-xl p-6 border border-slate-200 security-shadow group hover:border-slate-300 transition-all">
+<div class="flex gap-5">
+<div class="relative shrink-0">
+<img alt="Provider profile" class="w-20 h-20 rounded-xl object-cover" data-alt="confident male business consultant in a high-end corporate setting with city skyline background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJ_wyIcyGJi3S2UM4GDmYJ6FjXRBypnl5uxETm_RJqW7i8kX5yefKJRoNgenkfrDt_rZZlcNyJW9fn3FOUpfBBZrrvftZITD9WcFSHESafFGzXX1RMVDknDlTxiiaMdclUREvmNAdBykJKJp7ZiX0XWPkVcP6Uo_cutg3A0PZ7RY7KZTTE8OJwSO8U-UuhZ1Asdy85NGpMfc52NK37PmfzQCiG07X2Mz3Qoe8E_I8pLUa7p4ZT1nvWS3Oy_-MwSb1p1c1E0AdCrhk"/>
+<div class="absolute -bottom-1 -right-1 bg-white p-1 rounded-full border border-slate-100 shadow-sm">
+<span class="material-symbols-outlined text-secondary text-lg" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<div>
+<h2 class="font-h3 text-body-lg font-bold text-primary">James Wilson</h2>
+<p class="text-on-surface-variant font-label-md">Strategic Operations Consultant</p>
+</div>
+<div class="text-right">
+<div class="flex items-center gap-1 text-amber-400">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-bold text-on-surface text-body-md">5.0</span>
+<span class="text-on-surface-variant text-label-sm">(89)</span>
+</div>
+<p class="text-primary font-bold text-body-md mt-1">$220/hr</p>
+</div>
+</div>
+<div class="mt-4 flex flex-wrap gap-2">
+<span class="px-2.5 py-1 bg-surface-container rounded-md text-label-sm text-on-surface-variant">Procurement</span>
+<span class="px-2.5 py-1 bg-surface-container rounded-md text-label-sm text-on-surface-variant">M&amp;A</span>
+<span class="px-2.5 py-1 bg-surface-container rounded-md text-label-sm text-on-surface-variant">Compliance</span>
+</div>
+<div class="mt-6 flex gap-3">
+<button class="flex-1 px-4 py-2.5 bg-primary-container text-white rounded-lg font-button text-button hover:opacity-90 active:scale-[0.98] transition-all">View Profile</button>
+<button class="px-4 py-2.5 border border-outline-variant text-primary rounded-lg font-button text-button hover:bg-slate-50 transition-all">
+<span class="material-symbols-outlined">chat_bubble_outline</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Provider Card 3 -->
+<div class="bg-white rounded-xl p-6 border border-slate-200 security-shadow group hover:border-slate-300 transition-all">
+<div class="flex gap-5">
+<div class="relative shrink-0">
+<img alt="Provider profile" class="w-20 h-20 rounded-xl object-cover" data-alt="professional woman in her late 30s, creative director style, minimalist office with natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9fV5GNChttLvSG_fr_xzwvV2DsOFOT-iBFpFkM8G4q8jBuT9kLAoqwk1hGvXFgMM395G_oDwKBlbbMuJ6ko7mDZu5Zvp2GbIo1FtMzbj6LLL-3SYz9qnR1tXS3aOCWrIdn9tPmOe4tB5qWjH-JBzKd53jmLElvahT786jhwPrvPGUueMzIqqbHY00fuRLB5Q9wTyC36xZdMZdyYzKVomxtI7eyKOpD7vsWK1EDQ3fWpr_lhNToBHiHJjK3KSfz5TMOOkgKm_bCPw"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<div>
+<h2 class="font-h3 text-body-lg font-bold text-primary">Elena Rodriguez</h2>
+<p class="text-on-surface-variant font-label-md">UX Strategy &amp; Design Systems</p>
+</div>
+<div class="text-right">
+<div class="flex items-center gap-1 text-amber-400">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-bold text-on-surface text-body-md">4.8</span>
+<span class="text-on-surface-variant text-label-sm">(210)</span>
+</div>
+<p class="text-primary font-bold text-body-md mt-1">$135/hr</p>
+</div>
+</div>
+<div class="mt-4 flex flex-wrap gap-2">
+<span class="px-2.5 py-1 bg-surface-container rounded-md text-label-sm text-on-surface-variant">Figma</span>
+<span class="px-2.5 py-1 bg-surface-container rounded-md text-label-sm text-on-surface-variant">Research</span>
+<span class="px-2.5 py-1 bg-surface-container rounded-md text-label-sm text-on-surface-variant">Accessibility</span>
+</div>
+<div class="mt-6 flex gap-3">
+<button class="flex-1 px-4 py-2.5 bg-primary-container text-white rounded-lg font-button text-button hover:opacity-90 active:scale-[0.98] transition-all">View Profile</button>
+<button class="px-4 py-2.5 border border-outline-variant text-primary rounded-lg font-button text-button hover:bg-slate-50 transition-all">
+<span class="material-symbols-outlined">chat_bubble_outline</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Provider Card 4 -->
+<div class="bg-white rounded-xl p-6 border border-slate-200 security-shadow group hover:border-slate-300 transition-all">
+<div class="flex gap-5">
+<div class="relative shrink-0">
+<img alt="Provider profile" class="w-20 h-20 rounded-xl object-cover" data-alt="senior male technical consultant with glasses, thoughtful expression, warm industrial loft background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzEINGWvJdJvAbMlEd8k5Mm6lTUXyqenvT4apS_xJiA4BrYm2sgzDf81BNICxhaibbOeZaBZO_B32sgPJBnqfk8n-EBq1CC57C5Jz0_XpClgyv4vL1abzS7ImIpl8h0u3jO8iM5Hd-Msr1e6E3Xr-CWZu4V6X4SkfA8i9vNZyRFug47X1f7YMIkicvhXPgKoKWkSBBh-BbS5PLh2BxfpWjxfwuaFU2x7NjE4-t-KocD9cvVR7Bh_4lsYVOJXKSx2F6qxtp56gBAqo"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<div>
+<h2 class="font-h3 text-body-lg font-bold text-primary">Marcus Thorne</h2>
+<p class="text-on-surface-variant font-label-md">Cybersecurity Compliance Expert</p>
+</div>
+<div class="text-right">
+<div class="flex items-center gap-1 text-amber-400">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-bold text-on-surface text-body-md">4.9</span>
+<span class="text-on-surface-variant text-label-sm">(56)</span>
+</div>
+<p class="text-primary font-bold text-body-md mt-1">$195/hr</p>
+</div>
+</div>
+<div class="mt-4 flex flex-wrap gap-2">
+<span class="px-2.5 py-1 bg-surface-container rounded-md text-label-sm text-on-surface-variant">SOC2</span>
+<span class="px-2.5 py-1 bg-surface-container rounded-md text-label-sm text-on-surface-variant">Pentesting</span>
+<span class="px-2.5 py-1 bg-surface-container rounded-md text-label-sm text-on-surface-variant">ISO 27001</span>
+</div>
+<div class="mt-6 flex gap-3">
+<button class="flex-1 px-4 py-2.5 bg-primary-container text-white rounded-lg font-button text-button hover:opacity-90 active:scale-[0.98] transition-all">View Profile</button>
+<button class="px-4 py-2.5 border border-outline-variant text-primary rounded-lg font-button text-button hover:bg-slate-50 transition-all">
+<span class="material-symbols-outlined">chat_bubble_outline</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination -->
+<nav class="mt-12 flex justify-center items-center gap-2">
+<button class="p-2 border border-outline-variant rounded-lg text-primary hover:bg-slate-50 disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center bg-primary-container text-white rounded-lg font-bold">1</button>
+<button class="w-10 h-10 flex items-center justify-center hover:bg-slate-50 rounded-lg text-on-surface-variant">2</button>
+<button class="w-10 h-10 flex items-center justify-center hover:bg-slate-50 rounded-lg text-on-surface-variant">3</button>
+<span class="text-outline-variant">...</span>
+<button class="w-10 h-10 flex items-center justify-center hover:bg-slate-50 rounded-lg text-on-surface-variant">42</button>
+<button class="p-2 border border-outline-variant rounded-lg text-primary hover:bg-slate-50">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</nav>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-white border-t border-slate-200 mt-20">
+<div class="max-w-[1280px] mx-auto py-12 px-6">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+<div class="space-y-4">
+<span class="text-xl font-bold tracking-tighter text-slate-900">ProLink Enterprise</span>
+<p class="text-slate-500 font-body-sm max-w-xs leading-relaxed">The global standard for professional service procurement and enterprise-grade independent expert management.</p>
+</div>
+<div class="space-y-4">
+<h4 class="font-h3 text-sm font-bold uppercase tracking-widest text-slate-900">Platform</h4>
+<ul class="space-y-2 font-body-sm text-slate-500">
+<li><a class="hover:text-primary transition-colors" href="#">Find Services</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Post a Project</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Enterprise Solutions</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Case Studies</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h4 class="font-h3 text-sm font-bold uppercase tracking-widest text-slate-900">Compliance</h4>
+<ul class="space-y-2 font-body-sm text-slate-500">
+<li><a class="hover:text-primary transition-colors" href="#">Security Standards</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Tax Compliance</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Contract Library</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Identity Verification</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h4 class="font-h3 text-sm font-bold uppercase tracking-widest text-slate-900">Support</h4>
+<ul class="space-y-2 font-body-sm text-slate-500">
+<li><a class="hover:text-primary transition-colors" href="#">Help Center</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Contact Relations</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Service Level Agreement</a></li>
+</ul>
+</div>
+</div>
+<div class="pt-8 border-t border-slate-100 flex flex-col md:flex-row justify-between items-center gap-4">
+<span class="font-manrope text-xs text-slate-500">© 2024 ProLink Enterprise. All rights reserved.</span>
+<div class="flex gap-6">
+<a class="font-manrope text-xs text-slate-500 hover:text-slate-900 transition-colors" href="#">Terms of Service</a>
+<a class="font-manrope text-xs text-slate-500 hover:text-slate-900 transition-colors" href="#">Privacy Policy</a>
+<a class="font-manrope text-xs text-slate-500 hover:text-slate-900 transition-colors" href="#">Security Compliance</a>
+<a class="font-manrope text-xs text-slate-500 hover:text-slate-900 transition-colors" href="#">Cookie Settings</a>
+</div>
+</div>
+</div>
+</footer>
+</body></html>

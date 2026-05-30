@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-fixed": "#0d1c2f",
+                    "inverse-surface": "#2d3133",
+                    "surface-tint": "#565e74",
+                    "primary-fixed-dim": "#bec6e0",
+                    "on-tertiary": "#ffffff",
+                    "surface-dim": "#d8dadc",
+                    "secondary-container": "#6cf8bb",
+                    "on-secondary-container": "#00714d",
+                    "primary-container": "#131b2e",
+                    "surface-variant": "#e0e3e5",
+                    "on-background": "#191c1e",
+                    "tertiary-fixed": "#d5e3fd",
+                    "on-primary-container": "#7c839b",
+                    "inverse-primary": "#bec6e0",
+                    "tertiary-container": "#0d1c2f",
+                    "secondary": "#006c49",
+                    "tertiary-fixed-dim": "#b9c7e0",
+                    "on-tertiary-fixed-variant": "#3a485c",
+                    "surface": "#f7f9fb",
+                    "secondary-fixed-dim": "#4edea3",
+                    "on-error": "#ffffff",
+                    "inverse-on-surface": "#eff1f3",
+                    "on-secondary-fixed-variant": "#005236",
+                    "on-primary-fixed": "#131b2e",
+                    "secondary-fixed": "#6ffbbe",
+                    "on-surface": "#191c1e",
+                    "surface-container-highest": "#e0e3e5",
+                    "tertiary": "#000000",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "surface-container-low": "#f2f4f6",
+                    "on-surface-variant": "#45464d",
+                    "on-error-container": "#93000a",
+                    "surface-bright": "#f7f9fb",
+                    "error": "#ba1a1a",
+                    "outline": "#76777d",
+                    "on-secondary-fixed": "#002113",
+                    "surface-container": "#eceef0",
+                    "on-tertiary-container": "#76859b",
+                    "surface-container-high": "#e6e8ea",
+                    "primary-fixed": "#dae2fd",
+                    "on-primary": "#ffffff",
+                    "primary": "#000000",
+                    "background": "#f7f9fb",
+                    "error-container": "#ffdad6",
+                    "outline-variant": "#c6c6cd"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-md": "1rem",
+                    "section-gap": "5rem",
+                    "margin-x": "2rem",
+                    "gutter": "1.5rem",
+                    "stack-lg": "2rem",
+                    "stack-xs": "0.5rem",
+                    "container-max": "1280px"
+            },
+            "fontFamily": {
+                    "h1": ["Manrope"],
+                    "button": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "h3": ["Manrope"],
+                    "h2": ["Manrope"],
+                    "label-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "body-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "h1": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "button": ["16px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                    "h3": ["24px", {"lineHeight": "1.3", "letterSpacing": "0", "fontWeight": "600"}],
+                    "h2": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.04em", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body class="bg-background font-body-md text-on-surface">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 w-full flex justify-between items-center px-6 h-16 bg-white/80 backdrop-blur-md border-b border-slate-200 z-40">
+<div class="flex items-center gap-8">
+<span class="text-xl font-extrabold text-slate-900 tracking-tighter">EliteConnect</span>
+<nav class="hidden md:flex gap-6">
+<a class="text-slate-500 font-medium hover:text-slate-900 transition-colors font-manrope text-sm tracking-tight" href="#">Tableau de bord</a>
+<a class="text-slate-900 border-b-2 border-slate-900 pb-1 font-semibold font-manrope text-sm tracking-tight" href="#">Paiements</a>
+<a class="text-slate-500 font-medium hover:text-slate-900 transition-colors font-manrope text-sm tracking-tight" href="#">Missions</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 text-slate-500 font-manrope text-sm font-semibold">
+<button class="hover:text-slate-900">FR</button>
+<span class="opacity-20">|</span>
+<button class="hover:text-slate-900">EN</button>
+</div>
+<div class="flex items-center gap-3 ml-4">
+<span class="material-symbols-outlined text-slate-600 cursor-pointer" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined text-slate-600 cursor-pointer" data-icon="help">help</span>
+<span class="material-symbols-outlined text-slate-600 cursor-pointer" data-icon="settings">settings</span>
+<img alt="User avatar" class="w-8 h-8 rounded-full border border-slate-200" data-alt="Professional headshot of a business woman in a corporate setting with soft natural office lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkB2ww6QxwEawyRiYxfSntCKIzOYYY_lhKgQMWMw-NOxp4p1JEz6B357ffrNxeq44d0GdaINu1CpBYOdpFq5YJlZ46A3C5gs9JbHNz7NVvcIPxOtBnAkX4BrEfMnpe54s9lSQUsB1qiz1n_F8e6jH9mzp0w2lWq0McXpuN_WWh7OFoSkI7TayhjR1RmYXedXXojUXKyupBALUq8B5kLbdpmIEv-AygH69gBFO5ffV9c16JVyX7ynZNz23s_zgTHs7aUCcBrZvl01M"/>
+</div>
+</div>
+</header>
+<div class="flex min-h-screen pt-16">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col h-[calc(100vh-64px)] w-64 border-r border-slate-200 bg-slate-50 p-4 space-y-2 fixed left-0">
+<div class="px-2 py-4 mb-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-primary rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-sm" data-icon="admin_panel_settings">admin_panel_settings</span>
+</div>
+<div>
+<h2 class="text-lg font-black text-slate-900 font-manrope leading-tight">EliteConnect</h2>
+<p class="text-[10px] uppercase tracking-widest text-slate-500 font-bold">Client Portal</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-100 rounded-lg transition-all duration-200 font-manrope text-sm antialiased" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                    Tableau de bord
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-100 rounded-lg transition-all duration-200 font-manrope text-sm antialiased" href="#">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+                    Missions
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 bg-white text-slate-900 shadow-sm border border-slate-200 rounded-lg font-bold transition-all duration-200 font-manrope text-sm antialiased" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+                    Paiements
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-100 rounded-lg transition-all duration-200 font-manrope text-sm antialiased" href="#">
+<span class="material-symbols-outlined" data-icon="bar_chart">bar_chart</span>
+                    Visibilité
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-100 rounded-lg transition-all duration-200 font-manrope text-sm antialiased" href="#">
+<span class="material-symbols-outlined" data-icon="folder_shared">folder_shared</span>
+                    Portfolio
+                </a>
+</nav>
+<button class="mt-auto mb-4 w-full bg-primary text-white py-2.5 rounded-lg font-button text-label-md shadow-sm hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+                Nouvelle Mission
+            </button>
+<div class="pt-4 border-t border-slate-200">
+<a class="flex items-center gap-3 px-3 py-2 text-error hover:bg-error-container/10 rounded-lg transition-all duration-200 font-manrope text-sm antialiased" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+                    Déconnexion
+                </a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 ml-0 md:ml-64 p-8">
+<div class="max-w-container-max mx-auto space-y-stack-lg">
+<!-- Security Banner -->
+<div class="bg-blue-50 border border-blue-100 rounded-xl p-4 flex items-center gap-4">
+<div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600">
+<span class="material-symbols-outlined" data-icon="lock" style="font-variation-settings: 'FILL' 1;">lock</span>
+</div>
+<div>
+<h4 class="font-h3 text-label-md text-blue-900">Sécurité de niveau bancaire</h4>
+<p class="text-body-sm text-blue-700">Vos transactions sont protégées par un chiffrement AES-256 et une surveillance en temps réel contre la fraude.</p>
+</div>
+</div>
+<!-- Header & Stats Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="md:col-span-2 space-y-stack-md">
+<h1 class="font-h1 text-h2 text-primary">Historique des paiements</h1>
+<p class="text-body-lg text-on-surface-variant max-w-2xl">Gérez vos transactions, téléchargez vos factures et configurez vos moyens de paiement sécurisés en un seul endroit.</p>
+</div>
+<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+<span class="text-label-sm text-on-surface-variant uppercase tracking-wider">Total dépensé ce mois</span>
+<div class="flex items-end justify-between mt-2">
+<span class="font-h2 text-h2 text-primary">2,450,000 FCFA</span>
+<span class="text-secondary font-bold flex items-center text-sm">
+<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+                                +12%
+                            </span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter items-start">
+<!-- Left: Transaction History (Bento Column 2/3) -->
+<div class="lg:col-span-2 space-y-stack-md">
+<div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+<div class="p-6 border-b border-slate-100 flex justify-between items-center bg-surface-container-lowest">
+<h3 class="font-h3 text-h3 text-primary">Transactions récentes</h3>
+<div class="flex gap-2">
+<button class="px-3 py-1.5 border border-outline-variant rounded-lg text-label-sm flex items-center gap-2 hover:bg-surface-container-low">
+<span class="material-symbols-outlined text-sm" data-icon="filter_list">filter_list</span>
+                                        Filtrer
+                                    </button>
+<button class="px-3 py-1.5 border border-outline-variant rounded-lg text-label-sm flex items-center gap-2 hover:bg-surface-container-low">
+<span class="material-symbols-outlined text-sm" data-icon="download">download</span>
+                                        Exporter CSV
+                                    </button>
+</div>
+</div>
+<div class="divide-y divide-slate-100">
+<!-- Transaction Item -->
+<div class="p-6 flex items-center justify-between hover:bg-surface-bright transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-slate-100 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-600" data-icon="description">description</span>
+</div>
+<div>
+<p class="font-label-md text-primary">Audit de Sécurité Cloud - Mission #882</p>
+<p class="text-body-sm text-on-surface-variant">14 Oct 2023 • Orange Money</p>
+</div>
+</div>
+<div class="flex items-center gap-8">
+<div class="text-right">
+<p class="font-label-md text-primary">750,000 FCFA</p>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-secondary-container text-secondary uppercase">Payé</span>
+</div>
+<button class="p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+</button>
+</div>
+</div>
+<!-- Transaction Item -->
+<div class="p-6 flex items-center justify-between hover:bg-surface-bright transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-slate-100 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-600" data-icon="architecture">architecture</span>
+</div>
+<div>
+<p class="font-label-md text-primary">Architecture UI/UX Mobile App</p>
+<p class="text-body-sm text-on-surface-variant">08 Oct 2023 • Virement Bancaire</p>
+</div>
+</div>
+<div class="flex items-center gap-8">
+<div class="text-right">
+<p class="font-label-md text-primary">1,200,000 FCFA</p>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-secondary-container text-secondary uppercase">Payé</span>
+</div>
+<button class="p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+</button>
+</div>
+</div>
+<!-- Transaction Item -->
+<div class="p-6 flex items-center justify-between hover:bg-surface-bright transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-slate-100 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-600" data-icon="translate">translate</span>
+</div>
+<div>
+<p class="font-label-md text-primary">Traduction Technique FR-EN</p>
+<p class="text-body-sm text-on-surface-variant">02 Oct 2023 • MTN MoMo</p>
+</div>
+</div>
+<div class="flex items-center gap-8">
+<div class="text-right">
+<p class="font-label-md text-primary">500,000 FCFA</p>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-secondary-container text-secondary uppercase">Payé</span>
+</div>
+<button class="p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+</button>
+</div>
+</div>
+</div>
+<div class="p-4 bg-slate-50 border-t border-slate-100 text-center">
+<button class="text-label-md text-primary hover:underline">Voir tout l'historique</button>
+</div>
+</div>
+</div>
+<!-- Right: Payment Methods & Security (Bento Column 1/3) -->
+<div class="space-y-stack-md">
+<!-- Payment Methods Card -->
+<div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-stack-md">
+<h3 class="font-h3 text-h3 text-primary">Moyens de paiement</h3>
+<div class="space-y-3">
+<!-- Orange Money -->
+<div class="flex items-center justify-between p-3 border border-slate-100 rounded-lg bg-slate-50/50">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-[#FF6600] rounded-md flex items-center justify-center text-white text-[10px] font-black">ORANGE</div>
+<div>
+<p class="font-label-md text-primary">Orange Money</p>
+<p class="text-label-sm text-on-surface-variant">**** 4509</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-secondary text-sm" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<!-- MTN MoMo -->
+<div class="flex items-center justify-between p-3 border border-slate-100 rounded-lg">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-[#FFCC00] rounded-md flex items-center justify-center text-black text-[10px] font-black">MTN</div>
+<div>
+<p class="font-label-md text-primary">MTN MoMo</p>
+<p class="text-label-sm text-on-surface-variant">**** 8821</p>
+</div>
+</div>
+<button class="text-label-sm text-on-surface-variant hover:text-primary">Modifier</button>
+</div>
+<!-- Virement -->
+<div class="flex items-center justify-between p-3 border border-slate-100 rounded-lg">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-slate-900 rounded-md flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-sm" data-icon="account_balance">account_balance</span>
+</div>
+<div>
+<p class="font-label-md text-primary">Virement Bancaire</p>
+<p class="text-label-sm text-on-surface-variant">Société Générale</p>
+</div>
+</div>
+<button class="text-label-sm text-on-surface-variant hover:text-primary">Modifier</button>
+</div>
+</div>
+<button class="w-full py-2 border-2 border-dashed border-slate-200 rounded-lg text-label-sm text-slate-500 hover:border-primary hover:text-primary transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+                                Ajouter une méthode
+                            </button>
+</div>
+<!-- Security Features Card -->
+<div class="bg-primary text-white rounded-xl shadow-lg p-6 relative overflow-hidden">
+<!-- Background Decor -->
+<div class="absolute top-0 right-0 -mr-8 -mt-8 w-32 h-32 bg-white/5 rounded-full blur-2xl"></div>
+<div class="relative z-10 space-y-stack-md">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-fixed" data-icon="verified_user">verified_user</span>
+<h3 class="font-h3 text-label-md">Sécurité EliteConnect</h3>
+</div>
+<ul class="space-y-2">
+<li class="flex gap-2 text-body-sm text-slate-300">
+<span class="material-symbols-outlined text-sm text-secondary-fixed" data-icon="check">check</span>
+                                        2FA activé pour tous les retraits
+                                    </li>
+<li class="flex gap-2 text-body-sm text-slate-300">
+<span class="material-symbols-outlined text-sm text-secondary-fixed" data-icon="check">check</span>
+                                        Données PCI DSS Compliant
+                                    </li>
+<li class="flex gap-2 text-body-sm text-slate-300">
+<span class="material-symbols-outlined text-sm text-secondary-fixed" data-icon="check">check</span>
+                                        Support dédié 24/7
+                                    </li>
+</ul>
+<button class="w-full bg-white/10 hover:bg-white/20 py-2 rounded-lg text-label-sm font-semibold transition-colors">
+                                    Paramètres de sécurité
+                                </button>
+</div>
+</div>
+<!-- Promotion/Help -->
+<div class="bg-surface-container-high rounded-xl p-6 border border-slate-200">
+<h4 class="font-h3 text-label-md text-primary mb-2">Besoin d'aide ?</h4>
+<p class="text-body-sm text-on-surface-variant mb-4">Une question sur un paiement ? Notre équipe de support financier vous répond en moins de 10 minutes.</p>
+<a class="text-label-md text-secondary font-bold flex items-center gap-1 hover:gap-2 transition-all" href="#">
+                                Contacter le support
+                                <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Mobile Navigation Shell -->
+<div class="md:hidden fixed bottom-0 left-0 w-full bg-white border-t border-slate-200 h-16 flex justify-around items-center px-4 z-50">
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-[10px] font-bold">Dashboard</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined" data-icon="payments" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="text-[10px] font-bold">Paiements</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+<span class="text-[10px] font-bold">Missions</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-[10px] font-bold">Profil</span>
+</a>
+</div>
+</body></html>

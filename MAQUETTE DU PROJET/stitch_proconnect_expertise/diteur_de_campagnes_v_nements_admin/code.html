@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Console Admin - ProLink Service</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-tertiary-container": "#76859b",
+                "on-primary-container": "#7c839b",
+                "on-secondary": "#ffffff",
+                "on-primary-fixed": "#131b2e",
+                "primary-container": "#131b2e",
+                "inverse-surface": "#2d3133",
+                "on-secondary-container": "#00714d",
+                "surface-variant": "#e0e3e5",
+                "surface-container-highest": "#e0e3e5",
+                "on-surface-variant": "#45464d",
+                "inverse-primary": "#bec6e0",
+                "surface": "#f7f9fb",
+                "surface-bright": "#f7f9fb",
+                "primary": "#000000",
+                "primary-fixed": "#dae2fd",
+                "error": "#ba1a1a",
+                "tertiary-fixed": "#d5e3fd",
+                "on-surface": "#191c1e",
+                "outline-variant": "#c6c6cd",
+                "on-tertiary-fixed": "#0d1c2f",
+                "surface-dim": "#d8dadc",
+                "tertiary-container": "#0d1c2f",
+                "surface-container-lowest": "#ffffff",
+                "on-primary": "#ffffff",
+                "surface-container-low": "#f2f4f6",
+                "secondary": "#006c49",
+                "on-tertiary-fixed-variant": "#3a485c",
+                "on-secondary-fixed-variant": "#005236",
+                "on-primary-fixed-variant": "#3f465c",
+                "surface-container": "#eceef0",
+                "inverse-on-surface": "#eff1f3",
+                "on-background": "#191c1e",
+                "error-container": "#ffdad6",
+                "on-tertiary": "#ffffff",
+                "surface-container-high": "#e6e8ea",
+                "tertiary": "#000000",
+                "outline": "#76777d",
+                "on-secondary-fixed": "#002113",
+                "tertiary-fixed-dim": "#b9c7e0",
+                "secondary-fixed-dim": "#4edea3",
+                "on-error-container": "#93000a",
+                "surface-tint": "#565e74",
+                "primary-fixed-dim": "#bec6e0",
+                "secondary-fixed": "#6ffbbe",
+                "background": "#f7f9fb",
+                "secondary-container": "#6cf8bb",
+                "on-error": "#ffffff"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "fontFamily": {
+                "label-md": ["Inter"],
+                "body-md": ["Inter"],
+                "button": ["Inter"],
+                "body-lg": ["Inter"],
+                "label-sm": ["Inter"],
+                "h3": ["Manrope"],
+                "h2": ["Manrope"],
+                "body-sm": ["Inter"],
+                "h1": ["Manrope"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .security-shadow {
+            box-shadow: 0 10px 30px -12px rgba(19, 27, 46, 0.08);
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 1.5rem;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-64 bg-slate-50 dark:bg-slate-950 border-r border-slate-200 dark:border-slate-800 flex flex-col p-4 z-40">
+<div class="mb-8 px-4">
+<h1 class="text-lg font-black text-slate-900 dark:text-white font-h1">ProLink Service</h1>
+<p class="text-xs text-slate-500 font-label-sm">Console Administration</p>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md">Tableau de bord</span>
+</a>
+<a class="flex items-center gap-3 bg-slate-200 dark:bg-slate-800 text-slate-900 dark:text-white rounded-lg px-4 py-2 font-bold transition-all" href="#">
+<span class="material-symbols-outlined">campaign</span>
+<span class="font-label-md">Missions</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">verified_user</span>
+<span class="font-label-md">Vérification Documents</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="font-label-md">Paiements MTN/Orange</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">location_on</span>
+<span class="font-label-md">Géolocalisation</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md">Paramètres</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-slate-200 dark:border-slate-800 pt-4 space-y-2">
+<div class="px-4 py-3 bg-primary-container rounded-xl text-white mb-4">
+<p class="text-xs font-label-sm opacity-80">Espace Professionnel</p>
+<p class="text-sm font-bold">Statut: Vérifié</p>
+</div>
+<a class="flex items-center gap-3 text-slate-600 px-4 py-2 hover:text-error transition-colors" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md">Déconnexion</span>
+</a>
+</div>
+</aside>
+<div class="ml-64 min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-30 bg-white border-b border-slate-200 flex justify-between items-center w-full px-8 py-4 shadow-sm">
+<div class="flex items-center gap-4">
+<h2 class="font-h3 text-slate-900">Éditeur de Campagnes</h2>
+<div class="h-4 w-[1px] bg-slate-300"></div>
+<div class="flex gap-4">
+<span class="text-slate-500 font-label-md border-b-2 border-slate-900 pb-1">Campagnes</span>
+<span class="text-slate-400 font-label-md hover:text-slate-900 transition-colors">Événements</span>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-primary-container focus:outline-none w-64" placeholder="Rechercher..." type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-md text-slate-600">FR</span>
+<span class="material-symbols-outlined text-slate-400">language</span>
+</div>
+<div class="w-10 h-10 rounded-full bg-slate-200 overflow-hidden border border-slate-300">
+<img alt="Admin" data-alt="portrait of a professional african administrator in a business suit with clean studio lighting and a minimalist background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuVJ65XYA-5ylHwfwityYnPAqQDpM9sY12NzQh_SwIHmoALgHo6Nmz5hX4bPyHKjgUo4v5ISkAN4iN0JI6K7UDXRCGJG5GStWzv-KpXYfSHAdagOpV0dteb-rUeyCDAzqdpwRcRku8toyHxDGt7kXJgYEx9swGTq3ZPVOH_jMcTc-y0sQEat7vQ3NRalbpU9JIjVoKx-Doh2vmes1iN-SuOMCBIIGiKL8CuKDegd-abn1h8KGgRFF1ZuBVcGlQhfuhoMkaLr77JAE"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="p-8 flex-1">
+<div class="bento-grid">
+<!-- Section: Create Event Form -->
+<section class="col-span-12 lg:col-span-8 space-y-6">
+<div class="bg-white p-8 rounded-xl security-shadow border border-slate-100">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h3 class="font-h2 text-primary-container">Nouvelle Campagne</h3>
+<p class="text-on-tertiary-container font-body-sm">Configurez votre événement ou votre offre promotionnelle pour la communauté.</p>
+</div>
+<span class="material-symbols-outlined text-4xl text-secondary">add_circle</span>
+</div>
+<form class="space-y-6">
+<div class="grid grid-cols-2 gap-6">
+<div class="col-span-2">
+<label class="block text-sm font-label-md text-slate-700 mb-2">Nom de l'événement / Campagne</label>
+<input class="w-full px-4 py-3 rounded-lg border border-slate-200 focus:ring-2 focus:ring-primary-container focus:border-transparent" placeholder="Ex: Webinaire Expert Sécurité AI" type="text"/>
+</div>
+<div class="col-span-2">
+<label class="block text-sm font-label-md text-slate-700 mb-2">Description détaillée</label>
+<textarea class="w-full px-4 py-3 rounded-lg border border-slate-200 focus:ring-2 focus:ring-primary-container focus:border-transparent" placeholder="Décrivez les objectifs et les avantages de cette campagne..." rows="4"></textarea>
+</div>
+<div>
+<label class="block text-sm font-label-md text-slate-700 mb-2">Date de l'événement</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">calendar_today</span>
+<input class="w-full pl-10 pr-4 py-3 rounded-lg border border-slate-200 focus:ring-2 focus:ring-primary-container focus:border-transparent" type="date"/>
+</div>
+</div>
+<div>
+<label class="block text-sm font-label-md text-slate-700 mb-2">Cible de la campagne</label>
+<select class="w-full px-4 py-3 rounded-lg border border-slate-200 focus:ring-2 focus:ring-primary-container focus:border-transparent">
+<option>Tous les utilisateurs</option>
+<option>Prestataires vérifiés</option>
+<option>Nouveaux Clients</option>
+<option>Membres Premium</option>
+</select>
+</div>
+<div class="col-span-2">
+<label class="block text-sm font-label-md text-slate-700 mb-2">Image de couverture</label>
+<div class="border-2 border-dashed border-slate-200 rounded-xl p-12 text-center hover:bg-slate-50 transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-4xl text-slate-300 group-hover:text-primary-container transition-colors">cloud_upload</span>
+<p class="mt-2 text-slate-500 font-body-sm">Glissez-déposez une image ou <span class="text-primary-container font-bold">parcourez vos fichiers</span></p>
+<p class="text-xs text-slate-400 mt-1">PNG, JPG ou WEBP (Max. 5MB)</p>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-end gap-4 pt-4 border-t border-slate-100">
+<button class="px-6 py-2.5 rounded-lg font-button text-slate-600 hover:bg-slate-100 transition-all" type="button">Annuler</button>
+<button class="px-8 py-2.5 rounded-lg font-button bg-primary-container text-white security-shadow hover:opacity-90 active:scale-95 transition-all" type="submit">Publier la Campagne</button>
+</div>
+</form>
+</div>
+</section>
+<!-- Section: Sidebar Widgets -->
+<aside class="col-span-12 lg:col-span-4 space-y-6">
+<!-- Stats Card -->
+<div class="bg-primary-container text-white p-6 rounded-xl security-shadow">
+<div class="flex items-center justify-between mb-4">
+<h4 class="font-h3 text-lg">Performance</h4>
+<span class="material-symbols-outlined opacity-60">trending_up</span>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-end">
+<div>
+<p class="text-xs opacity-70 font-label-sm">Total Inscriptions</p>
+<p class="text-2xl font-bold">1,284</p>
+</div>
+<span class="text-secondary-fixed-dim text-xs font-bold">+12% ce mois</span>
+</div>
+<div class="w-full bg-white/10 h-2 rounded-full overflow-hidden">
+<div class="bg-secondary-fixed-dim h-full w-[65%]"></div>
+</div>
+</div>
+</div>
+<!-- Upcoming Events Calendar -->
+<div class="bg-white p-6 rounded-xl security-shadow border border-slate-100">
+<h4 class="font-h3 text-slate-900 mb-6">Événements à venir</h4>
+<div class="space-y-5">
+<!-- Event Item 1 -->
+<div class="flex gap-4 group">
+<div class="flex-shrink-0 w-12 h-12 bg-slate-100 rounded-lg flex flex-col items-center justify-center text-primary-container group-hover:bg-primary-container group-hover:text-white transition-colors">
+<span class="text-xs font-bold uppercase">Oct</span>
+<span class="text-lg font-black leading-none">24</span>
+</div>
+<div>
+<p class="font-label-md text-slate-900">Webinaire: Optimisation MTN Money</p>
+<p class="text-xs text-slate-500 font-body-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">schedule</span> 14:00 - 15:30
+                                    </p>
+</div>
+</div>
+<!-- Event Item 2 -->
+<div class="flex gap-4 group">
+<div class="flex-shrink-0 w-12 h-12 bg-slate-100 rounded-lg flex flex-col items-center justify-center text-primary-container group-hover:bg-primary-container group-hover:text-white transition-colors">
+<span class="text-xs font-bold uppercase">Nov</span>
+<span class="text-lg font-black leading-none">02</span>
+</div>
+<div>
+<p class="font-label-md text-slate-900">Formation: Éthique &amp; Service AI</p>
+<p class="text-xs text-slate-500 font-body-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">location_on</span> Douala, Siège
+                                    </p>
+</div>
+</div>
+<!-- Event Item 3 -->
+<div class="flex gap-4 group">
+<div class="flex-shrink-0 w-12 h-12 bg-slate-100 rounded-lg flex flex-col items-center justify-center text-primary-container group-hover:bg-primary-container group-hover:text-white transition-colors">
+<span class="text-xs font-bold uppercase">Nov</span>
+<span class="text-lg font-black leading-none">15</span>
+</div>
+<div>
+<p class="font-label-md text-slate-900">Hackathon Service Client</p>
+<p class="text-xs text-slate-500 font-body-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">group</span> 45 participants
+                                    </p>
+</div>
+</div>
+</div>
+<button class="w-full mt-6 py-2 border border-slate-200 rounded-lg text-sm font-label-md text-slate-600 hover:bg-slate-50 transition-colors">Voir tout le calendrier</button>
+</div>
+<!-- Promo Active Card -->
+<div class="relative rounded-xl overflow-hidden security-shadow h-48 group">
+<img alt="Promo" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="vibrant digital marketing campaign abstract concept with neon elements and data visualizations in a corporate modern style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpJI0_qiKjt10Y9ZH3K0LxdRQ_LZ9mKbk-fV4CR66_CRLq9bnCDdgRgssm8wx_bZKHvoITx7g7hsk40zIwA4UyNCS9TrD92ol7PQhBSODZibgQ6sn8JehPeLI7bjjStJn6kZWJIvCo1rzaUd4pIwe6LFr1QRUxajHnCX4R_wsgF5_1DFfuQBlHdkBGFbES8vn-e8MKAQPReWRfeviUaAmuXkTPIu-gBCAMkjY0q8JPbT9c0J55hckAbgiTDhTHJoNTgbHbv91aV5Q"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary-container/90 to-transparent p-6 flex flex-col justify-end">
+<span class="bg-secondary text-white text-[10px] font-bold px-2 py-0.5 rounded-full w-fit mb-2">OFFRE ACTIVE</span>
+<p class="text-white font-bold leading-tight">-20% sur les forfaits Premium "Elite"</p>
+<p class="text-white/70 text-xs mt-1">Expire dans 3 jours</p>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-8 px-6 flex flex-col md:flex-row justify-between items-center gap-4 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 mt-12">
+<div class="flex items-center gap-4">
+<p class="font-bold text-slate-900 dark:text-white font-h3 text-lg">ProLink</p>
+<p class="font-manrope text-xs text-slate-600 dark:text-slate-400">© 2024 ProLink. Sécurisé par AI Verification.</p>
+</div>
+<div class="flex gap-6">
+<a class="text-slate-500 hover:text-emerald-600 transition-colors font-manrope text-xs" href="#">Conditions d'utilisation</a>
+<a class="text-slate-500 hover:text-emerald-600 transition-colors font-manrope text-xs" href="#">Confidentialité</a>
+<a class="text-slate-500 hover:text-emerald-600 transition-colors font-manrope text-xs" href="#">Sécurité</a>
+<a class="text-slate-500 hover:text-emerald-600 transition-colors font-manrope text-xs" href="#">Partenaires Orange/MTN</a>
+</div>
+</footer>
+</div>
+</body></html>

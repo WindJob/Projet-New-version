@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ElitePro - Connexion &amp; Inscription</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed": "#0d1c2f",
+                        "on-secondary-fixed": "#002113",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-background": "#191c1e",
+                        "surface-container-high": "#e6e8ea",
+                        "secondary": "#006c49",
+                        "secondary-fixed": "#6ffbbe",
+                        "surface-variant": "#e0e3e5",
+                        "on-secondary-container": "#00714d",
+                        "tertiary-fixed": "#d5e3fd",
+                        "surface-dim": "#d8dadc",
+                        "outline": "#76777d",
+                        "secondary-container": "#6cf8bb",
+                        "inverse-surface": "#2d3133",
+                        "primary-fixed": "#dae2fd",
+                        "inverse-primary": "#bec6e0",
+                        "tertiary-fixed-dim": "#b9c7e0",
+                        "primary-fixed-dim": "#bec6e0",
+                        "outline-variant": "#c6c6cd",
+                        "on-secondary-fixed-variant": "#005236",
+                        "tertiary": "#000000",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "surface-container": "#eceef0",
+                        "on-surface": "#191c1e",
+                        "error": "#ba1a1a",
+                        "tertiary-container": "#0d1c2f",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-container": "#76859b",
+                        "primary-container": "#131b2e",
+                        "on-error": "#ffffff",
+                        "surface-tint": "#565e74",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface": "#f7f9fb",
+                        "surface-container-low": "#f2f4f6",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-tertiary-fixed-variant": "#3a485c",
+                        "secondary-fixed-dim": "#4edea3",
+                        "primary": "#000000",
+                        "surface-bright": "#f7f9fb",
+                        "on-surface-variant": "#45464d",
+                        "on-primary": "#ffffff",
+                        "on-primary-container": "#7c839b",
+                        "on-primary-fixed": "#131b2e",
+                        "background": "#f7f9fb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-xs": "0.5rem",
+                        "stack-lg": "2rem",
+                        "gutter": "1.5rem",
+                        "stack-md": "1rem",
+                        "section-gap": "5rem",
+                        "margin-x": "2rem",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "button": ["Inter"],
+                        "h2": ["Manrope"],
+                        "h1": ["Manrope"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "h3": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.04em", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                        "button": ["16px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "h2": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "h1": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                        "h3": ["24px", {"lineHeight": "1.3", "letterSpacing": "0", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .security-shadow {
+            box-shadow: 0 10px 30px -10px rgba(13, 28, 47, 0.08);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md">
+<main class="flex-grow flex items-center justify-center py-section-gap px-margin-x">
+<div class="max-w-[1200px] w-full grid grid-cols-1 lg:grid-cols-2 gap-gutter items-center">
+<!-- Left Side: Brand Visual & Context -->
+<div class="hidden lg:flex flex-col gap-stack-lg pr-stack-lg">
+<div class="flex items-center gap-2">
+<span class="text-3xl font-black tracking-tighter text-primary">ElitePro</span>
+<span class="bg-secondary-container text-on-secondary-fixed text-label-sm px-2 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+                        Sécurisé
+                    </span>
+</div>
+<h1 class="font-h1 text-h1 text-on-surface leading-tight">
+                    Accédez à l'excellence professionnelle.
+                </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-md">
+                    La plateforme de référence pour les transactions de services haut de gamme et les collaborations stratégiques.
+                </p>
+<div class="grid grid-cols-2 gap-stack-md mt-stack-md">
+<div class="bg-white p-stack-md rounded-xl border border-outline-variant/30 security-shadow flex flex-col gap-2">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">security</span>
+<h3 class="font-h3 text-[16px] font-bold">Confidentialité</h3>
+<p class="text-body-sm text-on-surface-variant">Données cryptées de bout en bout pour chaque utilisateur.</p>
+</div>
+<div class="bg-white p-stack-md rounded-xl border border-outline-variant/30 security-shadow flex flex-col gap-2">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">hub</span>
+<h3 class="font-h3 text-[16px] font-bold">Réseau Elite</h3>
+<p class="text-body-sm text-on-surface-variant">Accès exclusif à une communauté de professionnels vérifiés.</p>
+</div>
+</div>
+<div class="mt-stack-lg p-stack-md bg-tertiary-fixed rounded-xl flex items-center gap-4">
+<img alt="professional smiling business consultant" class="w-12 h-12 rounded-full object-cover border-2 border-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBs9xjRNVGNeiZXP-c9UvHTcOn9qM1Qd9ArXT449tyF8J5frg6gjlyG6kR5bQx8aZJAzvvPdoVFYk1tZU_sqMl09LhBVFtq530aBgX322-TaOfVZbKE4hlw2tgVoamui2YWHae3DHUYgjhbNOFg1Dz_U1iwLi1X85fdAwY6gO2fRM1qfC5_7hOAJWQqoFYZst8DvWjx_1D1CI3UuKecImv3bOxXLlqeKdV6bw4L62FjizlbdV4aFJiZtEiKnpfmacU2rfDVuZJX-yA"/>
+<div>
+<p class="text-label-md text-on-tertiary-fixed italic">"ElitePro a transformé notre gestion de prestataires."</p>
+<p class="text-label-sm text-on-tertiary-fixed-variant mt-1">— Jean-Marc L., Directeur Achats</p>
+</div>
+</div>
+</div>
+<!-- Right Side: Unified Auth Form -->
+<div class="bg-white rounded-xl security-shadow border border-outline-variant/30 p-stack-lg flex flex-col gap-stack-md w-full max-w-[500px] mx-auto">
+<!-- Auth Type Toggle -->
+<div class="flex p-1 bg-surface-container rounded-lg mb-stack-xs">
+<button class="flex-1 py-2 text-label-md bg-white rounded-md security-shadow text-on-surface" id="tab-login">Connexion</button>
+<button class="flex-1 py-2 text-label-md text-on-surface-variant hover:text-on-surface transition-colors" id="tab-register">Inscription</button>
+</div>
+<!-- User Role Selection -->
+<div class="flex flex-col gap-2">
+<label class="text-label-sm text-on-surface font-semibold ml-1">Vous êtes :</label>
+<div class="grid grid-cols-2 gap-2 p-1 bg-surface-container-low rounded-lg">
+<button class="flex items-center justify-center gap-2 py-2.5 rounded-md text-label-md transition-all bg-white text-on-surface shadow-sm border border-outline-variant/20" id="role-client">
+<span class="material-symbols-outlined text-[20px]">person</span>
+                            Client
+                        </button>
+<button class="flex items-center justify-center gap-2 py-2.5 rounded-md text-label-md transition-all text-on-surface-variant hover:text-on-surface" id="role-provider">
+<span class="material-symbols-outlined text-[20px]">work</span>
+                            Prestataire
+                        </button>
+</div>
+</div>
+<div class="flex flex-col gap-stack-xs text-center">
+<h2 class="font-h2 text-h3 text-on-surface" id="auth-title">Heureux de vous revoir</h2>
+<p class="font-body-sm text-on-surface-variant" id="auth-subtitle">Veuillez entrer vos identifiants pour continuer.</p>
+</div>
+<!-- Google Auth (Client Only) -->
+<div id="google-auth-container">
+<button class="w-full flex items-center justify-center gap-3 bg-white border border-outline-variant py-3 rounded-lg font-button text-on-surface hover:bg-surface-container-low transition-all active:scale-[0.98]">
+<svg class="w-5 h-5" viewbox="0 0 24 24">
+<path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+<path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+<path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"></path>
+<path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 6.31l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+</svg>
+                        Continuer avec Google
+                    </button>
+<div class="flex items-center gap-3 py-2 mt-2">
+<div class="flex-grow border-t border-outline-variant/30"></div>
+<span class="text-label-sm text-on-surface-variant">ou via formulaire</span>
+<div class="flex-grow border-t border-outline-variant/30"></div>
+</div>
+</div>
+<!-- Form Section -->
+<form class="flex flex-col gap-stack-md">
+<!-- Registration Only: Profile Photo -->
+<div class="hidden flex flex-col items-center gap-stack-xs py-2" id="register-fields">
+<label class="w-20 h-20 rounded-full border-2 border-dashed border-outline-variant flex flex-col items-center justify-center cursor-pointer hover:border-primary transition-colors overflow-hidden group relative">
+<span class="material-symbols-outlined text-outline group-hover:text-primary">add_a_photo</span>
+<span class="text-[10px] text-outline font-semibold">PHOTO</span>
+<input class="hidden" type="file"/>
+</label>
+<p class="text-label-sm text-on-surface-variant">Photo de profil obligatoire</p>
+</div>
+<div class="flex flex-col gap-1">
+<label class="text-label-sm text-on-surface font-semibold ml-1">Adresse Email</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">mail</span>
+<input class="w-full pl-10 pr-4 py-3 bg-white border border-outline-variant rounded-lg focus:ring-4 focus:ring-primary/10 focus:border-primary outline-none transition-all placeholder:text-outline-variant" placeholder="nom@entreprise.fr" required="" type="email"/>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-center ml-1">
+<label class="text-label-sm text-on-surface font-semibold">Mot de passe</label>
+<a class="text-label-sm text-primary hover:underline" href="#" id="forgot-password">Oublié ?</a>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">lock</span>
+<input class="w-full pl-10 pr-4 py-3 bg-white border border-outline-variant rounded-lg focus:ring-4 focus:ring-primary/10 focus:border-primary outline-none transition-all placeholder:text-outline-variant" placeholder="••••••••" required="" type="password"/>
+</div>
+</div>
+<div class="flex items-start gap-2 mt-2">
+<input class="mt-1 rounded border-outline-variant text-primary focus:ring-primary" id="terms" required="" type="checkbox"/>
+<label class="text-body-sm text-on-surface-variant leading-snug" for="terms">
+                            J'accepte les <a class="text-primary hover:underline" href="#">Conditions d'Utilisation</a> et la <a class="text-primary hover:underline" href="#">Politique de Confidentialité</a>.
+                        </label>
+</div>
+<button class="w-full bg-primary text-on-primary py-3.5 rounded-lg font-button security-shadow hover:bg-on-tertiary-fixed transition-colors active:scale-[0.98] mt-stack-xs flex items-center justify-center gap-2" type="submit">
+<span id="submit-text">Se connecter</span>
+<span class="material-symbols-outlined text-[18px]" id="submit-icon">arrow_forward</span>
+</button>
+</form>
+</div>
+</div>
+</main>
+<footer class="py-stack-md px-margin-x bg-surface-container-low border-t border-outline-variant/20">
+<div class="max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center gap-stack-md">
+<p class="text-label-sm text-on-surface-variant">© 2024 ElitePro. Tous droits réservés.</p>
+<div class="flex gap-stack-lg items-center">
+<div class="flex items-center gap-2 text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary" style="font-variation-settings: 'FILL' 1;">lock</span>
+                    Connexion SSL 256-bit
+                </div>
+<div class="flex items-center gap-1 text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">language</span>
+                    Français (FR)
+                </div>
+</div>
+</div>
+</footer>
+<script>
+        const tabLogin = document.getElementById('tab-login');
+        const tabRegister = document.getElementById('tab-register');
+        const roleClient = document.getElementById('role-client');
+        const roleProvider = document.getElementById('role-provider');
+        const googleAuthContainer = document.getElementById('google-auth-container');
+        const registerFields = document.getElementById('register-fields');
+        const authTitle = document.getElementById('auth-title');
+        const authSubtitle = document.getElementById('auth-subtitle');
+        const submitText = document.getElementById('submit-text');
+        const submitIcon = document.getElementById('submit-icon');
+        
+        let currentTab = 'login'; // 'login' or 'register'
+        let currentRole = 'client'; // 'client' or 'provider'
+
+        function updateUI() {
+            // Update Tab Classes
+            if (currentTab === 'login') {
+                tabLogin.className = "flex-1 py-2 text-label-md bg-white rounded-md security-shadow text-on-surface";
+                tabRegister.className = "flex-1 py-2 text-label-md text-on-surface-variant hover:text-on-surface transition-colors";
+                authTitle.innerText = "Heureux de vous revoir";
+                authSubtitle.innerText = "Veuillez entrer vos identifiants pour continuer.";
+                submitText.innerText = "Se connecter";
+                submitIcon.innerText = "arrow_forward";
+                registerFields.classList.add('hidden');
+            } else {
+                tabRegister.className = "flex-1 py-2 text-label-md bg-white rounded-md security-shadow text-on-surface";
+                tabLogin.className = "flex-1 py-2 text-label-md text-on-surface-variant hover:text-on-surface transition-colors";
+                authTitle.innerText = "Créez votre compte";
+                authSubtitle.innerText = "Rejoignez l'écosystème ElitePro dès aujourd'hui.";
+                submitText.innerText = "Créer mon compte";
+                submitIcon.innerText = "person_add";
+                registerFields.classList.remove('hidden');
+            }
+
+            // Update Role Classes
+            if (currentRole === 'client') {
+                roleClient.className = "flex items-center justify-center gap-2 py-2.5 rounded-md text-label-md transition-all bg-white text-on-surface shadow-sm border border-outline-variant/20";
+                roleProvider.className = "flex items-center justify-center gap-2 py-2.5 rounded-md text-label-md transition-all text-on-surface-variant hover:text-on-surface";
+                googleAuthContainer.classList.remove('hidden');
+            } else {
+                roleProvider.className = "flex items-center justify-center gap-2 py-2.5 rounded-md text-label-md transition-all bg-white text-on-surface shadow-sm border border-outline-variant/20";
+                roleClient.className = "flex items-center justify-center gap-2 py-2.5 rounded-md text-label-md transition-all text-on-surface-variant hover:text-on-surface";
+                googleAuthContainer.classList.add('hidden');
+            }
+        }
+
+        tabLogin.addEventListener('click', () => { currentTab = 'login'; updateUI(); });
+        tabRegister.addEventListener('click', () => { currentTab = 'register'; updateUI(); });
+        roleClient.addEventListener('click', () => { currentRole = 'client'; updateUI(); });
+        roleProvider.addEventListener('click', () => { currentRole = 'provider'; updateUI(); });
+
+        updateUI();
+    </script>
+</body></html>

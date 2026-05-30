@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Portfolio - EliteConnect</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#0d1c2f",
+                        "inverse-surface": "#2d3133",
+                        "surface-tint": "#565e74",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#d8dadc",
+                        "secondary-container": "#6cf8bb",
+                        "on-secondary-container": "#00714d",
+                        "primary-container": "#131b2e",
+                        "surface-variant": "#e0e3e5",
+                        "on-background": "#191c1e",
+                        "tertiary-fixed": "#d5e3fd",
+                        "on-primary-container": "#7c839b",
+                        "inverse-primary": "#bec6e0",
+                        "tertiary-container": "#0d1c2f",
+                        "secondary": "#006c49",
+                        "tertiary-fixed-dim": "#b9c7e0",
+                        "on-tertiary-fixed-variant": "#3a485c",
+                        "surface": "#f7f9fb",
+                        "secondary-fixed-dim": "#4edea3",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-secondary-fixed-variant": "#005236",
+                        "on-primary-fixed": "#131b2e",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-surface": "#191c1e",
+                        "surface-container-highest": "#e0e3e5",
+                        "tertiary": "#000000",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "surface-container-low": "#f2f4f6",
+                        "on-surface-variant": "#45464d",
+                        "on-error-container": "#93000a",
+                        "surface-bright": "#f7f9fb",
+                        "error": "#ba1a1a",
+                        "outline": "#76777d",
+                        "on-secondary-fixed": "#002113",
+                        "surface-container": "#eceef0",
+                        "on-tertiary-container": "#76859b",
+                        "surface-container-high": "#e6e8ea",
+                        "primary-fixed": "#dae2fd",
+                        "on-primary": "#ffffff",
+                        "primary": "#000000",
+                        "background": "#f7f9fb",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#c6c6cd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "1rem",
+                        "section-gap": "5rem",
+                        "margin-x": "2rem",
+                        "gutter": "1.5rem",
+                        "stack-lg": "2rem",
+                        "stack-xs": "0.5rem",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "h1": ["Manrope"],
+                        "button": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "h3": ["Manrope"],
+                        "h2": ["Manrope"],
+                        "label-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "h1": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "button": ["16px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                        "h3": ["24px", {"lineHeight": "1.3", "letterSpacing": "0", "fontWeight": "600"}],
+                        "h2": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.04em", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .security-shadow {
+            box-shadow: 0 10px 30px -5px rgba(13, 28, 47, 0.04), 0 4px 12px -2px rgba(13, 28, 47, 0.03);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background font-body-md text-on-background antialiased">
+<!-- TopNavBar Shell -->
+<header class="fixed top-0 left-0 w-full flex justify-between items-center px-6 h-16 bg-white/80 backdrop-blur-md text-slate-900 font-manrope text-sm font-semibold tracking-tight z-40 border-b border-slate-200 shadow-sm shadow-slate-200/50">
+<div class="flex items-center gap-8">
+<span class="text-xl font-extrabold text-slate-900 tracking-tighter">EliteConnect</span>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-slate-500 font-medium hover:text-slate-900 transition-colors" href="#">FR</a>
+<a class="text-slate-500 font-medium hover:text-slate-900 transition-colors" href="#">EN</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:text-slate-900 transition-colors"><span class="material-symbols-outlined">notifications</span></button>
+<button class="p-2 text-slate-500 hover:text-slate-900 transition-colors"><span class="material-symbols-outlined">help</span></button>
+<button class="p-2 text-slate-500 hover:text-slate-900 transition-colors"><span class="material-symbols-outlined">settings</span></button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-slate-200 ml-2">
+<img class="w-full h-full object-cover" data-alt="professional male portrait with confident expression, studio lighting, clean corporate background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWpHPcxuLGgmtBBT_WVwuE-_Cpc-g2unYSCN3SsCMf0552RN9fddsKDL7kHHLVL7obWIg4QYhM72xbCY0J0RD2N1dCsa3jI9hDxrWirdThyVkcvAVzPzB-IvgEXyVbWgDsCcdHjIQoOu7SQeP_47KQ2fzlSDHyl-yFb6cHpASXLQBtK52Lx6V_gvpvI5hewqH-4S2geQeRbJminp2mrtI4wvwUMDSWIKJVUCf2oA01A2rK1x7P8fMOxhxAMrSyoURoCSvd0DVoOTw"/>
+</div>
+</div>
+</header>
+<div class="flex min-h-screen pt-16">
+<!-- SideNavBar Shell -->
+<aside class="fixed h-[calc(100vh-64px)] w-64 border-r border-slate-200 bg-slate-50 left-0 top-16 hidden md:block">
+<div class="flex flex-col h-full p-4 space-y-2">
+<div class="px-2 py-4 mb-2">
+<h2 class="text-lg font-black text-slate-900 font-manrope">Service Platform</h2>
+<p class="text-xs text-slate-500 uppercase tracking-widest font-bold">Enterprise Portal</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-slate-100 rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md">Tableau de bord</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-slate-100 rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span class="font-label-md">Missions</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-slate-100 rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md">Paiements</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-slate-100 rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="font-label-md">Visibilité</span>
+</a>
+<!-- Active State: Portfolio -->
+<a class="flex items-center gap-3 px-3 py-2.5 bg-white text-slate-900 shadow-sm border border-slate-200 rounded-lg font-bold transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">folder_shared</span>
+<span class="font-label-md">Portfolio</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-slate-100 rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">admin_panel_settings</span>
+<span class="font-label-md">Administration</span>
+</a>
+</nav>
+<div class="pt-4 border-t border-slate-200">
+<button class="w-full bg-primary text-on-primary py-2.5 rounded-lg font-button text-sm flex items-center justify-center gap-2 security-shadow active:scale-95 duration-100 mb-4">
+<span class="material-symbols-outlined text-sm">add</span>
+                        Nouvelle Mission
+                    </button>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-slate-100 rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md">Déconnexion</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-64 p-8">
+<div class="max-w-container-max mx-auto space-y-stack-lg">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<nav class="flex items-center gap-2 text-slate-500 mb-2">
+<span class="font-label-sm">Dashboard</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span class="font-label-sm text-primary">Portfolio</span>
+</nav>
+<h1 class="font-h2 text-h2 text-primary">Gestion du Portfolio</h1>
+<p class="font-body-md text-on-surface-variant max-w-2xl mt-2">Valorisez votre expertise en publiant vos réalisations les plus marquantes. Organisez-les pour maximiser votre impact auprès des clients.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 bg-white border border-outline-variant px-5 py-2.5 rounded-lg font-button text-sm hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+                            Aperçu Public
+                        </button>
+<button class="flex items-center gap-2 bg-primary text-on-primary px-5 py-2.5 rounded-lg font-button text-sm security-shadow hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+                            Ajouter un projet
+                        </button>
+</div>
+</div>
+<!-- Bento Grid Overview -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div class="md:col-span-1 bg-white p-6 rounded-xl border border-outline-variant security-shadow flex flex-col justify-between">
+<div class="text-slate-500 font-label-sm uppercase tracking-wider mb-2">Projets Actifs</div>
+<div class="text-h2 font-h2 text-primary">12</div>
+<div class="mt-4 flex items-center gap-1 text-secondary font-label-sm">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+                            +2 ce mois-ci
+                        </div>
+</div>
+<div class="md:col-span-1 bg-white p-6 rounded-xl border border-outline-variant security-shadow flex flex-col justify-between">
+<div class="text-slate-500 font-label-sm uppercase tracking-wider mb-2">Stockage utilisé</div>
+<div class="text-h2 font-h2 text-primary">45%</div>
+<div class="mt-4 w-full bg-surface-container-high h-1.5 rounded-full">
+<div class="bg-primary h-full rounded-full" style="width: 45%"></div>
+</div>
+</div>
+<div class="md:col-span-2 bg-white p-6 rounded-xl border border-outline-variant security-shadow">
+<div class="flex justify-between items-start mb-4">
+<div>
+<div class="text-slate-500 font-label-sm uppercase tracking-wider">Statut du Profil</div>
+<div class="flex items-center gap-2 mt-1">
+<span class="inline-flex items-center gap-1 bg-secondary-container/30 text-on-secondary-container px-2 py-0.5 rounded text-xs font-bold">
+<span class="material-symbols-outlined text-[14px]">verified</span> Vérifié
+                                    </span>
+<span class="text-on-surface-variant font-label-sm italic">92% d'optimisation</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-primary-container">info</span>
+</div>
+<p class="text-body-sm text-on-surface-variant leading-relaxed">
+                            Votre portfolio est actuellement mis en avant dans la catégorie "Infrastructures Digitales". Ajoutez une vidéo de présentation pour atteindre 100%.
+                        </p>
+</div>
+</div>
+<!-- Portfolio Management Grid -->
+<div class="space-y-stack-md">
+<div class="flex items-center justify-between">
+<h3 class="font-h3 text-h3 text-primary">Mes Réalisations</h3>
+<div class="flex items-center gap-2 text-on-surface-variant font-label-sm">
+<span class="material-symbols-outlined text-sm">drag_indicator</span>
+                            Glissez-déposez pour réorganiser
+                        </div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Project Card 1 -->
+<div class="group bg-white border border-outline-variant rounded-xl overflow-hidden security-shadow hover:border-primary/20 transition-all cursor-move">
+<div class="aspect-video relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="professional dashboard interface with sleek data visualizations on a monitor in a high-tech office environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqX4AdxPaZH3TDhaYzq7ioHa9D804HLrY-U7-nh9v2x5P7XKwip2fVrz91Vs3j6YpybDp-YzbVCvptVMggpVpG91CCvvLzfSl9saMk6nClcELhNF_MpXc_Isn9apXqm_BKaUoq26Nyn9pM5RZZ7g4icBh7r5zxEU7RO8gFY58DaAiElelN5ZEYhEJgD3ig7aeKSQs5Zi5ll6ktp3ZNPGsBtqzVPLU6pWASiJCoJpmQl6ciAfKi4BOZyI5LE-el4tO22eVlZU4SGmc"/>
+<div class="absolute top-2 left-2 flex gap-1">
+<span class="bg-primary/90 text-white text-[10px] px-2 py-1 rounded font-bold">IMAGE</span>
+</div>
+<div class="absolute top-2 right-2 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="w-8 h-8 bg-white/90 text-primary rounded shadow-sm flex items-center justify-center hover:bg-white"><span class="material-symbols-outlined text-sm">edit</span></button>
+<button class="w-8 h-8 bg-white/90 text-error rounded shadow-sm flex items-center justify-center hover:bg-white"><span class="material-symbols-outlined text-sm">delete</span></button>
+</div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-h3 text-[18px] text-primary">Plateforme Core-Banking</h4>
+<span class="material-symbols-outlined text-on-primary-container">drag_handle</span>
+</div>
+<p class="text-body-sm text-on-surface-variant line-clamp-2 mb-4">Migration complète du système transactionnel pour une banque européenne. Gain de performance de 40%.</p>
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-1 bg-surface-container text-on-surface-variant text-[10px] rounded font-bold uppercase">Fintech</span>
+<span class="px-2 py-1 bg-surface-container text-on-surface-variant text-[10px] rounded font-bold uppercase">Architecture</span>
+</div>
+</div>
+</div>
+<!-- Project Card 2 (Video) -->
+<div class="group bg-white border border-outline-variant rounded-xl overflow-hidden security-shadow hover:border-primary/20 transition-all cursor-move">
+<div class="aspect-video relative overflow-hidden bg-slate-900">
+<img class="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-500" data-alt="abstract close up of fiber optic cables glowing with neon blue light, high tech network security theme" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFUdA7wVKvhTggT40w5u68bVQhmqK20XWxdJzk2ZHXav0b-mivKJo6wW-ovVBJB6P-JzMdXsitErKoIx9AnLgO2c2-RZ8shJKXpDbz51kjUm7pl1SAkXpVDH3eLht7Uyjhd6SNE6KTZSXUg9X7iATgmj92m7VrKKtTm_JRA_rliE3Ok8JVPhOfbh-X2ALCNsg3FhPqXlfXX1AiWSp3hHEdppl2vfannFCuXDLAsNKba32TrHMeOxwYqSSQ3yNDsrMGKR2ehEijuYQ"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-12 h-12 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center border border-white/30">
+<span class="material-symbols-outlined text-white text-3xl">play_arrow</span>
+</div>
+</div>
+<div class="absolute top-2 left-2 flex gap-1">
+<span class="bg-secondary text-white text-[10px] px-2 py-1 rounded font-bold">VIDEO</span>
+</div>
+<div class="absolute top-2 right-2 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="w-8 h-8 bg-white/90 text-primary rounded shadow-sm flex items-center justify-center hover:bg-white"><span class="material-symbols-outlined text-sm">edit</span></button>
+<button class="w-8 h-8 bg-white/90 text-error rounded shadow-sm flex items-center justify-center hover:bg-white"><span class="material-symbols-outlined text-sm">delete</span></button>
+</div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-h3 text-[18px] text-primary">Audit Cybersécurité Gouv</h4>
+<span class="material-symbols-outlined text-on-primary-container">drag_handle</span>
+</div>
+<p class="text-body-sm text-on-surface-variant line-clamp-2 mb-4">Vidéo explicative sur la méthodologie d'audit des infrastructures critiques d'état.</p>
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-1 bg-surface-container text-on-surface-variant text-[10px] rounded font-bold uppercase">Sécurité</span>
+<span class="px-2 py-1 bg-surface-container text-on-surface-variant text-[10px] rounded font-bold uppercase">GovTech</span>
+</div>
+</div>
+</div>
+<!-- Empty Upload Slot -->
+<div class="border-2 border-dashed border-outline-variant rounded-xl flex flex-col items-center justify-center p-8 text-center bg-surface-container-lowest hover:bg-surface-container-low transition-colors group cursor-pointer">
+<div class="w-16 h-16 bg-surface-container rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-3xl">cloud_upload</span>
+</div>
+<h4 class="font-h3 text-[16px] text-primary mb-1">Ajouter un nouveau projet</h4>
+<p class="text-body-sm text-on-surface-variant">JPG, PNG ou MP4. Max 50MB.</p>
+</div>
+</div>
+</div>
+<!-- Form Section: Detailed Description & Media -->
+<section class="bg-white rounded-xl border border-outline-variant security-shadow overflow-hidden">
+<div class="border-b border-slate-100 px-8 py-5 bg-surface-container-low">
+<h3 class="font-h3 text-[20px] text-primary">Détails du projet sélectionné</h3>
+</div>
+<div class="p-8 grid grid-cols-1 lg:grid-cols-3 gap-10">
+<div class="lg:col-span-2 space-y-6">
+<div class="space-y-2">
+<label class="font-label-md text-on-surface">Titre de la mission</label>
+<input class="w-full bg-white border border-outline-variant rounded-lg px-4 py-3 focus:ring-4 focus:ring-primary/5 focus:border-primary transition-all outline-none" type="text" value="Plateforme Core-Banking"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-on-surface">Description détaillée</label>
+<textarea class="w-full bg-white border border-outline-variant rounded-lg px-4 py-3 focus:ring-4 focus:ring-primary/5 focus:border-primary transition-all outline-none resize-none" rows="6">Dans le cadre d'une refonte majeure, j'ai accompagné le client sur la définition de la nouvelle architecture micro-services. 
+                                    
+Points clés :
+- Migration de 2M de comptes clients sans interruption.
+- Intégration de protocoles de sécurité de niveau bancaire.
+- Réduction du temps de traitement des batchs nocturnes de 4h à 45min.</textarea>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-2">
+<label class="font-label-md text-on-surface">Secteur</label>
+<select class="w-full bg-white border border-outline-variant rounded-lg px-4 py-3 focus:ring-4 focus:ring-primary/5 focus:border-primary outline-none">
+<option>Banque &amp; Finance</option>
+<option>Santé</option>
+<option>Logistique</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-on-surface">Durée</label>
+<input class="w-full bg-white border border-outline-variant rounded-lg px-4 py-3 focus:ring-4 focus:ring-primary/5 focus:border-primary outline-none" placeholder="ex: 6 mois" type="text"/>
+</div>
+</div>
+</div>
+<div class="space-y-6">
+<div class="space-y-4">
+<label class="font-label-md text-on-surface">Média principal</label>
+<div class="relative group aspect-square rounded-xl overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="clean close-up of computer screen showing complex financial data and charts" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAB1uKxQJ4le9MBdYknQCh0WCItmHDZXnbGm23BWTdYqP8G8kfw9B_5qmMGHE7AH9BEO60O7uz36_6KCmvFiEaV-OMWwfamw0M6mYWfMI4Kn3olWiC-mVlv7Ls5xqK383u__vMoROCbaM7CfqFQStSQhmYojJqXzN45NZIEauhb9YFwaUJWf1uWMWSfqgmoi7SWaPpqdZ5hQzThMoG5-ZaC99Mfh56LCXdupqABAz4_Q0sgdlkYBH5cZ2QPkns57iQGgcAEJRAyOGg"/>
+<div class="absolute inset-0 bg-primary/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+<button class="bg-white text-primary px-4 py-2 rounded-lg font-button text-sm shadow-lg">Remplacer</button>
+</div>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant text-xs">
+<span>Nom: core_banking_v2.png</span>
+<span>2.4 MB</span>
+</div>
+</div>
+<div class="bg-tertiary-container/10 p-4 rounded-xl border border-tertiary-container/20 flex gap-3">
+<span class="material-symbols-outlined text-on-tertiary-container">lock</span>
+<p class="text-body-sm text-on-tertiary-container">Ces informations seront affichées sur votre profil public une fois validées par la modération.</p>
+</div>
+<button class="w-full bg-primary text-on-primary py-3.5 rounded-lg font-button security-shadow flex items-center justify-center gap-2 hover:opacity-90">
+<span class="material-symbols-outlined">save</span>
+                                Enregistrer les modifications
+                            </button>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+<!-- Mobile Bottom Navigation Shell -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-white border-t border-slate-200 flex justify-around items-center h-16 z-50 px-2">
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-bold">Dashboard</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined">assignment</span>
+<span class="text-[10px] font-bold">Missions</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">folder_shared</span>
+<span class="text-[10px] font-bold border-b-2 border-primary">Portfolio</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined">payments</span>
+<span class="text-[10px] font-bold">Pay</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-bold">Profil</span>
+</button>
+</nav>
+</body></html>

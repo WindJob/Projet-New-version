@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed": "#0d1c2f",
+                    "on-secondary-fixed": "#002113",
+                    "inverse-on-surface": "#eff1f3",
+                    "on-background": "#191c1e",
+                    "surface-container-high": "#e6e8ea",
+                    "secondary": "#006c49",
+                    "secondary-fixed": "#6ffbbe",
+                    "surface-variant": "#e0e3e5",
+                    "on-secondary-container": "#00714d",
+                    "tertiary-fixed": "#d5e3fd",
+                    "surface-dim": "#d8dadc",
+                    "outline": "#76777d",
+                    "secondary-container": "#6cf8bb",
+                    "inverse-surface": "#2d3133",
+                    "primary-fixed": "#dae2fd",
+                    "inverse-primary": "#bec6e0",
+                    "tertiary-fixed-dim": "#b9c7e0",
+                    "primary-fixed-dim": "#bec6e0",
+                    "outline-variant": "#c6c6cd",
+                    "on-secondary-fixed-variant": "#005236",
+                    "tertiary": "#000000",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "surface-container": "#eceef0",
+                    "on-surface": "#191c1e",
+                    "error": "#ba1a1a",
+                    "tertiary-container": "#0d1c2f",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-container": "#76859b",
+                    "primary-container": "#131b2e",
+                    "on-error": "#ffffff",
+                    "surface-tint": "#565e74",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "surface": "#f7f9fb",
+                    "surface-container-low": "#f2f4f6",
+                    "surface-container-highest": "#e0e3e5",
+                    "on-tertiary-fixed-variant": "#3a485c",
+                    "secondary-fixed-dim": "#4edea3",
+                    "primary": "#000000",
+                    "surface-bright": "#f7f9fb",
+                    "on-surface-variant": "#45464d",
+                    "on-primary": "#ffffff",
+                    "on-primary-container": "#7c839b",
+                    "on-primary-fixed": "#131b2e",
+                    "background": "#f7f9fb"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-xs": "0.5rem",
+                    "stack-lg": "2rem",
+                    "gutter": "1.5rem",
+                    "stack-md": "1rem",
+                    "section-gap": "5rem",
+                    "margin-x": "2rem",
+                    "container-max": "1280px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "button": ["Inter"],
+                    "h2": ["Manrope"],
+                    "h1": ["Manrope"],
+                    "body-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "h3": ["Manrope"]
+            },
+            "fontSize": {
+                    "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.04em", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                    "button": ["16px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "h2": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "h1": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                    "h3": ["24px", {"lineHeight": "1.3", "letterSpacing": "0", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .security-shadow {
+            box-shadow: 0 10px 30px -10px rgba(13, 28, 47, 0.08);
+        }
+        .tonal-layer-1 { border: 1px solid #E2E8F0; }
+        .active-ring { outline: 3px solid rgba(0, 0, 0, 0.1); }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased min-h-screen">
+<nav class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md fixed top-0 w-full z-50 border-b border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex justify-between items-center w-full px-6 h-16">
+<div class="flex items-center gap-8">
+<span class="text-xl font-black tracking-tighter text-slate-900 dark:text-white">ElitePro</span>
+<div class="hidden md:flex items-center gap-6">
+<a class="font-manrope text-sm font-semibold tracking-tight text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors duration-200" href="#">Explorer</a>
+<a class="font-manrope text-sm font-semibold tracking-tight text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors duration-200" href="#">Prestations</a>
+<a class="font-manrope text-sm font-semibold tracking-tight text-slate-900 dark:text-white border-b-2 border-slate-900 dark:border-slate-100 pb-1" href="#">Devenir Partenaire</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="font-manrope text-sm font-semibold tracking-tight text-slate-500">FR/EN</span>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-900 cursor-pointer active:scale-95 transition-transform">notifications</span>
+<span class="material-symbols-outlined text-slate-900 cursor-pointer active:scale-95 transition-transform">chat_bubble</span>
+<span class="material-symbols-outlined text-slate-900 cursor-pointer active:scale-95 transition-transform">account_circle</span>
+</div>
+</div>
+</div>
+</nav>
+<div class="flex pt-16 h-screen">
+<aside class="hidden md:flex flex-col h-full w-64 border-r border-slate-200 bg-slate-50 p-4 gap-2">
+<div class="mb-6 px-3">
+<h2 class="font-manrope text-sm font-bold text-slate-900">Espace Professionnel</h2>
+<p class="text-[11px] text-slate-500">Membre Vérifié</p>
+</div>
+<a class="flex items-center gap-3 text-slate-500 px-3 py-2.5 hover:bg-slate-200 transition-all font-manrope text-[13px] font-medium translate-x-1 duration-300" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Tableau de bord</span>
+</a>
+<a class="flex items-center gap-3 bg-white text-slate-900 rounded-lg shadow-sm px-3 py-2.5 font-bold font-manrope text-[13px]" href="#">
+<span class="material-symbols-outlined">work</span>
+<span>Mes Missions</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 px-3 py-2.5 hover:bg-slate-200 transition-all font-manrope text-[13px] font-medium" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span>Paiements</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 px-3 py-2.5 hover:bg-slate-200 transition-all font-manrope text-[13px] font-medium" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span>Messagerie AI</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 px-3 py-2.5 hover:bg-slate-200 transition-all font-manrope text-[13px] font-medium" href="#">
+<span class="material-symbols-outlined">monitoring</span>
+<span>Analytics</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 px-3 py-2.5 hover:bg-slate-200 transition-all font-manrope text-[13px] font-medium" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Paramètres</span>
+</a>
+<div class="mt-auto pt-6 border-t border-slate-200 flex flex-col gap-2">
+<button class="w-full bg-slate-900 text-white py-2 rounded-lg text-xs font-bold active:scale-95 transition-all">Besoin d'aide ?</button>
+<a class="flex items-center gap-3 text-error px-3 py-2.5 font-manrope text-[13px] font-medium" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span>Déconnexion</span>
+</a>
+</div>
+</aside>
+<main class="flex-1 overflow-y-auto bg-background p-8 md:p-12">
+<div class="max-w-6xl mx-auto">
+<header class="mb-12 text-center md:text-left">
+<h1 class="font-h1 text-h1 text-primary mb-4">Boostez votre visibilité</h1>
+<p class="text-body-lg text-on-surface-variant max-w-2xl">Choisissez le forfait qui correspond le mieux à vos objectifs de croissance. Devenez un leader dans votre domaine avec ElitePro.</p>
+</header>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+<div class="bg-white p-8 rounded-xl tonal-layer-1 security-shadow flex flex-col transition-all hover:-translate-y-1">
+<div class="mb-6">
+<span class="text-label-sm font-label-sm bg-surface-container px-3 py-1 rounded-full text-slate-700">Standard</span>
+<div class="mt-4">
+<span class="text-4xl font-extrabold text-primary">0 FCFA</span>
+<span class="text-slate-500 text-sm">/mois</span>
+</div>
+</div>
+<ul class="space-y-4 mb-8 flex-1">
+<li class="flex items-center gap-3 text-body-sm">
+<span class="material-symbols-outlined text-secondary text-lg">check_circle</span>
+<span>Profil professionnel de base</span>
+</li>
+<li class="flex items-center gap-3 text-body-sm">
+<span class="material-symbols-outlined text-secondary text-lg">check_circle</span>
+<span>Réception de missions standard</span>
+</li>
+<li class="flex items-center gap-3 text-body-sm text-slate-400">
+<span class="material-symbols-outlined text-lg">cancel</span>
+<span>Badge "Vérifié"</span>
+</li>
+</ul>
+<button class="w-full py-3 px-6 rounded-lg font-button text-button border border-slate-200 text-slate-900 hover:bg-slate-50 transition-colors">Plan Actuel</button>
+</div>
+<div class="bg-white p-8 rounded-xl border-2 border-primary-container security-shadow flex flex-col transition-all hover:-translate-y-1 relative transform scale-105 z-10">
+<div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-secondary text-white px-4 py-1 rounded-full text-xs font-bold tracking-wider uppercase">Plus Populaire</div>
+<div class="mb-6">
+<span class="text-label-sm font-label-sm bg-secondary-container px-3 py-1 rounded-full text-on-secondary-container">Premium</span>
+<div class="mt-4">
+<span class="text-4xl font-extrabold text-primary">15 000 FCFA</span>
+<span class="text-slate-500 text-sm">/mois</span>
+</div>
+</div>
+<ul class="space-y-4 mb-8 flex-1">
+<li class="flex items-center gap-3 text-body-sm">
+<span class="material-symbols-outlined text-secondary text-lg" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>Priorité sur les missions</span>
+</li>
+<li class="flex items-center gap-3 text-body-sm">
+<span class="material-symbols-outlined text-secondary text-lg" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>Badge "Membre Vérifié"</span>
+</li>
+<li class="flex items-center gap-3 text-body-sm">
+<span class="material-symbols-outlined text-secondary text-lg" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>Support dédié 24/7</span>
+</li>
+<li class="flex items-center gap-3 text-body-sm">
+<span class="material-symbols-outlined text-secondary text-lg" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>Statistiques avancées</span>
+</li>
+</ul>
+<button class="w-full py-3 px-6 rounded-lg font-button text-button bg-primary text-white hover:opacity-90 transition-opacity shadow-lg">Sélectionner</button>
+</div>
+<div class="bg-primary-container p-8 rounded-xl security-shadow flex flex-col transition-all hover:-translate-y-1 text-white">
+<div class="mb-6">
+<span class="text-label-sm font-label-sm bg-white/10 px-3 py-1 rounded-full text-white/80">Elite</span>
+<div class="mt-4">
+<span class="text-4xl font-extrabold text-white">45 000 FCFA</span>
+<span class="text-white/60 text-sm">/mois</span>
+</div>
+</div>
+<ul class="space-y-4 mb-8 flex-1">
+<li class="flex items-center gap-3 text-body-sm">
+<span class="material-symbols-outlined text-secondary-fixed text-lg" style="font-variation-settings: 'FILL' 1;">stars</span>
+<span>Visibilité Top 3 des recherches</span>
+</li>
+<li class="flex items-center gap-3 text-body-sm">
+<span class="material-symbols-outlined text-secondary-fixed text-lg" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>Assistant de gestion dédié</span>
+</li>
+<li class="flex items-center gap-3 text-body-sm">
+<span class="material-symbols-outlined text-secondary-fixed text-lg" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>Frais de commission réduits (-50%)</span>
+</li>
+<li class="flex items-center gap-3 text-body-sm">
+<span class="material-symbols-outlined text-secondary-fixed text-lg" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>Accès exclusif aux événements VIP</span>
+</li>
+</ul>
+<button class="w-full py-3 px-6 rounded-lg font-button text-button bg-white text-primary-container hover:bg-slate-100 transition-colors">Devenir Elite</button>
+</div>
+</div>
+<div class="bg-surface-container-low p-8 rounded-xl border border-slate-200 mb-12">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary">security</span>
+<h3 class="font-h3 text-h3 text-primary">Méthodes de paiement sécurisées</h3>
+</div>
+<p class="text-body-sm text-on-surface-variant mb-8">Nous acceptons les paiements via les réseaux mobiles locaux et par virement bancaire pour votre confort.</p>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="bg-white p-6 rounded-lg border border-slate-200 flex flex-col items-center justify-center gap-4 transition-all hover:border-primary cursor-pointer active-ring">
+<div class="w-16 h-16 bg-orange-500 rounded-lg flex items-center justify-center overflow-hidden">
+<div class="w-full h-full bg-orange-500" data-alt="Orange Money logo featuring professional orange color palette and modern payment icon in minimalist style"></div>
+</div>
+<span class="font-bold text-slate-800">Orange Money</span>
+</div>
+<div class="bg-white p-6 rounded-lg border border-slate-200 flex flex-col items-center justify-center gap-4 transition-all hover:border-primary cursor-pointer">
+<div class="w-16 h-16 bg-yellow-400 rounded-lg flex items-center justify-center overflow-hidden">
+<div class="w-full h-full bg-yellow-400" data-alt="MTN Mobile Money logo using vibrant yellow and blue brand colors for corporate mobile financial services"></div>
+</div>
+<span class="font-bold text-slate-800">MTN Mobile Money</span>
+</div>
+<div class="bg-white p-6 rounded-lg border border-slate-200 flex flex-col items-center justify-center gap-4 transition-all hover:border-primary cursor-pointer">
+<div class="w-16 h-16 bg-slate-100 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-slate-600">account_balance</span>
+</div>
+<span class="font-bold text-slate-800">Virement Bancaire</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between p-6 bg-blue-50 border border-blue-100 rounded-lg">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-blue-600" style="font-variation-settings: 'FILL' 1;">info</span>
+<div>
+<p class="font-semibold text-blue-900 text-sm">Garantie de satisfaction</p>
+<p class="text-blue-700 text-xs">Annulez votre abonnement à tout moment sans frais cachés.</p>
+</div>
+</div>
+<button class="text-blue-600 font-bold text-sm hover:underline">En savoir plus</button>
+</div>
+</div>
+</main>
+</div>
+</body></html>

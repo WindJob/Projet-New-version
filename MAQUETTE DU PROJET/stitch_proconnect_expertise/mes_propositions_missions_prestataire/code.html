@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Suivi des Propositions - EliteConnect</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-fixed": "#0d1c2f",
+                    "inverse-surface": "#2d3133",
+                    "surface-tint": "#565e74",
+                    "primary-fixed-dim": "#bec6e0",
+                    "on-tertiary": "#ffffff",
+                    "surface-dim": "#d8dadc",
+                    "secondary-container": "#6cf8bb",
+                    "on-secondary-container": "#00714d",
+                    "primary-container": "#0F172A",
+                    "surface-variant": "#e0e3e5",
+                    "on-background": "#191c1e",
+                    "tertiary-fixed": "#d5e3fd",
+                    "on-primary-container": "#7c839b",
+                    "inverse-primary": "#bec6e0",
+                    "tertiary-container": "#0d1c2f",
+                    "secondary": "#006c49",
+                    "tertiary-fixed-dim": "#b9c7e0",
+                    "on-tertiary-fixed-variant": "#3a485c",
+                    "surface": "#f7f9fb",
+                    "secondary-fixed-dim": "#4edea3",
+                    "on-error": "#ffffff",
+                    "inverse-on-surface": "#eff1f3",
+                    "on-secondary-fixed-variant": "#005236",
+                    "on-primary-fixed": "#131b2e",
+                    "secondary-fixed": "#6ffbbe",
+                    "on-surface": "#191c1e",
+                    "surface-container-highest": "#e0e3e5",
+                    "tertiary": "#000000",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "surface-container-low": "#f2f4f6",
+                    "on-surface-variant": "#45464d",
+                    "on-error-container": "#93000a",
+                    "surface-bright": "#f7f9fb",
+                    "error": "#ba1a1a",
+                    "outline": "#76777d",
+                    "on-secondary-fixed": "#002113",
+                    "surface-container": "#eceef0",
+                    "on-tertiary-container": "#76859b",
+                    "surface-container-high": "#e6e8ea",
+                    "primary-fixed": "#dae2fd",
+                    "on-primary": "#ffffff",
+                    "primary": "#0F172A",
+                    "background": "#f7f9fb",
+                    "error-container": "#ffdad6",
+                    "outline-variant": "#c6c6cd"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.5rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-md": "1rem",
+                    "section-gap": "5rem",
+                    "margin-x": "2rem",
+                    "gutter": "1.5rem",
+                    "stack-lg": "2rem",
+                    "stack-xs": "0.5rem",
+                    "container-max": "1280px"
+            },
+            "fontFamily": {
+                    "h1": ["Manrope"],
+                    "button": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "h3": ["Manrope"],
+                    "h2": ["Manrope"],
+                    "label-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "body-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "h1": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "button": ["16px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                    "h3": ["24px", {"lineHeight": "1.3", "letterSpacing": "0", "fontWeight": "600"}],
+                    "h2": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.04em", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .security-shadow {
+            box-shadow: 0 10px 30px -5px rgba(19, 27, 46, 0.06), 0 4px 6px -2px rgba(19, 27, 46, 0.04);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface antialiased">
+<!-- TopAppBar Shell -->
+<header class="fixed top-0 left-0 w-full flex justify-between items-center px-6 h-16 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md text-slate-900 dark:text-slate-100 font-manrope text-sm font-semibold tracking-tight docked full-width top-0 border-b z-40 border-slate-200 dark:border-slate-800 shadow-sm shadow-slate-200/50 dark:shadow-none">
+<div class="flex items-center gap-8">
+<span class="text-xl font-extrabold text-slate-900 dark:text-slate-50 tracking-tighter">EliteConnect</span>
+<div class="hidden md:flex gap-4">
+<a class="text-slate-900 dark:text-slate-50 border-b-2 border-slate-900 dark:border-slate-50 pb-1 hover:text-slate-900 dark:hover:text-slate-50 transition-colors" href="#">FR</a>
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-slate-900 dark:hover:text-slate-50 transition-colors" href="#">EN</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative flex items-center bg-surface-container-low px-3 py-1.5 rounded-lg border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant text-lg">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm ml-2 w-48" placeholder="Rechercher une offre..." type="text"/>
+</div>
+<button class="material-symbols-outlined p-2 rounded-full hover:bg-surface-container transition-colors">notifications</button>
+<button class="material-symbols-outlined p-2 rounded-full hover:bg-surface-container transition-colors">help</button>
+<button class="material-symbols-outlined p-2 rounded-full hover:bg-surface-container transition-colors">settings</button>
+<div class="h-8 w-8 rounded-full overflow-hidden bg-surface-container-highest">
+<img alt="portrait of professional consultant" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOk9ktSBLH7Z6Iy5oASeRhuOZmZe6EN9sI9RQ3LyB8UfTE1L8feToT7m6dT1ZwL89YS9CsTOATqEHDftAFQ-DEBUgAY4fLe37Kteu6YRr644jTmq4HXET0L1Y48bWB2WFUdCfmaxZcX40VsGATsCTxziiu_B5_DLfMXuZXOq83VrC_39SBdp6DyP1ePlXtxpFLew0A1dwP6nYu8AjNIOD_-9Voj12icglho7o5ALzcxyjsoG3IGiE8LwlVA6tZrL_PxzHlVCx3fEY"/>
+</div>
+</div>
+</header>
+<!-- Sidebar Shell -->
+<aside class="hidden md:flex flex-col h-screen w-64 border-r left-0 top-0 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-manrope text-sm antialiased docked h-screen w-64 border-r left-0 top-0 border-slate-200 dark:border-slate-800 flat no shadows fixed z-30 pt-16">
+<div class="flex flex-col h-full p-4 space-y-2">
+<div class="mb-6 px-2 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">business_center</span>
+</div>
+<div>
+<p class="text-lg font-black text-slate-900 dark:text-slate-100">Service Platform</p>
+<p class="text-xs text-on-surface-variant opacity-70">Enterprise Portal</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900/50 rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                    Tableau de bord
+                </a>
+<a class="flex items-center gap-3 px-3 py-2.5 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-50 shadow-sm border border-slate-200 dark:border-slate-800 rounded-lg font-bold transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">assignment</span>
+                    Suivi des propositions
+                </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900/50 rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">task_alt</span>
+                    Missions acceptées
+                </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900/50 rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">payments</span>
+                    Paiements &amp; Revenus
+                </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900/50 rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+                    Visibilité
+                </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900/50 rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">folder_shared</span>
+                    Portfolio
+                </a>
+</nav>
+<div class="pt-4 border-t border-slate-200 dark:border-slate-800">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:text-error transition-all duration-200" href="#">
+<span class="material-symbols-outlined">logout</span>
+                    Déconnexion
+                </a>
+</div>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="md:ml-64 pt-24 px-6 pb-12 min-h-screen">
+<div class="max-w-6xl mx-auto">
+<!-- Header Section -->
+<div class="mb-10">
+<nav class="flex text-sm text-on-surface-variant mb-4 gap-2">
+<span class="hover:underline cursor-pointer">Tableau de bord</span>
+<span>/</span>
+<span class="text-primary font-semibold">Suivi de mes propositions</span>
+</nav>
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<h1 class="font-h1 text-h1 text-on-surface mb-2">Mes propositions</h1>
+<p class="font-body-lg text-on-surface-variant max-w-2xl">
+                            En tant que prestataire, suivez l'état de vos offres envoyées et préparez-vous à réaliser vos missions acceptées.
+                        </p>
+</div>
+<div class="flex gap-3">
+<div class="bg-surface-container-lowest security-shadow px-6 py-3 rounded-xl border border-outline-variant flex flex-col items-center">
+<span class="text-label-sm uppercase tracking-widest text-on-surface-variant mb-1">Taux de succès</span>
+<span class="font-h3 text-h3 text-secondary">74%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- KPI Ribbon: Taux de succès et Revenus -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+<div class="bg-white p-5 rounded-xl border border-outline-variant security-shadow flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container flex items-center justify-center rounded-lg">
+<span class="material-symbols-outlined text-slate-700">send</span>
+</div>
+<div>
+<p class="text-label-sm text-on-surface-variant">Total envoyées</p>
+<p class="font-h3 text-h3">24</p>
+</div>
+</div>
+<div class="bg-white p-5 rounded-xl border border-outline-variant security-shadow flex items-center gap-4">
+<div class="w-12 h-12 bg-secondary-container/20 flex items-center justify-center rounded-lg">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">monetization_on</span>
+</div>
+<div>
+<p class="text-label-sm text-on-surface-variant">Revenus générés</p>
+<p class="font-h3 text-h3 text-secondary">48 200 €</p>
+</div>
+</div>
+<div class="bg-white p-5 rounded-xl border border-outline-variant security-shadow flex items-center gap-4">
+<div class="w-12 h-12 bg-primary-fixed/30 flex items-center justify-center rounded-lg">
+<span class="material-symbols-outlined text-on-primary-fixed-variant">pending_actions</span>
+</div>
+<div>
+<p class="text-label-sm text-on-surface-variant">Revenus en attente</p>
+<p class="font-h3 text-h3">12 450 €</p>
+</div>
+</div>
+<div class="bg-white p-5 rounded-xl border border-outline-variant security-shadow flex items-center gap-4">
+<div class="w-12 h-12 bg-error-container/20 flex items-center justify-center rounded-lg">
+<span class="material-symbols-outlined text-error">cancel</span>
+</div>
+<div>
+<p class="text-label-sm text-on-surface-variant">Refusées</p>
+<p class="font-h3 text-h3 text-error">4</p>
+</div>
+</div>
+</div>
+<!-- Main Content Area -->
+<div class="grid grid-cols-12 gap-8">
+<!-- Filters and List (Left 8 cols) -->
+<div class="col-span-12 lg:col-span-8 space-y-6">
+<div class="flex items-center justify-between mb-2">
+<h3 class="font-h3 text-h3">Dernières propositions envoyées</h3>
+<div class="flex gap-2">
+<button class="bg-surface-container-high px-4 py-2 rounded-lg text-label-md hover:bg-outline-variant transition-colors">Tous les statuts</button>
+<button class="bg-white border border-outline-variant px-4 py-2 rounded-lg text-label-md hover:bg-surface-container transition-colors">Date récente</button>
+</div>
+</div>
+<!-- Proposal Card 1: Accepted (Mission to realize) -->
+<div class="bg-white rounded-xl border border-outline-variant security-shadow overflow-hidden group hover:border-secondary transition-all">
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div class="flex gap-4">
+<div class="w-12 h-12 rounded-lg overflow-hidden shrink-0 border border-outline-variant">
+<img alt="corporate office" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZVjYOTf91VyKfW6sm7J7xMsyFwkrRHbk5GvWV_SZvhgQtwP-V1P2j7hWyv9K06OBIHrRuB6tARI1NwYRfFcQudyo9JspwpZq0kptmZhahd6lfsnsi7cB-bzFGyVGYxu2Gmc-GCpJLDpoJT__7ZUTn6go-OL9ILDIgp2ZymYH4a8tzPTRzFWEvnqEFDo5pXBzRNzC7D11j_YOl4hnJqzRUPL-hFYwTxBF1gdC2o0jaQVLzvltWaoB8nkWJSqTPiRGAfgGfO9QD9BY"/>
+</div>
+<div>
+<h4 class="font-bold text-lg text-primary leading-tight">Architecture Cloud Haute Performance</h4>
+<p class="text-sm text-on-surface-variant">TechNova Global Solutions • Paris, FR</p>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="bg-secondary/10 text-secondary px-3 py-1 rounded-full text-label-sm font-bold flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 bg-secondary rounded-full"></span>
+                                        Acceptée - À réaliser
+                                    </span>
+<span class="text-xs text-on-surface-variant mt-2 italic">Il y a 2 heures</span>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-4 py-4 border-y border-outline-variant mb-4">
+<div>
+<p class="text-label-sm text-on-surface-variant uppercase tracking-tighter">Votre offre</p>
+<p class="font-bold text-primary">12 450,00 €</p>
+</div>
+<div>
+<p class="text-label-sm text-on-surface-variant uppercase tracking-tighter">Durée</p>
+<p class="font-bold text-primary">3 Mois</p>
+</div>
+<div>
+<p class="text-label-sm text-on-surface-variant uppercase tracking-tighter">Démarrage</p>
+<p class="font-bold text-primary">15 Mai 2024</p>
+</div>
+</div>
+<div class="flex justify-between items-center">
+<p class="text-sm text-on-surface-variant">Cette proposition est devenue une mission. Préparez le lancement de la prestation.</p>
+<button class="flex items-center gap-2 text-secondary font-semibold hover:underline group">
+                                    Réaliser la mission
+                                    <span class="material-symbols-outlined text-lg group-hover:translate-x-1 transition-transform">rocket_launch</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Proposal Card 2: Pending -->
+<div class="bg-white rounded-xl border border-outline-variant security-shadow overflow-hidden group hover:border-on-primary-fixed-variant transition-all">
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div class="flex gap-4">
+<div class="w-12 h-12 rounded-lg overflow-hidden shrink-0 border border-outline-variant">
+<img alt="modern skyscraper" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWUUVClKBUPjBsfAWaZdIhYQ5CzLbZbgvlhvQKWHcMwLJ6-miGHVwHN9143i9zTbL48WUd2t34Sh72rnWQK34uC_M-QSWMlXBdnAWQf-aYFx0avODbgTH2ZhMKQQgv81yO3CqKIeW8Jv5TYzjRqNEE3ICrLI-Rv21phaSswbQv-SVBWU5_6_jJMhqd-fmr2PRT_evrm_FYCnBLKPtZpGgY6xkyYJY6HdfiQolV6_YhCR1PitGlCQ4kjawWhsu8iBFM5jxxns4Jxd0"/>
+</div>
+<div>
+<h4 class="font-bold text-lg text-primary leading-tight">Optimisation SEO &amp; Stratégie Content</h4>
+<p class="text-sm text-on-surface-variant">LuxStay Properties • Remote / Lyon</p>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="bg-surface-container-high text-on-surface-variant px-3 py-1 rounded-full text-label-sm font-bold flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 bg-on-surface-variant rounded-full"></span>
+                                        En attente de retour
+                                    </span>
+<span class="text-xs text-on-surface-variant mt-2 italic">Envoyée hier à 14:30</span>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-4 py-4 border-y border-outline-variant mb-4">
+<div>
+<p class="text-label-sm text-on-surface-variant uppercase tracking-tighter">Votre offre</p>
+<p class="font-bold text-primary">4 800,00 €</p>
+</div>
+<div>
+<p class="text-label-sm text-on-surface-variant uppercase tracking-tighter">Engagement</p>
+<p class="font-bold text-primary">6 Semaines</p>
+</div>
+<div>
+<p class="text-label-sm text-on-surface-variant uppercase tracking-tighter">Expertise</p>
+<p class="font-bold text-primary">Marketing</p>
+</div>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2 text-on-surface-variant text-sm">
+<span class="material-symbols-outlined text-base">visibility_off</span>
+                                    Le client n'a pas encore pris connaissance de votre offre.
+                                </div>
+<button class="bg-surface-container-lowest border border-outline-variant px-4 py-2 rounded-lg text-label-md hover:bg-primary-container hover:text-white transition-all">Ajuster la proposition</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Contextual Sidebar -->
+<div class="col-span-12 lg:col-span-4 space-y-8">
+<!-- Performance Insights -->
+<div class="bg-primary-container text-on-primary-container p-6 rounded-2xl security-shadow border border-slate-800">
+<div class="flex items-center gap-3 mb-6">
+<div class="bg-secondary/20 p-2 rounded-lg">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">insights</span>
+</div>
+<h4 class="font-h3 text-h3 text-white">Performances</h4>
+</div>
+<ul class="space-y-4">
+<li class="flex gap-3">
+<span class="material-symbols-outlined text-secondary text-xl">trending_up</span>
+<p class="text-sm leading-relaxed text-slate-300">Votre profil attire <span class="text-white font-bold">145 vues</span> cette semaine (+12%).</p>
+</li>
+<li class="flex gap-3">
+<span class="material-symbols-outlined text-secondary text-xl">verified</span>
+<p class="text-sm leading-relaxed text-slate-300">Le statut "Expert" augmente votre taux d'acceptation de <span class="text-white font-bold">45%</span>.</p>
+</li>
+<li class="flex gap-3">
+<span class="material-symbols-outlined text-secondary text-xl">lightbulb</span>
+<p class="text-sm leading-relaxed text-slate-300">Relancer vos propositions en attente après <span class="text-white font-bold">48h</span> booste la conversion.</p>
+</li>
+</ul>
+<button class="w-full mt-8 bg-white/10 hover:bg-white/20 text-white font-button py-3 rounded-lg border border-white/20 transition-all">Optimiser mes offres</button>
+</div>
+<!-- Security Banner -->
+<div class="bg-surface-container-low border border-outline-variant p-6 rounded-xl">
+<div class="flex items-center gap-2 mb-3 text-secondary">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">security</span>
+<span class="font-bold text-sm tracking-wide uppercase">Garantie Prestataire</span>
+</div>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+                            EliteConnect sécurise vos paiements. Les fonds sont séquestrés dès l'acceptation de la proposition et libérés selon l'avancement de la mission.
+                        </p>
+<a class="inline-block mt-3 text-primary text-sm font-semibold hover:underline" href="#">En savoir plus</a>
+</div>
+<!-- Activity Timeline -->
+<div class="bg-white border border-outline-variant p-6 rounded-xl security-shadow">
+<h4 class="font-bold text-on-surface mb-4">Activités récentes</h4>
+<div class="space-y-6 relative before:absolute before:left-2 before:top-2 before:bottom-2 before:w-px before:bg-outline-variant">
+<div class="relative pl-8">
+<div class="absolute left-0 top-1 w-4 h-4 rounded-full bg-secondary border-4 border-white shadow-sm"></div>
+<p class="text-sm font-bold">Offre acceptée</p>
+<p class="text-xs text-on-surface-variant">Commencez la réalisation • TechNova</p>
+<p class="text-[10px] text-on-surface-variant mt-1 opacity-60">Il y a 2h</p>
+</div>
+<div class="relative pl-8">
+<div class="absolute left-0 top-1 w-4 h-4 rounded-full bg-slate-300 border-4 border-white shadow-sm"></div>
+<p class="text-sm font-bold">Proposition envoyée</p>
+<p class="text-xs text-on-surface-variant">SEO &amp; Content • LuxStay</p>
+<p class="text-[10px] text-on-surface-variant mt-1 opacity-60">Hier, 14:30</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-white/95 backdrop-blur-md border-t border-outline-variant flex justify-around items-center h-16 z-50">
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px]">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">assignment</span>
+<span class="text-[10px] font-bold">Propositions</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">task_alt</span>
+<span class="text-[10px]">Réalisation</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px]">Profil</span>
+</button>
+</nav>
+</body></html>

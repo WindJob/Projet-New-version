@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-container": "#76859b",
+                    "on-primary-container": "#7c839b",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed": "#131b2e",
+                    "primary-container": "#131b2e",
+                    "inverse-surface": "#2d3133",
+                    "on-secondary-container": "#00714d",
+                    "surface-variant": "#e0e3e5",
+                    "surface-container-highest": "#e0e3e5",
+                    "on-surface-variant": "#45464d",
+                    "inverse-primary": "#bec6e0",
+                    "surface": "#f7f9fb",
+                    "surface-bright": "#f7f9fb",
+                    "primary": "#000000",
+                    "primary-fixed": "#dae2fd",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed": "#d5e3fd",
+                    "on-surface": "#191c1e",
+                    "outline-variant": "#c6c6cd",
+                    "on-tertiary-fixed": "#0d1c2f",
+                    "surface-dim": "#d8dadc",
+                    "tertiary-container": "#0d1c2f",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "surface-container-low": "#f2f4f6",
+                    "secondary": "#006c49",
+                    "on-tertiary-fixed-variant": "#3a485c",
+                    "on-secondary-fixed-variant": "#005236",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "surface-container": "#eceef0",
+                    "inverse-on-surface": "#eff1f3",
+                    "on-background": "#191c1e",
+                    "error-container": "#ffdad6",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-high": "#e6e8ea",
+                    "tertiary": "#000000",
+                    "outline": "#76777d",
+                    "on-secondary-fixed": "#002113",
+                    "tertiary-fixed-dim": "#b9c7e0",
+                    "secondary-fixed-dim": "#4edea3",
+                    "on-error-container": "#93000a",
+                    "surface-tint": "#565e74",
+                    "primary-fixed-dim": "#bec6e0",
+                    "secondary-fixed": "#6ffbbe",
+                    "background": "#f7f9fb",
+                    "secondary-container": "#6cf8bb",
+                    "on-error": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "section-gap": "5rem",
+                    "gutter": "1.5rem",
+                    "container-max": "1280px",
+                    "stack-md": "1rem",
+                    "margin-x": "2rem",
+                    "stack-xs": "0.5rem",
+                    "stack-lg": "2rem"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "button": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "h3": ["Manrope"],
+                    "h2": ["Manrope"],
+                    "body-sm": ["Inter"],
+                    "h1": ["Manrope"]
+            },
+            "fontSize": {
+                    "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                    "button": ["16px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.04em", "fontWeight": "500"}],
+                    "h3": ["24px", {"lineHeight": "1.3", "letterSpacing": "0", "fontWeight": "600"}],
+                    "h2": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                    "h1": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .map-gradient-overlay {
+            background: linear-gradient(to right, rgba(247, 249, 251, 1) 0%, rgba(247, 249, 251, 0) 10%);
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface antialiased overflow-hidden h-screen flex">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full flex flex-col p-4 z-40 bg-slate-50 dark:bg-slate-950 h-screen w-64 border-r border-slate-200 dark:border-slate-800 font-manrope text-sm flat no shadows">
+<div class="mb-8 px-4">
+<h1 class="text-lg font-black text-slate-900 dark:text-white">ProLink Service</h1>
+<p class="text-[10px] text-on-secondary-container font-bold uppercase tracking-widest mt-1">Espace Professionnel</p>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Tableau de bord</span>
+</a>
+<a class="flex items-center gap-3 bg-slate-200 dark:bg-slate-800 text-slate-900 dark:text-white rounded-lg px-4 py-2 font-bold transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="location_on">location_on</span>
+<span>Géolocalisation</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="work">work</span>
+<span>Missions</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+<span>Vérification Documents</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span>Paiements MTN/Orange</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Paramètres</span>
+</a>
+</nav>
+<div class="mt-auto space-y-4 pt-4 border-t border-slate-200 dark:border-slate-800">
+<div class="bg-primary-container p-4 rounded-xl text-white">
+<p class="text-xs font-bold mb-2">Statut: Vérifié</p>
+<button class="w-full bg-secondary py-2 rounded-lg text-xs font-bold hover:opacity-90 transition-opacity">Passer en Premium</button>
+</div>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span>Aide &amp; Support</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Déconnexion</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 ml-64 flex flex-col relative h-full">
+<!-- TopAppBar -->
+<header class="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-manrope text-sm font-medium docked full-width top-0 border-b border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-none flex justify-between items-center w-full px-6 py-3 max-w-full z-30">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-3 bg-surface-container-low px-4 py-2 rounded-full border border-outline-variant w-96">
+<span class="material-symbols-outlined text-outline" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-full outline-none" placeholder="Rechercher une expertise d'urgence..." type="text"/>
+</div>
+<nav class="hidden lg:flex items-center gap-4">
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-50 transition-colors" href="#">Expertises</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-50 transition-colors" href="#">Vérification AI</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-50 transition-colors" href="#">Aide</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-slate-500 cursor-pointer hover:text-slate-900 transition-colors">FR / EN</span>
+<button class="bg-primary text-white px-5 py-2 rounded-lg font-button scale-95 active:opacity-80 transition-all">Connexion</button>
+</div>
+</header>
+<!-- Search & Filter Bar (Floaters) -->
+<div class="absolute top-20 left-6 z-20 flex gap-3">
+<div class="bg-white/90 backdrop-blur-md p-2 rounded-xl shadow-lg border border-slate-200 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="filter_list">filter_list</span>
+<select class="bg-transparent border-none text-label-md focus:ring-0 cursor-pointer">
+<option>Type de service</option>
+<option>Plomberie</option>
+<option>Électricité</option>
+<option>Serrurerie</option>
+</select>
+<div class="h-6 w-px bg-slate-200 mx-1"></div>
+<select class="bg-transparent border-none text-label-md focus:ring-0 cursor-pointer">
+<option>Distance: 5km</option>
+<option>Distance: 10km</option>
+<option>Distance: 20km</option>
+</select>
+</div>
+<div class="bg-error text-white px-4 py-2 rounded-xl shadow-lg flex items-center gap-2 animate-pulse">
+<span class="material-symbols-outlined" data-icon="bolt" data-weight="fill" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="font-label-md">MODE URGENCE ACTIF</span>
+</div>
+</div>
+<!-- Content Split Layout -->
+<div class="flex flex-1 overflow-hidden">
+<!-- List Sidebar -->
+<section class="w-[450px] bg-white h-full border-r border-slate-200 flex flex-col z-10 shadow-xl overflow-y-auto hide-scrollbar">
+<div class="p-6 border-b border-slate-100">
+<h2 class="font-h3 text-h3 mb-1">Prestataires à proximité</h2>
+<p class="text-body-sm text-outline">12 experts disponibles immédiatement</p>
+</div>
+<div class="p-4 space-y-4">
+<!-- Urgent Card 1 -->
+<div class="p-4 rounded-xl border border-slate-200 hover:border-primary transition-all group bg-white shadow-sm">
+<div class="flex gap-4">
+<div class="relative">
+<img alt="Professional portrait" class="w-16 h-16 rounded-lg object-cover" data-alt="Close-up professional headshot of a reliable male technician in a clean blue uniform, friendly smile, urban office background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDABIHUe1Zdi7HgJc9URVZH_ILGr2-K8XBN94tlBaKfcTpWsWNmglkhlYqQfU7O6J0XzlN_oVpbxkj4US_raDgks1vbkoTziwPhenlMFPMY76rmk47CVAu58nAkDz2Rc1_loOPbXkHD88ODH1w4wWdx9B-ziGcrHHt6VyC_YFjENCkp7q-h3bfYo0a-Lw7iUeln3Ko9hwXHeqG04siCTuMlaDUkpBH5VmvMIz-1Y5VsbXYpCI09ZFziM-bkhvNCZW9gdlfQHMlYTNs"/>
+<span class="absolute -bottom-1 -right-1 bg-secondary text-white p-1 rounded-full text-[10px] border-2 border-white">
+<span class="material-symbols-outlined !text-[12px]" data-icon="verified" data-weight="fill" style="font-variation-settings: 'FILL' 1;">verified</span>
+</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-label-md text-slate-900">Jean-Pierre K.</h4>
+<p class="text-label-sm text-outline">Électricien Industriel</p>
+</div>
+<span class="bg-error-container text-on-error-container px-2 py-1 rounded text-[10px] font-bold tracking-tight">URGENCE</span>
+</div>
+<div class="flex items-center gap-2 mt-2">
+<span class="material-symbols-outlined text-amber-500 !text-[16px]" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-label-sm font-bold">4.9</span>
+<span class="text-label-sm text-outline">(128 avis)</span>
+<span class="text-label-sm text-secondary font-bold ml-auto">Dispo: 15 min</span>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between">
+<div class="flex items-center gap-1 text-slate-600">
+<span class="material-symbols-outlined !text-sm" data-icon="distance">distance</span>
+<span class="text-label-sm">1.2 km</span>
+</div>
+<button class="bg-primary text-white px-4 py-2 rounded-lg text-label-sm hover:bg-slate-800 transition-colors">Commander</button>
+</div>
+</div>
+<!-- Urgent Card 2 -->
+<div class="p-4 rounded-xl border border-slate-200 hover:border-primary transition-all group bg-white shadow-sm">
+<div class="flex gap-4">
+<div class="relative">
+<img alt="Professional portrait" class="w-16 h-16 rounded-lg object-cover" data-alt="Portrait of a female technician in work gear holding a tablet, confident expression, soft daylight, workshop setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsC8Fk5t4UJmfKEP0JDzLVffDrD2MXe9G8-4M_FVZuVDktLu3CYJyVXPDvMLPan4DQZZibcQ9hdvn3MVf9aOMXDlt2XWFtuqeluetC5f6wpAiCxqtkv0wQ1vvzrawqMehR3ye8MtuBE2AbGaooq7X2CbCKQpNHC940rgTNtdq-MLmWkj61MSLeLzGLOmYHSZhbGTLDzrfk3EW5WpmWmp0UhMgFAhCvdKPvCa6wxxx9KixsfchfKzC8WpUyAwSDnjPvag-7Lxfm0v0"/>
+<span class="absolute -bottom-1 -right-1 bg-secondary text-white p-1 rounded-full text-[10px] border-2 border-white">
+<span class="material-symbols-outlined !text-[12px]" data-icon="verified" data-weight="fill" style="font-variation-settings: 'FILL' 1;">verified</span>
+</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-label-md text-slate-900">Sarah M.</h4>
+<p class="text-label-sm text-outline">Plomberie &amp; Fuites</p>
+</div>
+<span class="bg-error-container text-on-error-container px-2 py-1 rounded text-[10px] font-bold tracking-tight">URGENCE</span>
+</div>
+<div class="flex items-center gap-2 mt-2">
+<span class="material-symbols-outlined text-amber-500 !text-[16px]" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-label-sm font-bold">4.8</span>
+<span class="text-label-sm text-outline">(89 avis)</span>
+<span class="text-label-sm text-secondary font-bold ml-auto">Dispo: 22 min</span>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between">
+<div class="flex items-center gap-1 text-slate-600">
+<span class="material-symbols-outlined !text-sm" data-icon="distance">distance</span>
+<span class="text-label-sm">2.5 km</span>
+</div>
+<button class="bg-primary text-white px-4 py-2 rounded-lg text-label-sm hover:bg-slate-800 transition-colors">Commander</button>
+</div>
+</div>
+<!-- Non-Urgent Card 3 -->
+<div class="p-4 rounded-xl border border-slate-100 opacity-80 hover:opacity-100 transition-all group bg-slate-50/50">
+<div class="flex gap-4">
+<div class="relative">
+<img alt="Professional portrait" class="w-16 h-16 rounded-lg object-cover grayscale" data-alt="Headshot of a male locksmith expert, professional attire, neutral gray background, calm and focused look" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3ZVRHYI2-fN3Q-TZaT5R6ypAA-RPLjEEjVIox7DlWMoRdChX_5shLy6lkRnODGjpoWKF648A_HFpeDmVHSx0IZJKc8c4JXA5ZEhLWfVxGPk_pUDb3obgC7tUeRveJWLES6EFrt8FoDD1-8NCdZRVl_Jq6H34RKeO8RXQKxsa88N6UVpk2EZC-fObxds4U52kW1i_voyHUn_IZ_DWOPLpZUhsfr958N4so1GKQ6LzVhEVY__VLkJiiY7wD2EXd2IRzWIbtgzLDohE"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-label-md text-slate-900">Marc V.</h4>
+<p class="text-label-sm text-outline">Serrurerie</p>
+</div>
+</div>
+<div class="flex items-center gap-2 mt-2">
+<span class="material-symbols-outlined text-amber-500 !text-[16px]" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-label-sm font-bold">4.7</span>
+<span class="text-label-sm text-outline">(204 avis)</span>
+<span class="text-label-sm text-outline ml-auto italic">Libre à 14:00</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Map Area -->
+<section class="flex-1 bg-surface relative">
+<!-- Mock Map Background -->
+<div class="absolute inset-0 z-0 bg-slate-200" data-location="Paris" style="">
+<img alt="Map view" class="w-full h-full object-cover grayscale-[0.5] contrast-[1.1]" data-alt="Aerial cinematic top-down view of city streets and buildings with a clean modern aesthetic, soft color palette, high detail urban planning" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfBKqTuOC1MYu_K7v_s5xc45c6iOX6WqMLueDWKflrVMsrc1bqtlxe4AVMY1fFT_zonJg60g_sKOn_iqoLzGy8SXL4D1At9mJ1Xj3REcInwnR2TFQ9x6V8oBriGMXi_U1hbliLf8EVioE3nQ-E8qvPrnj4lvkQt0t_5k_Tr7kK5593FvTd8VBo-80f2qwf4lHotwh4rlaPy3uREZvOi5DdOucZ4sav1xsjO_6ZTpBi6cD1P34y1hkqM-FPv6bTzRTHSNX5KQoxL_s"/>
+<div class="absolute inset-0 map-gradient-overlay pointer-events-none"></div>
+</div>
+<!-- Map Pins -->
+<div class="absolute top-[30%] left-[40%] z-10 group cursor-pointer">
+<div class="relative flex flex-col items-center">
+<div class="bg-white p-1 rounded-full shadow-lg border-2 border-secondary scale-110 animate-bounce">
+<img alt="Avatar pin" class="w-10 h-10 rounded-full object-cover" data-alt="Close-up professional headshot of a reliable male technician in a clean blue uniform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBByUrZBrFmmA7507upuOFGlyN1wTV6rByB6sdhN-M9JueCgqx73T73Co1ifXSbcnd2WjQ_PEe9Kigs_FBk7n0T6t9nQqhmVQclEeUa9JoTIG7kaKLvqNy2N1wfv_CUe87ZmbTMHkd7LbHkb8G6hnh2scJ8XEDCgdnHnhxU93eKwciupehzxwCkR_xkUKHY7BbE-HcN4FB5axO_AAznlDIVf7S1wZFchBcyds79IDFC1_0Hk9TY9mCSWKhAMevSGjGbdKsFin0MifI"/>
+</div>
+<div class="bg-secondary text-white text-[10px] font-bold px-2 py-0.5 rounded-full mt-1 shadow-sm">Jean-Pierre (1.2km)</div>
+</div>
+</div>
+<div class="absolute top-[55%] left-[65%] z-10 group cursor-pointer">
+<div class="relative flex flex-col items-center">
+<div class="bg-white p-1 rounded-full shadow-lg border-2 border-secondary">
+<img alt="Avatar pin" class="w-10 h-10 rounded-full object-cover" data-alt="Portrait of a female technician in work gear" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMSbU6aTyJD-hOG9cqpXWxisNLID5CRTM35-w-HdbC1rhum0ALfAuaF_Hnm6g9LiRQ3-WzgyPlB7L1gC7Z41Gg-kkI17TMqPg9XtZNhUmKYA7T48IU3Io2opYEsBs6HPzkUu7BvS9bqjWfO3DbXNFxYbGpm45x8kSix2rSJrjPrHxTOCZXCNj8yBVxfWsKwIWf7OKbnY4H_pQTOg-tQImg_Uf3uwIVfmgNYxs1_WSmkDeaUbwoZ1XNkz3-D-5uu86lfABpPJ24HSk"/>
+</div>
+<div class="bg-secondary text-white text-[10px] font-bold px-2 py-0.5 rounded-full mt-1 shadow-sm">Sarah (2.5km)</div>
+</div>
+</div>
+<div class="absolute top-[20%] left-[75%] z-10">
+<div class="bg-primary p-2 rounded-full shadow-xl">
+<span class="material-symbols-outlined text-white" data-icon="person_pin_circle">person_pin_circle</span>
+</div>
+</div>
+<!-- Map Controls -->
+<div class="absolute bottom-10 right-10 z-20 flex flex-col gap-2">
+<button class="bg-white p-3 rounded-xl shadow-lg hover:bg-slate-50 text-slate-900 border border-slate-200">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+<button class="bg-white p-3 rounded-xl shadow-lg hover:bg-slate-50 text-slate-900 border border-slate-200">
+<span class="material-symbols-outlined" data-icon="remove">remove</span>
+</button>
+<button class="bg-white p-3 rounded-xl shadow-lg hover:bg-slate-50 text-secondary border border-slate-200 mt-2">
+<span class="material-symbols-outlined" data-icon="my_location" data-weight="fill" style="font-variation-settings: 'FILL' 1;">my_location</span>
+</button>
+</div>
+<!-- Security Banner Float -->
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 bg-white/80 backdrop-blur-xl border border-blue-100 px-6 py-3 rounded-2xl shadow-2xl flex items-center gap-4">
+<span class="material-symbols-outlined text-blue-600" data-icon="verified_user">verified_user</span>
+<div>
+<p class="text-label-sm font-bold text-slate-900">Transactions Sécurisées par ProLink</p>
+<p class="text-[10px] text-slate-500 uppercase tracking-tighter">Vérification AI des antécédents en temps réel</p>
+</div>
+<img alt="Security partner" class="h-6 w-auto opacity-50 grayscale" data-alt="Abstract minimalist tech logo representing security and network connectivity in flat gray vector style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvaJuto1CRLKEAkV6-2MO-LuCWlPE9rTFMhVWAiQSpbMPi9a6KxyGBFxUgr308tA1gGvRSbw2kkzPRFSMxEW2zOIZaP0H3CizxlqprLcIQiJHD8xH6ttJuU5QAPkXRoBwHHQRq459fkq_hbyYc_6yKVJri2LKiPPAFCqefJy2tPRQyDmFBUD0xekSGp0oDGjsiFpT9qCP22JjMPhzEnqzjiIg4pw5HaESGDZ89onnpTnoEsdaAZ3Xstjro4RDpkIDyd3YOE2e7I58"/>
+</div>
+</section>
+</div>
+<!-- Footer Overlay -->
+<footer class="absolute bottom-0 w-full py-4 px-6 flex justify-between items-center bg-white/60 backdrop-blur-sm border-t border-slate-200 z-30">
+<p class="font-manrope text-xs text-slate-600">© 2024 ProLink. Sécurisé par AI Verification.</p>
+<div class="flex gap-4">
+<a class="font-manrope text-xs text-slate-500 hover:text-emerald-600 transition-colors" href="#">Conditions d'utilisation</a>
+<a class="font-manrope text-xs text-slate-500 hover:text-emerald-600 transition-colors" href="#">Confidentialité</a>
+<a class="font-manrope text-xs text-slate-500 hover:text-emerald-600 transition-colors" href="#">Sécurité</a>
+</div>
+</footer>
+</main>
+<!-- FAB for direct Emergency Call (Semantic Mandate) -->
+<button class="fixed bottom-24 right-8 z-50 bg-error text-white w-16 h-16 rounded-full shadow-2xl flex items-center justify-center hover:scale-105 transition-transform">
+<span class="material-symbols-outlined !text-3xl" data-icon="call">call</span>
+</button>
+</body></html>

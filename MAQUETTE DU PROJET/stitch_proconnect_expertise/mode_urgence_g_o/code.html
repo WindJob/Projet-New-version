@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed": "#0d1c2f",
+                        "on-secondary-fixed": "#002113",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-background": "#191c1e",
+                        "surface-container-high": "#e6e8ea",
+                        "secondary": "#006c49",
+                        "secondary-fixed": "#6ffbbe",
+                        "surface-variant": "#e0e3e5",
+                        "on-secondary-container": "#00714d",
+                        "tertiary-fixed": "#d5e3fd",
+                        "surface-dim": "#d8dadc",
+                        "outline": "#76777d",
+                        "secondary-container": "#6cf8bb",
+                        "inverse-surface": "#2d3133",
+                        "primary-fixed": "#dae2fd",
+                        "inverse-primary": "#bec6e0",
+                        "tertiary-fixed-dim": "#b9c7e0",
+                        "primary-fixed-dim": "#bec6e0",
+                        "outline-variant": "#c6c6cd",
+                        "on-secondary-fixed-variant": "#005236",
+                        "tertiary": "#000000",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "surface-container": "#eceef0",
+                        "on-surface": "#191c1e",
+                        "error": "#ba1a1a",
+                        "tertiary-container": "#0d1c2f",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-container": "#76859b",
+                        "primary-container": "#131b2e",
+                        "on-error": "#ffffff",
+                        "surface-tint": "#565e74",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface": "#f7f9fb",
+                        "surface-container-low": "#f2f4f6",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-tertiary-fixed-variant": "#3a485c",
+                        "secondary-fixed-dim": "#4edea3",
+                        "primary": "#000000",
+                        "surface-bright": "#f7f9fb",
+                        "on-surface-variant": "#45464d",
+                        "on-primary": "#ffffff",
+                        "on-primary-container": "#7c839b",
+                        "on-primary-fixed": "#131b2e",
+                        "background": "#f7f9fb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-xs": "0.5rem",
+                        "stack-lg": "2rem",
+                        "gutter": "1.5rem",
+                        "stack-md": "1rem",
+                        "section-gap": "5rem",
+                        "margin-x": "2rem",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "button": ["Inter"],
+                        "h2": ["Manrope"],
+                        "h1": ["Manrope"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "h3": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.04em", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                        "button": ["16px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "h2": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "h1": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                        "h3": ["24px", {"lineHeight": "1.3", "letterSpacing": "0", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>.material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24
+    }
+.map-container {
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuD3eofbaHYjmyoSd6jDL7n1gdjo9SbiO3LqRb0KXPLPtquR1c4ZW7-PwnnGRdaDEPp-k6z-GhiVqzlDxtP8RaYAj0_3AVWX11SEQOaWabaY7WkJPOFxCVp3WV5Wl5H5blXzJUlYR0p1TX1yKaktZDhThyRyYAXlVtOnyKCsZlvZWtiMsvZgNmLmRCD-r3SysAFBJMOXoBZu0QQaBf7211BjJbtcLOKbC-j1kNYomBiThhtb_JsR1Bh1uXSuSHQVXZLx0Yc0euhZ7jg);
+    background-size: cover;
+    background-position: center
+    }
+.security-shadow {
+    box-shadow: 0 10px 40px -10px rgba(19, 27, 46, 0.08)
+    }
+.glass-panel {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px)
+    }</style>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-hidden">
+<!-- TopNavBar Shell -->
+<header class="fixed top-0 w-full z-50 border-b border-slate-200 bg-white/95 backdrop-blur-md shadow-sm h-16 flex justify-between items-center px-6">
+<div class="flex items-center gap-8">
+<span class="text-xl font-black tracking-tighter text-slate-900">ElitePro</span>
+<nav class="hidden md:flex gap-6 items-center">
+<a class="font-manrope text-sm font-semibold tracking-tight text-slate-500 hover:text-slate-900 transition-colors duration-200" href="#">Explorer</a>
+<a class="font-manrope text-sm font-semibold tracking-tight text-slate-900 border-b-2 border-slate-900 pb-1" href="#">Prestations</a>
+<a class="font-manrope text-sm font-semibold tracking-tight text-slate-500 hover:text-slate-900 transition-colors duration-200" href="#">Devenir Partenaire</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-xs font-bold text-slate-500 mr-2">FR/EN</span>
+<div class="flex items-center gap-4 text-slate-900">
+<button class="active:scale-95 transition-transform"><span class="material-symbols-outlined" data-icon="notifications">notifications</span></button>
+<button class="active:scale-95 transition-transform"><span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span></button>
+<button class="active:scale-95 transition-transform"><span class="material-symbols-outlined" data-icon="account_circle">account_circle</span></button>
+</div>
+</div>
+</header>
+<!-- Main Map Canvas -->
+<main class="relative h-screen w-full pt-16">
+<!-- Background Map Placeholder -->
+<div class="absolute inset-0 z-0 map-container" data-alt="high detail professional city map of Paris with clean light aesthetic, subtle street lines, and soft focus buildings" data-location="Paris, France" style="">
+<!-- Custom Markers (Simulated) -->
+<div class="absolute top-1/3 left-1/4 group cursor-pointer">
+<div class="bg-primary-container text-white p-2 rounded-full shadow-lg border-2 border-white animate-pulse">
+<span class="material-symbols-outlined text-[20px]" data-icon="plumbing">plumbing</span>
+</div>
+</div>
+<div class="absolute top-1/2 right-1/3 group cursor-pointer">
+<div class="bg-secondary text-white p-2 rounded-full shadow-lg border-2 border-white">
+<span class="material-symbols-outlined text-[20px]" data-icon="medical_services">medical_services</span>
+</div>
+</div>
+<div class="absolute bottom-1/4 left-1/2 group cursor-pointer">
+<div class="bg-primary-container text-white p-2 rounded-full shadow-lg border-2 border-white">
+<span class="material-symbols-outlined text-[20px]" data-icon="electric_bolt">electric_bolt</span>
+</div>
+</div>
+</div>
+<!-- Floating UI Overlays -->
+<!-- Emergency Category Filter -->
+<div class="absolute top-6 left-1/2 -translate-x-1/2 z-20 w-full max-w-4xl px-4">
+<div class="glass-panel security-shadow border border-slate-200 rounded-full py-3 px-6 flex items-center gap-4 overflow-x-auto no-scrollbar">
+<div class="flex items-center gap-2 pr-4 border-r border-slate-200 shrink-0">
+<span class="material-symbols-outlined text-error" data-icon="emergency">emergency</span>
+<span class="font-h3 text-sm font-bold uppercase tracking-widest text-error">Urgence</span>
+</div>
+<div class="flex gap-2 shrink-0">
+<button class="px-4 py-1.5 rounded-full bg-slate-900 text-white text-sm font-medium transition-all active:scale-95">Tout</button>
+<button class="px-4 py-1.5 rounded-full bg-white text-slate-700 border border-slate-200 text-sm font-medium hover:bg-slate-50 transition-all active:scale-95 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="plumbing">plumbing</span> Plomberie
+                    </button>
+<button class="px-4 py-1.5 rounded-full bg-white text-slate-700 border border-slate-200 text-sm font-medium hover:bg-slate-50 transition-all active:scale-95 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="medical_services">medical_services</span> Santé
+                    </button>
+<button class="px-4 py-1.5 rounded-full bg-white text-slate-700 border border-slate-200 text-sm font-medium hover:bg-slate-50 transition-all active:scale-95 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="electric_bolt">electric_bolt</span> Électricité
+                    </button>
+<button class="px-4 py-1.5 rounded-full bg-white text-slate-700 border border-slate-200 text-sm font-medium hover:bg-slate-50 transition-all active:scale-95 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="lock">lock</span> Serrurerie
+                    </button>
+</div>
+</div>
+</div>
+<!-- Left Sidebar: Provider List -->
+<aside class="absolute left-6 top-24 bottom-6 w-80 z-20 flex flex-col gap-4">
+<div class="bg-white/90 backdrop-blur-md rounded-xl border border-slate-200 security-shadow p-5 flex flex-col gap-4 overflow-hidden h-full">
+<div class="flex justify-between items-center">
+<h2 class="font-h3 text-lg font-bold">Disponibles <span class="text-secondary">maintenant</span></h2>
+<span class="bg-secondary-container text-on-secondary-container text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Direct</span>
+</div>
+<div class="flex flex-col gap-4 overflow-y-auto pr-1">
+<!-- Provider Card 1 -->
+<div class="group relative bg-white border border-slate-100 rounded-lg p-3 hover:border-slate-300 transition-all cursor-pointer shadow-sm">
+<div class="flex gap-3">
+<img alt="Jean Dupont" class="w-14 h-14 rounded-lg object-cover" data-alt="portrait of a professional male plumber in blue work uniform, confident expression, smiling in a clean studio setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-9YtUYSQFuthm8EMOKHynPHvP4orlVT9sQZw7HA1ps6ZN2oTP1Ja8smUUBaYcE05h6Y3dCf4w-an1onFox6gUoMD6f6Y1_6fCpnqRz6WV29GwyeGYzTU-rGrVQKfdWdqWvfC1kjJpQlr4W9NtmPs13XsuFAsc2SBQdtcL71sarnpUYsHYiGa0DPiMx8Tkd4VpmWgvSOVgKj5h9Py0yj535mknP8loXEoiwz6cF_lEJ-vU8gJsBKFw8iOWm462vAVHADe1VkaKLnc"/>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h3 class="font-bold text-slate-900 leading-tight">Jean Dupont</h3>
+<div class="flex items-center gap-0.5 text-emerald-600">
+<span class="material-symbols-outlined text-[16px]" data-icon="star" data-weight="fill">star</span>
+<span class="text-xs font-bold">4.9</span>
+</div>
+</div>
+<p class="text-[12px] text-slate-500 font-medium">Plomberie Expert • 1.2km</p>
+<div class="mt-2 flex items-center gap-1.5">
+<div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+<span class="text-[11px] font-bold text-emerald-600 uppercase tracking-tighter">Arrivée estimée : 15 min</span>
+</div>
+</div>
+</div>
+<button class="mt-3 w-full bg-slate-900 text-white font-button text-[13px] py-2.5 rounded-lg active:scale-95 transition-transform flex justify-center items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="bolt">bolt</span>
+                            Contacter en urgence
+                        </button>
+</div>
+<!-- Provider Card 2 -->
+<div class="group relative bg-white border border-slate-100 rounded-lg p-3 hover:border-slate-300 transition-all cursor-pointer shadow-sm">
+<div class="flex gap-3">
+<img alt="Dr. Amélie Martin" class="w-14 h-14 rounded-lg object-cover" data-alt="professional woman doctor in medical attire with stethoscope, warm smile, blurred hospital hallway background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2RqhltHV0IqqKOYAW0bLkwUVqXaZYwOgyClaURnJa1VjrgzUZFyCjVRICNjePcf-MlWEdVRbGhT0PY5dOa0ttBpKNFnUsZDNrBfrBh8ERagcY_c1AYcCqzcRhtSXd98RQqVts_jfkz_E5LEY3kkkRldsW817QAf1tFqOrJL7KoG0mspRFWYCTJhRJlf9R1ZM5250VJrAxH-qhviEEdQFS8S6pYDf46ezsGPvvhglnV0sV8iwAD-TaqzIGjdQkzL_imh_8HnQBwwk"/>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h3 class="font-bold text-slate-900 leading-tight">Dr. Amélie Martin</h3>
+<div class="flex items-center gap-0.5 text-emerald-600">
+<span class="material-symbols-outlined text-[16px]" data-icon="star" data-weight="fill">star</span>
+<span class="text-xs font-bold">5.0</span>
+</div>
+</div>
+<p class="text-[12px] text-slate-500 font-medium">Médecine Générale • 2.5km</p>
+<div class="mt-2 flex items-center gap-1.5">
+<div class="w-2 h-2 rounded-full bg-emerald-500"></div>
+<span class="text-[11px] font-bold text-emerald-600 uppercase tracking-tighter">Libre immédiatement</span>
+</div>
+</div>
+</div>
+<button class="mt-3 w-full bg-slate-100 text-slate-900 font-button text-[13px] py-2.5 rounded-lg active:scale-95 transition-transform flex justify-center items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="video_call">video_call</span>
+                            Téléconsultation
+                        </button>
+</div>
+<!-- Provider Card 3 -->
+<div class="group relative bg-white border border-slate-100 rounded-lg p-3 hover:border-slate-300 transition-all cursor-pointer shadow-sm">
+<div class="flex gap-3">
+<img alt="Marc Legrand" class="w-14 h-14 rounded-lg object-cover" data-alt="professional electrician focusing on a circuit breaker panel, wearing yellow safety vest and protective eyewear" src="https://lh3.googleusercontent.com/aida-public/AB6AXuADdfpjmgtnFkLjaY4V2LiinrL4EdJIu5onTLnXvBfD9UkGYjLrHQqtbcfGuDuslxEDBPQY3A6sQLuL7Qkw2pPPGeON-IJZRdnVGmSFPErIFcgxseuyZNs95dGJUdhRf5Qd7biIYoMLPEnlR2kvB6xZX3aFiJ1MAXW4qmlru5rpfXcltXk9c49sX0TAM_t8AQr-V4V_H91M2OddD7MLLlcVpS26UTziM8RNCfhpUk-sKzHJ3LWyG2YNIYBxCZ12JglHRybA1omfTZI"/>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h3 class="font-bold text-slate-900 leading-tight">Marc Legrand</h3>
+<div class="flex items-center gap-0.5 text-emerald-600">
+<span class="material-symbols-outlined text-[16px]" data-icon="star" data-weight="fill">star</span>
+<span class="text-xs font-bold">4.7</span>
+</div>
+</div>
+<p class="text-[12px] text-slate-500 font-medium">Électricien Certifié • 0.8km</p>
+<div class="mt-2 flex items-center gap-1.5">
+<div class="w-2 h-2 rounded-full bg-amber-500"></div>
+<span class="text-[11px] font-bold text-amber-600 uppercase tracking-tighter">En cours (Libre à 14:30)</span>
+</div>
+</div>
+</div>
+<button class="mt-3 w-full bg-slate-900 text-white font-button text-[13px] py-2.5 rounded-lg active:scale-95 transition-transform flex justify-center items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="schedule">schedule</span>
+                            Réserver prochain créneau
+                        </button>
+</div>
+</div>
+<div class="mt-auto pt-4 border-t border-slate-100">
+<div class="bg-blue-50 border border-blue-100 rounded-lg p-3 flex gap-3">
+<span class="material-symbols-outlined text-blue-600 text-[20px]" data-icon="shield_checked" data-weight="fill">shield</span>
+<div>
+<p class="text-[11px] font-bold text-blue-900 leading-tight">ElitePro Assurance Urgence</p>
+<p class="text-[10px] text-blue-700 mt-0.5 leading-snug">Votre intervention est couverte à hauteur de 5 000€ en cas de dommages.</p>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Search Bar Overlay (Right Corner) -->
+<div class="absolute right-6 top-24 z-20 flex flex-col gap-3">
+<div class="bg-white security-shadow rounded-lg p-1 flex items-center border border-slate-200">
+<div class="flex flex-col">
+<button class="p-2 hover:bg-slate-50 rounded transition-colors text-slate-600"><span class="material-symbols-outlined" data-icon="add">add</span></button>
+<div class="h-px bg-slate-100 mx-2"></div>
+<button class="p-2 hover:bg-slate-50 rounded transition-colors text-slate-600"><span class="material-symbols-outlined" data-icon="remove">remove</span></button>
+</div>
+</div>
+<button class="bg-white security-shadow w-10 h-10 rounded-lg flex items-center justify-center border border-slate-200 text-slate-600 hover:bg-slate-50 transition-all">
+<span class="material-symbols-outlined" data-icon="my_location">my_location</span>
+</button>
+<button class="bg-white security-shadow w-10 h-10 rounded-lg flex items-center justify-center border border-slate-200 text-slate-600 hover:bg-slate-50 transition-all">
+<span class="material-symbols-outlined" data-icon="layers">layers</span>
+</button>
+</div>
+<!-- Floating Security Banner (Bottom) -->
+<div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 w-fit">
+<div class="bg-primary-container text-white px-6 py-2.5 rounded-full security-shadow flex items-center gap-3 border border-white/20">
+<span class="material-symbols-outlined text-emerald-400" data-icon="security">security</span>
+<span class="font-label-md text-xs font-semibold tracking-wide">Paiement sécurisé et satisfaction garantie sur toutes les interventions d'urgence</span>
+</div>
+</div>
+</main>
+</body></html>

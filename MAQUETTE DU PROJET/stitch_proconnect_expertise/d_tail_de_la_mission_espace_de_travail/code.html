@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#76859b",
+                        "on-primary-container": "#7c839b",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed": "#131b2e",
+                        "primary-container": "#131b2e",
+                        "inverse-surface": "#2d3133",
+                        "on-secondary-container": "#00714d",
+                        "surface-variant": "#e0e3e5",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-surface-variant": "#45464d",
+                        "inverse-primary": "#bec6e0",
+                        "surface": "#f7f9fb",
+                        "surface-bright": "#f7f9fb",
+                        "primary": "#000000",
+                        "primary-fixed": "#dae2fd",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#d5e3fd",
+                        "on-surface": "#191c1e",
+                        "outline-variant": "#c6c6cd",
+                        "on-tertiary-fixed": "#0d1c2f",
+                        "surface-dim": "#d8dadc",
+                        "tertiary-container": "#0d1c2f",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "surface-container-low": "#f2f4f6",
+                        "secondary": "#006c49",
+                        "on-tertiary-fixed-variant": "#3a485c",
+                        "on-secondary-fixed-variant": "#005236",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "surface-container": "#eceef0",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-background": "#191c1e",
+                        "error-container": "#ffdad6",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-high": "#e6e8ea",
+                        "tertiary": "#000000",
+                        "outline": "#76777d",
+                        "on-secondary-fixed": "#002113",
+                        "tertiary-fixed-dim": "#b9c7e0",
+                        "secondary-fixed-dim": "#4edea3",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#565e74",
+                        "primary-fixed-dim": "#bec6e0",
+                        "secondary-fixed": "#6ffbbe",
+                        "background": "#f7f9fb",
+                        "secondary-container": "#6cf8bb",
+                        "on-error": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-gap": "5rem",
+                        "gutter": "1.5rem",
+                        "container-max": "1280px",
+                        "stack-md": "1rem",
+                        "margin-x": "2rem",
+                        "stack-xs": "0.5rem",
+                        "stack-lg": "2rem"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "button": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "h3": ["Manrope"],
+                        "h2": ["Manrope"],
+                        "body-sm": ["Inter"],
+                        "h1": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                        "button": ["16px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.04em", "fontWeight": "500"}],
+                        "h3": ["24px", {"lineHeight": "1.3", "letterSpacing": "0", "fontWeight": "600"}],
+                        "h2": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                        "h1": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .security-shadow {
+            box-shadow: 0 10px 30px -5px rgba(19, 27, 46, 0.08);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface">
+<!-- SideNavBar Shell -->
+<aside class="fixed left-0 top-0 h-full w-64 bg-slate-50 border-r border-slate-200 flex flex-col p-4 z-40 transition-all duration-200 ease-in-out">
+<div class="mb-8 px-4">
+<h1 class="text-lg font-black text-slate-900">ProLink Service</h1>
+<p class="font-manrope text-[10px] uppercase tracking-widest text-slate-500 font-bold mt-1">Espace Professionnel</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 text-slate-600 px-4 py-2 hover:bg-slate-100 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Tableau de bord</span>
+</a>
+<a class="flex items-center gap-3 bg-slate-200 text-slate-900 rounded-lg px-4 py-2 font-bold transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="work" style="font-variation-settings: 'FILL' 1;">work</span>
+<span class="font-label-md text-label-md">Missions</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 px-4 py-2 hover:bg-slate-100 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+<span class="font-label-md text-label-md">Vérification Documents</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 px-4 py-2 hover:bg-slate-100 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="font-label-md text-label-md">Paiements MTN/Orange</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 px-4 py-2 hover:bg-slate-100 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="location_on">location_on</span>
+<span class="font-label-md text-label-md">Géolocalisation</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 px-4 py-2 hover:bg-slate-100 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Paramètres</span>
+</a>
+</nav>
+<div class="mt-auto space-y-4 pt-4 border-t border-slate-200">
+<div class="bg-primary-container text-white p-4 rounded-xl security-shadow">
+<p class="font-label-sm text-label-sm text-on-primary-container mb-2">Accès Illimité</p>
+<p class="font-label-md text-label-md mb-3 leading-tight">Passez en Premium pour plus de visibilité.</p>
+<button class="w-full bg-secondary text-white py-2 rounded-lg font-button text-sm hover:opacity-90 transition-all">Passer en Premium</button>
+</div>
+<div class="flex items-center gap-3 px-4 py-2 text-slate-600 hover:text-slate-900 transition-colors cursor-pointer">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label-md text-label-md">Aide &amp; Support</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-2 text-error hover:opacity-80 transition-colors cursor-pointer">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md">Déconnexion</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-30 flex justify-between items-center w-full px-8 py-4 bg-white border-b border-slate-200 shadow-sm">
+<div class="flex items-center gap-4">
+<nav class="flex items-center gap-6 font-manrope text-sm font-medium">
+<a class="text-slate-500 hover:text-slate-900 transition-colors" href="#">Expertises</a>
+<a class="text-slate-500 hover:text-slate-900 transition-colors" href="#">Vérification AI</a>
+<a class="text-slate-500 hover:text-slate-900 transition-colors" href="#">Aide</a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<span class="text-slate-500 font-label-md text-sm">FR / EN</span>
+<div class="flex items-center gap-3 bg-surface-container-low px-3 py-1.5 rounded-full">
+<div class="w-8 h-8 rounded-full bg-slate-300 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Professional man in a suit smiling, corporate headshot with blurred office background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAiVVMZOnq-CI0SM-36vkqbO5e8dN9nwQncG56HH334O4j8vpvpA-zOQ3w5JyreU7bKFUcTU2QL6BVIb-iFGw0ZZLVVRsrbnmkMngm8hmo_e26hEjyaQ2xcHwOYPifecvrXRQk_IzzhPyvPfv-7QXyQv8yP5dCOZmVD6ltr_IfwDF10JX6j3QuhAr7TLnTe5pWRkpCWMnaQn2SaSKmtAHrOs1nPN2hNc3g5T_5mvXzVdB2I9v8TEQ7_tC1MLHsalOyyV6y5ID-Xnis"/>
+</div>
+<div class="hidden lg:block">
+<p class="text-xs font-bold leading-none text-slate-900">Utilisateur Connecté</p>
+<p class="text-[10px] text-on-secondary-container font-semibold">Statut: Vérifié</p>
+</div>
+</div>
+</div>
+</header>
+<!-- Workspace Header -->
+<section class="px-8 pt-8 pb-4">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div class="space-y-2">
+<nav class="flex items-center gap-2 text-slate-400 font-label-sm text-label-sm">
+<span>Missions</span>
+<span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span>
+<span class="text-slate-900">MS-94021</span>
+</nav>
+<h2 class="font-h1 text-h1 text-slate-900 leading-tight">Audit de Sécurité Cloud - Infrastructure Fintech</h2>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full border border-secondary/20">
+<span class="material-symbols-outlined text-sm" data-icon="sync" style="font-variation-settings: 'FILL' 1;">sync</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">En cours de réalisation</span>
+</div>
+<span class="text-slate-500 font-label-md text-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="calendar_today">calendar_today</span>
+                            Échéance finale : 12 Dec 2024
+                        </span>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 border border-outline px-4 py-2.5 rounded-lg font-button text-sm hover:bg-slate-50 transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="ios_share">ios_share</span>
+                        Partager
+                    </button>
+<button class="flex items-center gap-2 bg-primary text-white px-6 py-2.5 rounded-lg font-button text-sm hover:opacity-90 transition-all security-shadow">
+<span class="material-symbols-outlined text-sm" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                        Valider l'étape
+                    </button>
+</div>
+</div>
+</section>
+<!-- Workspace Bento Grid -->
+<div class="px-8 pb-8 grid grid-cols-12 gap-6 flex-1">
+<!-- Left Column: Deliverables & Files -->
+<div class="col-span-12 lg:col-span-8 space-y-6">
+<!-- Deliverables Card -->
+<div class="bg-white rounded-xl border border-slate-200 security-shadow overflow-hidden">
+<div class="p-6 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
+<h3 class="font-h3 text-h3 text-slate-900 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="task_alt">task_alt</span>
+                            Livrables &amp; Jalons
+                        </h3>
+<span class="font-label-sm text-label-sm text-slate-500">3/5 Complétés</span>
+</div>
+<div class="p-6 space-y-4">
+<!-- Step 1 (Done) -->
+<div class="flex gap-4 items-start p-4 bg-emerald-50/30 border border-emerald-100 rounded-lg">
+<div class="mt-1">
+<span class="material-symbols-outlined text-secondary" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between">
+<h4 class="font-label-md text-slate-900">Audit des vulnérabilités externes</h4>
+<span class="font-label-sm text-label-sm text-secondary">Terminé</span>
+</div>
+<p class="text-sm text-slate-500 mt-1">Analyse complète des points d'entrée API et firewall.</p>
+</div>
+</div>
+<!-- Step 2 (Active) -->
+<div class="flex gap-4 items-start p-4 bg-white border-2 border-primary-container rounded-lg relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary-container"></div>
+<div class="mt-1">
+<span class="material-symbols-outlined text-primary-container" data-icon="pending">pending</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between">
+<h4 class="font-label-md text-slate-900">Rapport de conformité RGPD infrastructure</h4>
+<span class="font-label-sm text-label-sm text-primary-container font-bold">Échéance: Demain</span>
+</div>
+<p class="text-sm text-slate-500 mt-1">Vérification de la localisation des serveurs et du chiffrement au repos.</p>
+<div class="mt-4 h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-3/4"></div>
+</div>
+</div>
+</div>
+<!-- Step 3 (Pending) -->
+<div class="flex gap-4 items-start p-4 bg-white border border-slate-200 rounded-lg opacity-60">
+<div class="mt-1 text-slate-300">
+<span class="material-symbols-outlined" data-icon="radio_button_unchecked">radio_button_unchecked</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between">
+<h4 class="font-label-md text-slate-900">Tests de pénétration (Pentest) internes</h4>
+<span class="font-label-sm text-label-sm text-slate-400">24 Nov 2024</span>
+</div>
+<p class="text-sm text-slate-500 mt-1">Simulation d'attaque par mouvement latéral.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Shared Files Card -->
+<div class="bg-white rounded-xl border border-slate-200 security-shadow overflow-hidden">
+<div class="p-6 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
+<h3 class="font-h3 text-h3 text-slate-900 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="folder_shared">folder_shared</span>
+                            Fichiers Partagés
+                        </h3>
+<button class="text-primary font-button text-sm hover:underline">Ajouter un fichier</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-6">
+<div class="flex items-center gap-4 p-3 border border-slate-100 rounded-lg hover:border-slate-300 transition-all cursor-pointer">
+<div class="w-10 h-10 bg-error-container text-error rounded flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="picture_as_pdf">picture_as_pdf</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-bold text-slate-900 truncate">Rapport_Initial_Audit.pdf</p>
+<p class="text-xs text-slate-400">2.4 MB • Par vous</p>
+</div>
+<span class="material-symbols-outlined text-slate-400" data-icon="download">download</span>
+</div>
+<div class="flex items-center gap-4 p-3 border border-slate-100 rounded-lg hover:border-slate-300 transition-all cursor-pointer">
+<div class="w-10 h-10 bg-tertiary-fixed text-primary rounded flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-bold text-slate-900 truncate">Specs_Architecture_V3.docx</p>
+<p class="text-xs text-slate-400">1.1 MB • Par Client</p>
+</div>
+<span class="material-symbols-outlined text-slate-400" data-icon="download">download</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Discussion Contextual -->
+<div class="col-span-12 lg:col-span-4 h-full">
+<div class="bg-white rounded-xl border border-slate-200 security-shadow flex flex-col h-[calc(100vh-280px)] sticky top-32">
+<div class="p-6 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between">
+<div>
+<h3 class="font-label-md text-slate-900">Fil de discussion</h3>
+<p class="text-xs text-slate-500">Contextuel à la mission</p>
+</div>
+<span class="flex items-center gap-1 text-[10px] bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-full font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                            Client en ligne
+                        </span>
+</div>
+<!-- Chat Messages -->
+<div class="flex-1 overflow-y-auto p-6 space-y-6 custom-scrollbar">
+<!-- System Notification -->
+<div class="text-center">
+<span class="text-[10px] font-bold uppercase tracking-widest text-slate-400 bg-slate-100 px-3 py-1 rounded-full">Hier</span>
+</div>
+<!-- Message 1 (Client) -->
+<div class="flex gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-200 overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Modern professional woman with glasses in office setting, high quality headshot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDptHsEz2kZ2ahyEXS8L-aI8zeVuDvclWlrIe3tUeFuHV5BiyoQfqnof1qOmd1q6FColJKcLtCeKE7FFlCZ2G1uQ6M-cfaTTOw1ZhynN1b6pRstZEovNk9yRfbYn00LKd_YOI8U16k4WhJpRFHSchMf5DF0Nk04aJCtF9APzBt81EW-sBaturAumjPQZc2yIK-cxWiY4k6tfYyO36_JAuJJabNRFXOOFdQFLiTur5kMvMWaYC_GbEa49t6f_T3wjAPmku2e_C7bAM4"/>
+</div>
+<div>
+<div class="bg-surface-container-low p-3 rounded-tr-xl rounded-br-xl rounded-bl-xl border border-slate-100">
+<p class="text-sm text-slate-800">Bonjour, avez-vous pu intégrer les derniers logs du firewall AWS dans l'audit ?</p>
+</div>
+<span class="text-[10px] text-slate-400 mt-1 block">Claire Durand • 14:20</span>
+</div>
+</div>
+<!-- Message 2 (You) -->
+<div class="flex gap-3 flex-row-reverse">
+<div class="w-8 h-8 rounded-full bg-primary-container overflow-hidden flex-shrink-0 flex items-center justify-center text-white text-[10px] font-bold">
+                                VOUS
+                            </div>
+<div class="flex flex-col items-end">
+<div class="bg-primary-container text-white p-3 rounded-tl-xl rounded-br-xl rounded-bl-xl">
+<p class="text-sm">Oui, Claire. L'analyse est en cours, je viens de uploader le rapport préliminaire dans la section fichiers.</p>
+</div>
+<span class="text-[10px] text-slate-400 mt-1 block">Vous • 14:35</span>
+</div>
+</div>
+<!-- Message 3 (Client) -->
+<div class="flex gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-200 overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Modern professional woman with glasses in office setting, high quality headshot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOb7kxk0jbIQu-GsIIOPhXxQgZFXW8yHE-ubuGmC97uKkl6-Q2Ow6K1_02a7NBhJs4anli1TeG3Q2fZE3wdgRRFmuTJ2lyxrimtI7Lia2GvW4xpCQ4Q2sn4jtt_qAnLcnNEhT3w0RXMO_IMJx6SSS6Gq2fyutxxDP8g01z-RgMOrrs5baXH5Ol0yPhrg2S3KhUrb634ErT6vFWLs5Ery0JeMysd6epHdOTrCZXRfyYEfDQmNQvesBOK_kvmklx_lQBrlfDeAmCWUI"/>
+</div>
+<div>
+<div class="bg-surface-container-low p-3 rounded-tr-xl rounded-br-xl rounded-bl-xl border border-slate-100">
+<p class="text-sm text-slate-800">Parfait, je regarde ça immédiatement. Merci pour la réactivité !</p>
+</div>
+<span class="text-[10px] text-slate-400 mt-1 block">Claire Durand • 14:40</span>
+</div>
+</div>
+</div>
+<!-- Chat Input -->
+<div class="p-4 border-t border-slate-100">
+<div class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+</button>
+<input class="bg-transparent border-none focus:ring-0 text-sm flex-1 placeholder-slate-400 text-slate-900" placeholder="Écrire un message..." type="text"/>
+<button class="bg-primary text-white w-8 h-8 rounded-lg flex items-center justify-center hover:opacity-90 transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="send" style="font-variation-settings: 'FILL' 1;">send</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Security Banner -->
+<div class="px-8 pb-8">
+<div class="bg-blue-50 border border-blue-100 p-4 rounded-xl flex items-center gap-4">
+<div class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-blue-600 shadow-sm">
+<span class="material-symbols-outlined" data-icon="lock" style="font-variation-settings: 'FILL' 1;">lock</span>
+</div>
+<div>
+<p class="font-label-md text-slate-900">Espace de travail sécurisé</p>
+<p class="text-xs text-slate-600">Tous les échanges et fichiers sont chiffrés de bout en bout. Votre session est protégée par AI Verification.</p>
+</div>
+</div>
+</div>
+<!-- Footer Shell -->
+<footer class="w-full py-8 px-8 border-t border-slate-100 bg-white flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="font-bold text-slate-900">ProLink</span>
+<span class="text-slate-300">|</span>
+<p class="font-manrope text-xs text-slate-500">© 2024 ProLink. Sécurisé par AI Verification.</p>
+</div>
+<div class="flex items-center gap-6">
+<a class="font-manrope text-xs text-slate-500 hover:text-emerald-600 transition-colors" href="#">Conditions d'utilisation</a>
+<a class="font-manrope text-xs text-slate-500 hover:text-emerald-600 transition-colors" href="#">Confidentialité</a>
+<a class="font-manrope text-xs text-slate-500 hover:text-emerald-600 transition-colors" href="#">Sécurité</a>
+<a class="font-manrope text-xs text-slate-500 hover:text-emerald-600 transition-colors" href="#">Partenaires Orange/MTN</a>
+</div>
+</footer>
+</main>
+<!-- Contextual FAB - Suppression as per rules for Details page -->
+<!-- Not rendered -->
+</body></html>
